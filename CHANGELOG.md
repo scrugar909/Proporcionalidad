@@ -1,5 +1,15 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.2 (2026-12-03)
+- Botón «Modo calma» (arriba a la derecha): quita destellos y parpadeos; el resaltado se queda fijo. Se recuerda en cada navegador.
+- Código de colores único en toda la app, con leyenda visible:
+  - rojo y granate = se multiplican; azul = divide (acompaña a la x); morado = se tachan;
+  - ámbar = ¡atención! (lo que nos preguntan, D/I, flecha doble, avisos); verde = comprobado; x en negro.
+- Los 4 casos de la x usan siempre azul para el término que divide.
+- Proporción: extremos en rojo y medios en granate (ambos se multiplican).
+- Regla de tres: datos en negro en la tabla; al calcular x se colorean según su papel.
+- Razón: colores neutros (turquesa y marrón) que no se confunden con las operaciones.
+
 ## v2.1 (2026-12-03)
 - La app pasa a llamarse «Proporcionalidad».
 - Menú por temas con iconos: Razón y proporción, Término desconocido, Simplificar con ojo matemático y Proporcionalidad simple. En el ordenador, menú lateral fijo; en el móvil, menú escondido (☰) con animación suave.

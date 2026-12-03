@@ -37,7 +37,7 @@ main{max-width:1000px;margin:0;padding:16px max(3vw,10px) 40px}
 .fr>span:last-child{border-top:2.5px solid currentColor;padding:0 4px;min-width:1.4em;text-align:center}
 .fr>span:first-child{padding:0 4px}
 .fr{color:var(--ink)}
-.r{color:var(--red);font-weight:700}.r2{color:#8e1b3c;font-weight:700}.bl{color:var(--blue);font-weight:700}.pu{color:var(--pur);font-weight:700}.ye{color:var(--yel);font-weight:700}.gr{color:var(--grn);font-weight:700}.or{color:var(--org);font-weight:700}
+.te{color:#0f8b8d;font-weight:700}.brn{color:#8a5a2b;font-weight:700}.r{color:var(--red);font-weight:700}.r2{color:#8e1b3c;font-weight:700}.bl{color:var(--blue);font-weight:700}.pu{color:var(--pur);font-weight:700}.ye{color:var(--yel);font-weight:700}.gr{color:var(--grn);font-weight:700}.or{color:var(--org);font-weight:700}
 i.x{font-weight:700}
 .chips[hidden]{display:none!important}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -66,8 +66,8 @@ i.x{font-weight:700}
 .quiz p{margin:6px 0}.qb{display:flex;gap:8px;flex-wrap:wrap}
 .qb button{font:inherit;font-size:17px;min-height:46px;padding:4px 18px;border:2px solid var(--red);border-radius:10px;background:#fff;color:var(--red);font-weight:700;cursor:pointer}
 .u{border-radius:4px;padding:0 1px;transition:background-color .3s}
-.u.on.uq{background:rgba(214,69,69,.22)}.u.on.uB{background:rgba(217,122,0,.18)}.u.on.uA{background:rgba(31,111,209,.15)}
-.u.on.ua,.u.on.uc{background:rgba(31,111,209,.3)}.u.on.ub{background:rgba(217,122,0,.32)}
+.u.on.uq{background:rgba(199,119,0,.28)}.u.on.uB{background:rgba(199,119,0,.18)}.u.on.uA{background:rgba(91,100,115,.16)}
+.u.on.ua,.u.on.uc,.u.on.ub{background:rgba(255,206,0,.38)}
 .u.fl{animation:fl .45s ease-in-out infinite}
 @keyframes fl{0%,100%{background:transparent}50%{background:rgba(255,200,0,.75)}}
 @media(prefers-reduced-motion:reduce){.u.fl{animation:none;background:rgba(255,200,0,.6)}}
@@ -111,18 +111,25 @@ main{margin:0 auto!important}
 }
 @media(prefers-reduced-motion:reduce){aside,#scrim,#groups button{transition:none!important}}
 @media(max-width:600px){main{padding:10px 8px 30px}.rule{padding:10px 12px}.stage{margin-top:8px;border-radius:10px}.cap{font-size:17px;padding:10px 12px}.ctl{gap:6px}.ctl .b{padding:4px 12px}.ctl input[type=range]{flex-basis:100%;order:3}.chips{gap:4px;margin-top:8px}.chips button{font-size:14px;min-height:40px;padding:2px 10px}.steps button{font-size:14px;min-height:40px;padding:2px 10px}.enun{font-size:17px}.quiz{padding:10px 12px}header{padding:6px 8px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font-size:14px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.hrow{flex-wrap:wrap}#calm{margin-left:auto;font:inherit;font-size:14px;min-height:40px;padding:4px 12px;border:2px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer}
+#calm[aria-pressed=true]{background:#e8f3ec;border-color:var(--grn);font-weight:700}
+body.calm .u.fl{animation:none;background:rgba(255,206,0,.5)}
+body.calm aside,body.calm #scrim,body.calm #groups button{transition-duration:.2s!important;transition-delay:0s!important}
 </style>
 </head>
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.1</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.2</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
-  <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p></div>
+  <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos">Modo calma</button></div>
   <nav id="nav" aria-label="Apartados"></nav>
 </header>
 <main>
+  <p class="legend" aria-label="Código de colores"><span><i style="background:#d64545"></i><i style="background:#8e1b3c"></i>se multiplican</span><span><i style="background:#1f6fd1"></i>divide</span><span><i style="background:#7a3fb0"></i>se tachan</span><span><i style="background:#c77700"></i>¡atención!</span><span><i style="background:#2e8a4a"></i>comprobado</span><span><b style="color:#1d2330;font-style:italic">x</b> lo que buscamos</span></p>
   <section class="rule" id="rule" aria-live="polite"></section>
   <div id="chips" class="chips" hidden></div>
   <div class="stage">
@@ -144,7 +151,7 @@ main{margin:0 auto!important}
 </div></div>
 <script>
 {
-const C={red:'#d64545',blue:'#1f6fd1',pur:'#7a3fb0',yel:'#e8b400',yelT:'#a87800',grn:'#2e8a4a',red2:'#8e1b3c',ink:'#1d2330',mut:'#8a93a3',org:'#d97a00'};
+const C={red:'#d64545',blue:'#1f6fd1',pur:'#7a3fb0',yel:'#e8b400',yelT:'#a87800',grn:'#2e8a4a',red2:'#8e1b3c',amb:'#c77700',teal:'#0f8b8d',brn:'#8a5a2b',ink:'#1d2330',mut:'#8a93a3',org:'#d97a00'};
 const svg=document.getElementById('st'),cap=document.getElementById('cap'),rng=document.getElementById('rng'),playB=document.getElementById('play');
 const clamp=t=>t<0?0:t>1?1:t;
 const ease=t=>{t=clamp(t);return t<.5?2*t*t:1-((-2*t+2)**2)/2};
@@ -168,15 +175,15 @@ const xi='<i class="x">x</i>';
 function razon(p){
   let s='';const M=isMob();
   const pur=(M?[190,240,290]:[150,200,250]).map(x=>[x,M?80:90]),grn=(M?[140,190,240,290,340]:[330,380,430,480,530]).map(x=>[x,M?150:90]);
-  s+=M?lab(30,80,'chicas',C.pur,20)+lab(30,150,'chicos',C.grn,20):lab(200,40,'chicas',C.pur,20,'middle')+lab(430,40,'chicos',C.grn,20,'middle');
-  pur.forEach(P=>s+=dot(P[0],P[1],C.pur));grn.forEach(P=>s+=dot(P[0],P[1],C.grn));
+  s+=M?lab(30,80,'chicas',C.teal,20)+lab(30,150,'chicos',C.brn,20):lab(200,40,'chicas',C.teal,20,'middle')+lab(430,40,'chicos',C.brn,20,'middle');
+  pur.forEach(P=>s+=dot(P[0],P[1],C.teal));grn.forEach(P=>s+=dot(P[0],P[1],C.brn));
   const pt=M?[190,240,290].map(x=>[x,260]):[150,200,250].map(x=>[x+20,215]),gt=M?[140,190,240,290,340].map(x=>[x,350]):[90,145,200,255,310].map(x=>[x+20,325]);
-  pur.forEach((P,i)=>{const t=ease(seg(p,.12+i*.03,.36+i*.03));if(t>0){const Q=fly(P,pt[i],t);s+=dot(Q[0],Q[1],C.pur)}});
-  grn.forEach((P,i)=>{const t=ease(seg(p,.2+i*.03,.42+i*.03));if(t>0){const Q=fly(P,gt[i],t);s+=dot(Q[0],Q[1],C.grn)}});
+  pur.forEach((P,i)=>{const t=ease(seg(p,.12+i*.03,.36+i*.03));if(t>0){const Q=fly(P,pt[i],t);s+=dot(Q[0],Q[1],C.teal)}});
+  grn.forEach((P,i)=>{const t=ease(seg(p,.2+i*.03,.42+i*.03));if(t>0){const Q=fly(P,gt[i],t);s+=dot(Q[0],Q[1],C.brn)}});
   s+=M?bar(240,305,300,ease(seg(p,.44,.52))):bar(220,270,300,ease(seg(p,.44,.52)));
   s+=M?varrow(240,385,430,ease(seg(p,.54,.6))):arrow(410,480,270,ease(seg(p,.54,.6)));
   const o=seg(p,.6,.68),fx=M?170:560,fy=M?515:270;
-  s+=T(fx,fy-55,'3',C.pur,o,52)+bar(fx,fy,70,o>0?1:0)+T(fx,fy+55,'5',C.grn,o,52);
+  s+=T(fx,fy-55,'3',C.teal,o,52)+bar(fx,fy,70,o>0?1:0)+T(fx,fy+55,'5',C.brn,o,52);
   s+=T(M?250:640,fy,'=',C.ink,seg(p,.72,.78),46)+T(M?330:720,fy,'0,6',C.ink,seg(p,.74,.82),46);
   s+=T(M?240:560,M?620:415,'Se lee «3 es a 5»',C.ink,seg(p,.86,.94),M?26:28);
   cap.textContent=p<.12?'En un grupo hay 3 chicas y 5 chicos. Queremos compararlos.'
@@ -199,21 +206,21 @@ function proporcion(p){
     const link=(P1,P2,bow,col,t)=>{if(t<=0)return'';const dx=P2[0]-P1[0],dy=P2[1]-P1[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
       const A=[P1[0]+ux*34,P1[1]+uy*34],B=[P2[0]-ux*34,P2[1]-uy*34],M=[(A[0]+B[0])/2-uy*bow,(A[1]+B[1])/2+ux*bow];
       return `<path d="M${A[0]} ${A[1]} Q${M[0]} ${M[1]} ${B[0]} ${B[1]}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity=".45" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-t}"/>`};
-    s+=link(P.a,P.d,-55,C.blue,ease(seg(p,.2,.32)));
-    s+=link(P.b,P.c,55,C.org,ease(seg(p,.4,.52)));
-    ['a','d'].forEach(k=>s+=ring(P[k][0],P[k][1],C.blue,oe,30,'#e6effc'));
-    ['b','c'].forEach(k=>s+=ring(P[k][0],P[k][1],C.org,om,30,'#fdf0dc'));
+    s+=link(P.a,P.d,-55,C.red,ease(seg(p,.2,.32)));
+    s+=link(P.b,P.c,55,C.red2,ease(seg(p,.4,.52)));
+    ['a','d'].forEach(k=>s+=ring(P[k][0],P[k][1],C.red,oe,30,'#fbe7e7'));
+    ['b','c'].forEach(k=>s+=ring(P[k][0],P[k][1],C.red2,om,30,'#f4e2e8'));
     for(const k in P){const ex=r.it?'font-style="italic"':'';s+=T(P[k][0],P[k][1],r.v[k],C.ink,1,40,ex)}
     s+=bar(X0,Y,70)+bar(X1,Y,70)+T(XE,Y,'=',C.ink,1,40,'stroke="#fff" stroke-width="10" paint-order="stroke"');
     const E=eqL[ri].x,EY=eqL[ri].Y;const tgt={a:E[0],d:E[2],b:E[4],c:E[6]};
-    ['a','d','b','c'].forEach((k,i)=>{const t=ease(seg(p,.55+i*.05,.7+i*.05));if(t>0){const Q=fly(P[k],[tgt[k],EY],t,40);s+=T(Q[0],Q[1],r.v[k],(k==='a'||k==='d')?C.blue:C.org,1,40,r.it?'font-style="italic"':'')}});
-    s+=T(E[1],EY,'·',C.blue,seg(p,.62,.66),40)+T(E[5],EY,'·',C.org,seg(p,.75,.8),40)+T(E[3],EY,'=',C.ink,seg(p,.7,.74),40);
+    ['a','d','b','c'].forEach((k,i)=>{const t=ease(seg(p,.55+i*.05,.7+i*.05));if(t>0){const Q=fly(P[k],[tgt[k],EY],t,40);s+=T(Q[0],Q[1],r.v[k],(k==='a'||k==='d')?C.red:C.red2,1,40,r.it?'font-style="italic"':'')}});
+    s+=T(E[1],EY,'·',C.red,seg(p,.62,.66),40)+T(E[5],EY,'·',C.red2,seg(p,.75,.8),40)+T(E[3],EY,'=',C.ink,seg(p,.7,.74),40);
   });
   const lx0=M?88:42,lx1=M?392:338,ly0=M?68:78,ly1=M?152:162;
-  if(p>=.15){s+=lab(lx0,ly0,'extremo',C.blue,17,'middle')+lab(lx1,ly1,'extremo',C.blue,17,'middle')}
-  if(p>=.35){s+=lab(lx0,ly1,'medio',C.org,17,'middle')+lab(lx1,ly0,'medio',C.org,17,'middle')}
+  if(p>=.15){s+=lab(lx0,ly0,'extremo',C.red,17,'middle')+lab(lx1,ly1,'extremo',C.red,17,'middle')}
+  if(p>=.35){s+=lab(lx0,ly1,'medio',C.red2,17,'middle')+lab(lx1,ly0,'medio',C.red2,17,'middle')}
   const o=seg(p,.86,.94),cx=M?[170,240,310,385]:[570,630,690,760],cy=M?635:405;
-  s+=T(cx[0],cy,'120',C.blue,o,40)+T(cx[1],cy,'=',C.ink,o,40)+T(cx[2],cy,'120',C.org,o,40)+T(cx[3],cy,'✓',C.grn,seg(p,.92,.98),40);
+  s+=T(cx[0],cy,'120',C.red,o,40)+T(cx[1],cy,'=',C.ink,o,40)+T(cx[2],cy,'120',C.red2,o,40)+T(cx[3],cy,'✓',C.grn,seg(p,.92,.98),40);
   cap.textContent=p<.15?'Una proporción es una igualdad entre dos razones: 6/8 = 15/20.'
    :p<.35?'Los extremos son el primero y el último: a y d (6 y 20).'
    :p<.55?'Los medios son los del centro: b y c (8 y 15).'
@@ -225,9 +232,9 @@ function proporcion(p){
 /* ---------- Casos de la x ---------- */
 const CASES=[
  {x:'d',lone:'a',col:C.blue,colT:C.blue,v:{a:6,b:8,c:15,d:20},cls:'bl'},
- {x:'c',lone:'b',col:C.pur,colT:C.pur,v:{a:4,b:10,c:6,d:15},cls:'pu'},
- {x:'b',lone:'c',col:C.yel,colT:C.yelT,v:{a:9,b:21,c:6,d:14},cls:'ye'},
- {x:'a',lone:'d',col:C.grn,colT:C.grn,v:{a:15,b:12,c:10,d:8},cls:'gr'}
+ {x:'c',lone:'b',col:C.blue,colT:C.blue,v:{a:4,b:10,c:6,d:15},cls:'bl'},
+ {x:'b',lone:'c',col:C.blue,colT:C.blue,v:{a:9,b:21,c:6,d:14},cls:'bl'},
+ {x:'a',lone:'d',col:C.blue,colT:C.blue,v:{a:15,b:12,c:10,d:8},cls:'bl'}
 ];
 CASES.forEach(c=>{c.oth=['a','b','c','d'].filter(k=>k!==c.x&&k!==c.lone);c.ans=c.v[c.x]});
 const sq=(x,y,col,o=1)=>o<=0?'':`<rect x="${x-19}" y="${y-19}" width="38" height="38" rx="7" fill="${col}" opacity="${o}"/>`;
@@ -267,7 +274,7 @@ function caseDraw(cs,p){
   });
   const v=cs.v,[o1,o2]=cs.oth;
   cap.textContent=p<.12?'Esta es la proporción. Buscamos el valor de x.'
-   :p<.34?'Trazamos las diagonales. La x está en la diagonal de color; la otra diagonal tiene un rojo y un granate.'
+   :p<.34?'Trazamos las diagonales. La x está en la diagonal azul; la otra diagonal tiene un rojo y un granate.'
    :p<.5?'Primero escribimos «x =».'
    :p<.66?`Abajo ponemos el número que acompaña a la x en su diagonal: ${v[cs.lone]}.`
    :p<.9?`Arriba multiplicamos los dos de la otra diagonal: ${v[o1]} · ${v[o2]}.`
@@ -283,16 +290,16 @@ const SIMP=[
  {prop:[45,25,36,'x'],a:25,af:[5,5],b:36,bf:[4,9],c:45,cf:[5,9],m:[[0,0],[3,1]]},
  {prop:[21,18,35,'x'],a:18,af:[6,3],b:35,bf:[5,7],c:21,cf:[3,7],m:[[1,0],[3,1]]}
 ];
-const PC=[C.blue,C.grn,C.pur];
+const PC=[C.pur,C.pur,C.pur];
 const tw=t=>t==='·'?28:String(t).length*24+16;
 function lay(toks,start,center=true){const W=toks.reduce((a,t)=>a+tw(t),0);let x=center?start-W/2:start;return {W,pos:toks.map(t=>{const c=x+tw(t)/2;x+=tw(t);return c})}}
 const withDots=a=>a.flatMap((v,i)=>i?['·',v]:[v]);
 function simpDraw(e,P0){
   let s='';
-  const M=isMob(),Y=M?[265,410,540]:[80,228,378],FX=M?270:575,CA=C.org,CB=C.pur,PY=80,PX0=M?190:70,PX1=M?310:190,XL=M?50:330,EQ=M?95:370,L3=M?130:405;
+  const M=isMob(),Y=M?[265,410,540]:[80,228,378],FX=M?270:575,CA=C.red,CB=C.red2,PY=80,PX0=M?190:70,PX1=M?310:190,XL=M?50:330,EQ=M?95:370,L3=M?130:405;
   // 0) la proporcion de la que venimos
   const pp=[[PX0,PY-40],[PX0,PY+40],[PX1,PY-40],[PX1,PY+40]];
-  const pcol=v=>v===e.a?CA:v===e.b?CB:C.ink;
+  const pcol=v=>v===e.a?CA:v===e.b?CB:C.blue;
   e.prop.forEach((v,i)=>s+=v==='x'?X(pp[i][0],pp[i][1],1,40):T(pp[i][0],pp[i][1],v,pcol(v),1,36));
   s+=bar(PX0,PY,60)+bar(PX1,PY,60)+T((PX0+PX1)/2,PY,'=',C.ink,1,36);
   s+=M?varrow(250,145,190,ease(seg(P0,.02,.05))):arrow(232,292,Y[0],ease(seg(P0,.02,.05)));
@@ -306,7 +313,7 @@ function simpDraw(e,P0){
   const n1=lay([e.a,'·',e.b],FX),d1=lay([e.c],FX);
   const mv=(v,Q,t,col)=>{if(t<=0)return'';const R=fly(from(v),Q,t,40);return T(R[0],R[1],v,col,1,40)};
   s+=bar(FX,Y[0],Math.max(n1.W,d1.W)+30,ease(seg(P0,.06,.08)));
-  s+=mv(e.c,[d1.pos[0],Y[0]+40],t0(1),C.ink)+mv(e.a,[n1.pos[0],Y[0]-40],t0(2),CA)+mv(e.b,[n1.pos[2],Y[0]-40],t0(3),CB)+T(n1.pos[1],Y[0]-40,'·',C.ink,seg(P0,.1,.12),40);
+  s+=mv(e.c,[d1.pos[0],Y[0]+40],t0(1),C.blue)+mv(e.a,[n1.pos[0],Y[0]-40],t0(2),CA)+mv(e.b,[n1.pos[2],Y[0]-40],t0(3),CB)+T(n1.pos[1],Y[0]-40,'·',C.ink,seg(P0,.1,.12),40);
   // linea 2
   const nt=withDots(nf),dt=withDots(e.cf),n2=lay(nt,FX),d2=lay(dt,FX);
   const nIdx=[],dIdx=[];nt.forEach((t,i)=>{if(t!=='·')nIdx.push(i)});dt.forEach((t,i)=>{if(t!=='·')dIdx.push(i)});
@@ -319,7 +326,7 @@ function simpDraw(e,P0){
     if(rg&&t>=1)o+=ring(Q[0],Q[1],rg.col,rg.o,24,rg.o>0?rg.col+'14':'none');
     if(rg)o+=ln([Q[0]-18,Q[1]+22],[Q[0]+18,Q[1]-22],ease(seg(p,.76,.84)),rg.col,3.5,.45);return o};
   // 1) primero el denominador
-  e.cf.forEach((f,i)=>s+=piece(f,C.ink,[d1.pos[0],Y[0]+40],[d2.pos[dIdx[i]],Y[1]+40],ease(seg(p,.12+i*.04,.24+i*.04)),ringD[i]));
+  e.cf.forEach((f,i)=>s+=piece(f,C.blue,[d1.pos[0],Y[0]+40],[d2.pos[dIdx[i]],Y[1]+40],ease(seg(p,.12+i*.04,.24+i*.04)),ringD[i]));
   dt.forEach((t,i)=>{if(t==='·')s+=T(d2.pos[i],Y[1]+40,'·',C.ink,seg(p,.2,.26),40)});
   // 2) pausa: pregunta
   const qo=Math.min(seg(p,.28,.32),1-seg(p,.42,.46));
@@ -359,29 +366,29 @@ const R3=[
 ];
 const R3S=[0,.22,.36,.56,.86],R3N=['Tabla','¿D o I?','Proporción','Calcular x','¿Tiene lógica?'];
 const R3U={q:0,B:.01,A:.02,a:.14,b:.14,c:.18},R3F={q:[.03,.07],B:[.03,.07],A:[.06,.1],a:[.1,.17],b:[.1,.17],c:[.1,.12,.18,.21]};
-const PC2=[C.grn,C.pur,C.red2];
+const PC2=[C.pur,C.pur,C.pur];
 const flyX=(P,Q,t,arc)=>[lerp(P[0],Q[0],t)+Math.sin(Math.PI*t)*arc,lerp(P[1],Q[1],t)];
 const G=(o,inner)=>o<=0?'':`<g opacity="${o}">${inner}</g>`;
-const blink=(P,a,b,n)=>{const u=seg(P,a,b);if(u<=0)return 0;if(u>=1)return 1;return Math.floor(u*n*2)%2===0?1:.15};
+const blink=(P,a,b,n)=>{const u=seg(P,a,b);if(u<=0)return 0;if(u>=1||document.body.classList.contains('calm'))return 1;return Math.floor(u*n*2)%2===0?1:.15};
 const dArrow=(x,y1,y2,col)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/><path d="M${x-8} ${y1+10} L${x} ${y1} L${x+8} ${y1+10} M${x-8} ${y2-10} L${x} ${y2} L${x+8} ${y2-10}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
 const pill=(cx,cy,w,txt,bg,st)=>`<rect x="${cx-w/2}" y="${cy-18}" width="${w}" height="36" rx="18" fill="${bg}" stroke="${st}" stroke-width="2.5"/>`+lab(cx,cy,txt,C.ink,17,'middle');
 function r3Draw(e,P){
   let s='';
-  const M=isMob(),L=M?150:330,Rr=M?330:530,CL=C.blue,CR=C.org,RD=C.red,inv=e.t==='I';
+  const M=isMob(),L=M?150:330,Rr=M?330:530,CL=C.blue,CR=C.red2,RD=C.red,AM=C.amb,inv=e.t==='I';
   const P_=inv?e.c:e.a,Q_=inv?e.a:e.c,R_=e.b,res=Q_*R_/P_;
   /* PASO 1: magnitudes (bajan las cabeceras), destello de datos, datos por parejas */
   const hdr=(x,txt,col,t)=>{if(t<=0)return'';const w=Math.min(txt.length*10.5,205),dy=(1-t)*-70;return `<g transform="translate(0 ${dy})" opacity="${t}">`+lab(x,78,txt,C.ink,19,'middle').replace('<text','<text font-weight="700"')+`<line x1="${x-w/2}" y1="98" x2="${x+w/2}" y2="98" stroke="${col}" stroke-width="3" stroke-linecap="round"/></g>`};
-  s+=hdr(Rr,e.B,CR,ease(seg(P,.03,.07)))+hdr(L,e.A,CL,ease(seg(P,.06,.1)));
-  s+=G(Math.min(seg(P,.05,.08),1-seg(P,.22,.24)),lab(Rr,40,'↓ lo que nos preguntan',RD,16,'middle'));
+  s+=hdr(Rr,e.B,AM,ease(seg(P,.03,.07)))+hdr(L,e.A,C.mut,ease(seg(P,.06,.1)));
+  s+=G(Math.min(seg(P,.05,.08),1-seg(P,.22,.24)),lab(Rr,40,'↓ lo que nos preguntan',AM,16,'middle'));
   const drop=(x,y,v,col,t)=>{if(t<=0)return'';const yy=lerp(-10,y,t);return v==='x'?X(x,yy,1,38):T(x,yy,v,col,1,34)};
   const p1=ease(seg(P,.14,.17)),p2=ease(seg(P,.18,.21));
-  s+=drop(L,140,e.a,CL,p1)+drop(Rr,140,e.b,CR,p1)+drop(L,192,e.c,CL,p2)+drop(Rr,192,'x',C.ink,p2);
+  s+=drop(L,140,e.a,C.ink,p1)+drop(Rr,140,e.b,C.ink,p1)+drop(L,192,e.c,C.ink,p2)+drop(Rr,192,'x',C.ink,p2);
   /* PASO 2: D o I */
   const bt=ease(seg(P,.24,.28));
-  if(bt>0)s+=`<path d="M${L} 58 V36 H${Rr} V58" fill="none" stroke="${RD}" stroke-width="3" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-bt}"/>`;
-  s+=G(seg(P,.27,.29),`<circle cx="${(L+Rr)/2}" cy="36" r="17" fill="#fff" stroke="${RD}" stroke-width="3"/>`+T((L+Rr)/2,37,e.t,RD,1,22));
+  if(bt>0)s+=`<path d="M${L} 58 V36 H${Rr} V58" fill="none" stroke="${AM}" stroke-width="3" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-bt}"/>`;
+  s+=G(seg(P,.27,.29),`<circle cx="${(L+Rr)/2}" cy="36" r="17" fill="#fff" stroke="${AM}" stroke-width="3"/>`+T((L+Rr)/2,37,e.t,AM,1,22));
   if(inv){const bo=blink(P,.29,.35,3);
-    s+=G(bo,dArrow(L-85,122,210,RD));
+    s+=G(bo,dArrow(L-85,122,210,AM));
     const po=P<.49?bo:P<.56?blink(P,.49,.56,3):1-seg(P,.56,.58);s+=G(po,(M?pill(240,236,210,'⚠️ ¡No lo olvides!','#fff4d6',C.yel):pill(L-185,166,180,'⚠️ ¡No lo olvides!','#fff4d6',C.yel)));}
   /* PASO 3: toda la tabla baja a la vez y forma la proporción */
   const ox=M?150:70,TL=[ox,300],BL=[ox,370],TR=[ox+110,300],BR=[ox+110,370];
@@ -389,10 +396,11 @@ function r3Draw(e,P){
   const mvT=(from,to)=>[lerp(from[0],to[0],td),lerp(from[1],to[1],td)];
   if(td>0){
     const pa=ft>0?flyX(TL,BL,ft,-28):mvT([L,140],TL),pc=ft>0?flyX(BL,TL,ft,28):mvT([L,192],BL),pb=mvT([Rr,140],TR),px=mvT([Rr,192],BR);
-    s+=T(pa[0],pa[1],e.a,CL,1,34)+T(pc[0],pc[1],e.c,CL,1,34)+T(pb[0],pb[1],e.b,CR,1,34)+X(px[0],px[1],1,38);
+    const ro=P>=.59,ca=ro?(inv?RD:CL):C.ink,cc=ro?(inv?CL:RD):C.ink,cb=ro?CR:C.ink;
+    s+=T(pa[0],pa[1],e.a,ca,1,34)+T(pc[0],pc[1],e.c,cc,1,34)+T(pb[0],pb[1],e.b,cb,1,34)+X(px[0],px[1],1,38);
   }
   s+=bar(ox,335,60,ease(seg(P,.44,.47)))+bar(ox+110,335,60,ease(seg(P,.44,.47)))+T(ox+55,335,'=',C.ink,seg(P,.45,.47),34);
-  if(inv)s+=G(P<.49?seg(P,.47,.49):P<.56?blink(P,.49,.56,3):1-seg(P,.56,.6),dArrow(ox-50,290,380,RD));
+  if(inv)s+=G(P<.49?seg(P,.47,.49):P<.56?blink(P,.49,.56,3):1-seg(P,.56,.6),dArrow(ox-50,290,380,AM));
   /* diagonales del producto cruzado (paso 4 y de nuevo en el paso 5) */
   const dgt=P<.86?ease(seg(P,.56,.59)):ease(seg(P,.87,.9)),dgo=P<.86?1-seg(P,.84,.86):1;
   if(dgt>0&&dgo>0){s+=ln([ox-45,271],[ox+155,399],dgt,CL,7,.35*dgo)+ln([ox-45,399],[ox+155,271],dgt,RD,7,.35*dgo)}
@@ -405,9 +413,9 @@ function r3Draw(e,P){
   s+=bar(FX1,Y,Math.max(n1.W,d1.W)+30,ease(seg(P,.62,.63)));
   const fl=(from,to,t,v,col)=>{if(t<=0)return'';const Q=fly(from,to,t,40);return T(Q[0],Q[1],v,col,1,34)};
   s+=fl(TL,[d1.pos[0],Y+35],ease(seg(P,.62,.645)),P_,CL);
-  s+=fl(BL,[n1.pos[0],Y-35],ease(seg(P,.645,.67)),Q_,CL)+fl(TR,[n1.pos[2],Y-35],ease(seg(P,.65,.675)),R_,CR)+T(n1.pos[1],Y-35,'·',C.ink,seg(P,.67,.68),34);
+  s+=fl(BL,[n1.pos[0],Y-35],ease(seg(P,.645,.67)),Q_,RD)+fl(TR,[n1.pos[2],Y-35],ease(seg(P,.65,.675)),R_,CR)+T(n1.pos[1],Y-35,'·',C.ink,seg(P,.67,.68),34);
   // factorización tipo "mitosis"
-  const nf=[...e.n1,...e.n2],nc=nf.map((_,i)=>i<e.n1.length?CL:CR);
+  const nf=[...e.n1,...e.n2],nc=nf.map((_,i)=>i<e.n1.length?RD:CR);
   const nt=withDots(nf),dt=withDots(e.d),n2=lay(nt,FX2),d2=lay(dt,FX2);
   const nI=[],dI=[];nt.forEach((t,i)=>{if(t!=='·')nI.push(i)});dt.forEach((t,i)=>{if(t!=='·')dI.push(i)});
   s+=T(EQ2,Y2,'=',C.ink,seg(P,.675,.685),34)+bar(FX2,Y2,Math.max(n2.W,d2.W)+10,ease(seg(P,.68,.69)));
@@ -432,7 +440,7 @@ function r3Draw(e,P){
   if(remI.length>1){const ex=ST3+l3.W;s+=T(ex+28,Y3,'=',C.ink,seg(P,.855,.86),34)+T(ex+80,Y3,res,C.ink,seg(P,.855,.86),40)}
   /* PASO 5: ¿tiene lógica? + comprobación con el producto cruzado */
   s+=G(seg(P,.9,.92),lab(30,M?775:430,'Comprobación (producto cruzado):',C.mut,16));
-  s+=G(seg(P,.91,.94),`<text x="30" y="${M?808:462}" font-size="23" font-weight="700" fill="${C.ink}" dominant-baseline="central"><tspan fill="${CL}">${P_}</tspan> · ${res} = <tspan fill="${RD}">${Q_} · ${R_}</tspan>  →  ${P_*res} = ${Q_*R_} <tspan fill="${C.grn}">✓</tspan></text>`);
+  s+=G(seg(P,.91,.94),`<text x="30" y="${M?808:462}" font-size="23" font-weight="700" fill="${C.ink}" dominant-baseline="central"><tspan fill="${CL}">${P_}</tspan> · ${res} = <tspan fill="${RD}">${Q_}</tspan> · <tspan fill="${CR}">${R_}</tspan>  →  ${P_*res} = ${Q_*R_} <tspan fill="${C.grn}">✓</tspan></text>`);
   s+=T(Rr+62,192,`= ${res}`,C.grn,seg(P,.95,.98),30);
   s+=M?T(240,850,'Solución:',C.ink,seg(P,.95,.98),20)+T(240,882,e.sol,C.ink,seg(P,.95,.98),22):T(430,518,`Solución: ${e.sol}`,C.ink,seg(P,.95,.98),24);
   s+=G(seg(P,.97,1),pill(M?240:430,M?925:555,320,'⚠️ ¡No olvides las unidades!','#fff4d6',C.yel));
@@ -467,13 +475,13 @@ const caseRule=(i)=>{
   const sp=k=>k===c.x?xi:`<span class="${k===c.lone?c.cls:(k===c.oth[1]?'r2':'r')}">${L[k]}</span>`;
   return {h:`Caso ${i+1}: la x ${['abajo a la derecha','arriba a la derecha','abajo a la izquierda','arriba a la izquierda'][i]}`,
    f:`${F(sp('a'),sp('b'))} = ${F(sp('c'),sp('d'))} &rarr; ${xi} = ${F(sp(c.oth[0])+' · '+sp(c.oth[1]),sp(c.lone))}`,
-   p:`1.º Escribe x =. 2.º Abajo, el de <span class="${c.cls}">color</span>, que acompaña a la x en su diagonal. 3.º Arriba, multiplica los dos de la otra diagonal (<span class="r">rojo</span> y <span class="r2">granate</span>).`};
+   p:`1.º Escribe x =. 2.º Abajo, el <span class="bl">azul</span>, que acompaña a la x en su diagonal. 3.º Arriba, multiplica los dos de la otra diagonal (<span class="r">rojo</span> y <span class="r2">granate</span>).`};
 };
 const SECTIONS=[
- {id:'razon',btn:'<b>Razón</b><span>a : b</span>',rule:{h:'Razón',f:`${F('<span class="pu">a</span>','<span class="gr">b</span>')} &nbsp;«a es a b»`,p:'Una razón compara dos cantidades mediante un cociente.'},draw:razon,mh:650},
- {id:'proporcion',btn:'<b>Proporción</b><span>a·d = b·c</span>',rule:{h:'Proporción',f:`${F('a','b')} = ${F('c','d')} &rarr; <span class="bl">a · d</span> = <span class="or">b · c</span>`,p:'Una proporción es una igualdad de dos razones. El producto de los extremos es igual al producto de los medios.'},draw:proporcion,mh:680},
+ {id:'razon',btn:'<b>Razón</b><span>a : b</span>',rule:{h:'Razón',f:`${F('<span class="te">a</span>','<span class="brn">b</span>')} &nbsp;«a es a b»`,p:'Una razón compara dos cantidades mediante un cociente.'},draw:razon,mh:650},
+ {id:'proporcion',btn:'<b>Proporción</b><span>a·d = b·c</span>',rule:{h:'Proporción',f:`${F('a','b')} = ${F('c','d')} &rarr; <span class="r">a · d</span> = <span class="r2">b · c</span>`,p:'Una proporción es una igualdad de dos razones. El producto de los extremos es igual al producto de los medios.'},draw:proporcion,mh:680},
  ...CASES.map((c,i)=>({id:'caso'+(i+1),btn:mini(c.x,c.col)+`<b>Caso ${i+1}</b>`,rule:caseRule(i),draw:p=>caseDraw(c,p),mh:700})),
- {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="or">8</span>·<span class="pu">15</span>','6')} = ${F('<span class="or">2·4</span>·<span class="pu">3·5</span>','2·3')} = <span class="or">4</span>·<span class="pu">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[cur.exI],p),mh:600,ex:SIMP,exI:0,lab:(e,i)=>`Ejemplo ${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}`},
+ {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="r">8</span>·<span class="r2">15</span>','<span class="bl">6</span>')} = ${F('<span class="r">2·4</span>·<span class="r2">3·5</span>','<span class="bl">2·3</span>')} = <span class="r">4</span>·<span class="r2">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[cur.exI],p),mh:600,ex:SIMP,exI:0,lab:(e,i)=>`Ejemplo ${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}`},
  {id:'directa',btn:'<b>Regla de 3</b><span>D · directa</span>',steps:true,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='D'),exI:0,lab:(e,i)=>`Ejemplo ${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
  {id:'inversa',btn:'<b>Regla de 3</b><span>I · inversa</span>',steps:true,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='I'),exI:0,lab:(e,i)=>`Ejemplo ${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)}
 ];
@@ -529,6 +537,9 @@ document.getElementById('rst').addEventListener('click',()=>{prog=0;stopAt=1;set
 rng.addEventListener('input',()=>{prog=+rng.value;stopAt=1;setPlay(false);draw()});
 document.getElementById('spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;document.querySelectorAll('#spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function frame(t){if(playing){prog+=Math.min(100,t-last)/(cur.dur||BASE)*speed;if(prog>=stopAt){prog=stopAt;setPlay(false)}draw()}last=t;requestAnimationFrame(frame)}
+{const cb=document.getElementById('calm');const setCalm=v=>{document.body.classList.toggle('calm',v);cb.setAttribute('aria-pressed',v);try{localStorage.setItem('calm',v?'1':'0')}catch(e){}draw&&draw()};
+ let v=false;try{v=localStorage.getItem('calm')==='1'}catch(e){}document.body.classList.toggle('calm',v);cb.setAttribute('aria-pressed',v);
+ cb.addEventListener('click',()=>setCalm(!document.body.classList.contains('calm')))}
 select('razon');requestAnimationFrame(frame);
 matchMedia('(max-width:600px)').addEventListener('change',()=>draw());
 }
