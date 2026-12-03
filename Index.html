@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proporciones: calcular la x</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm classroom tool, one idea per screen, nothing that distracts (TEA-friendly)
+   IDEA: the textbook's coloured-dot cards brought to life: pieces travel, nothing vanishes
+   PICTURE: large animated stage, dot model above, numeric example below, same motion
+   COLOUR and TYPE: white ground; red = the pair you multiply, one colour = the term you divide by; Atkinson Hyperlegible
+   LAYOUT: fixed header with button grid, rule box, stage, caption, controls */
+:root{color-scheme:light;--bg:#f7f6f2;--ink:#1d2330;--mut:#5b6473;--line:#d9dde4;--card:#fff;--red:#d64545;--blue:#1f6fd1;--pur:#7a3fb0;--yel:#a87800;--grn:#2e8a4a;--org:#d97a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px max(3vw,10px)}
+h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,36px);line-height:1.1;text-wrap:balance}
+h1 .ver{font-size:.4em;border:1px solid var(--line);border-radius:8px;padding:1px 6px}
+h1 span{font-weight:400;color:var(--mut);font-size:.5em;margin-left:.3em;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+nav button{font:inherit;font-size:14px;min-height:58px;padding:4px 6px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15}
+nav button svg{width:64px;height:30px}
+nav button b{font-size:15px}
+nav button:hover:not(:disabled){border-color:#9aa3b2}
+nav button[aria-pressed=true]{border-color:var(--red);background:#fdeeee}
+nav button:disabled{opacity:.45;cursor:not-allowed;border-style:dashed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:16px max(3vw,10px) 40px}
+.rule{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.rule h2{margin:0;font-size:20px;flex:1 1 220px}
+.rule .f{font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rule p{margin:0;flex:1 1 100%;color:var(--mut);font-size:16px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15}
+.fr>span:last-child{border-top:2.5px solid currentColor;padding:0 4px;min-width:1.4em;text-align:center}
+.fr>span:first-child{padding:0 4px}
+.fr{color:var(--ink)}
+.r{color:var(--red);font-weight:700}.r2{color:#8e1b3c;font-weight:700}.bl{color:var(--blue);font-weight:700}.pu{color:var(--pur);font-weight:700}.ye{color:var(--yel);font-weight:700}.gr{color:var(--grn);font-weight:700}.or{color:var(--org);font-weight:700}
+i.x{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:4px 14px;border:2px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.stage{margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;aspect-ratio:860/460;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.cap{margin:0;padding:12px 16px;min-height:3.6em;font-size:clamp(17px,2.4vw,20px);border-top:1px solid var(--line);background:#fffdf5}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.ctl .b{font:inherit;font-size:16px;min-height:46px;min-width:46px;padding:4px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}
+.ctl .b.alt{background:#fff;color:var(--ink)}
+.ctl input[type=range]{flex:1 1 220px;height:44px;accent-color:var(--red)}
+.spd{display:flex;gap:4px}
+.spd button{font:inherit;font-size:15px;min-height:44px;padding:4px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
+.spd button[aria-pressed=true]{border-color:var(--ink);background:#eef0f4;font-weight:700}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+.cmp div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px}
+.cmp div.ok{border-color:var(--grn)}
+.cmp strong{display:block;font-size:15px;color:var(--mut)}
+.tip{margin-top:14px;font-size:16px;color:var(--mut)}
+@media(max-width:600px){header{padding:6px 8px}h1{font-size:22px;margin-bottom:6px}h1 span{display:none}h1 span.ver{display:inline}nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav button{min-height:46px;font-size:12px;padding:2px}nav button span{display:none}nav button:disabled{display:none}nav button svg{width:46px;height:20px}nav button b{font-size:13px}.rule .f{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Proporciones <span>Cálculo del término desconocido</span> <span class="ver">v1.4</span></h1>
+  <nav id="nav" aria-label="Apartados"></nav>
+</header>
+<main>
+  <section class="rule" id="rule" aria-live="polite"></section>
+  <div id="chips" class="chips" hidden></div>
+  <div class="stage">
+    <svg id="st" viewBox="0 0 860 460" role="img" aria-label="Animación"></svg>
+    <p class="cap" id="cap" aria-live="polite"></p>
+  </div>
+  <div class="ctl">
+    <button class="b" id="play" type="button">▶ Reproducir</button>
+    <button class="b alt" id="rst" type="button" aria-label="Volver al principio">↺</button>
+    <input type="range" id="rng" min="0" max="1" step="0.001" value="0" aria-label="Avance de la animación">
+    <div class="spd" id="spd" role="group" aria-label="Velocidad">
+      <button type="button" data-s="1">1x</button>
+      <button type="button" data-s="0.5" aria-pressed="true">0,5x</button>
+      <button type="button" data-s="0.25">0,25x</button>
+    </div>
+  </div>
+  <div id="extra"></div>
+</main>
+<script>
+{
+const C={red:'#d64545',blue:'#1f6fd1',pur:'#7a3fb0',yel:'#e8b400',yelT:'#a87800',grn:'#2e8a4a',red2:'#8e1b3c',ink:'#1d2330',mut:'#8a93a3',org:'#d97a00'};
+const svg=document.getElementById('st'),cap=document.getElementById('cap'),rng=document.getElementById('rng'),playB=document.getElementById('play');
+const clamp=t=>t<0?0:t>1?1:t;
+const ease=t=>{t=clamp(t);return t<.5?2*t*t:1-((-2*t+2)**2)/2};
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fly=(P,Q,t,arc=45)=>[lerp(P[0],Q[0],t),lerp(P[1],Q[1],t)-Math.sin(Math.PI*t)*arc];
+const T=(x,y,s,col,o=1,sz=42,ex='')=>o<=0?'':`<text x="${x}" y="${y}" fill="${col}" opacity="${o}" font-size="${sz}" font-weight="700" text-anchor="middle" dominant-baseline="central" ${ex}>${s}</text>`;
+const X=(x,y,o=1,sz=46)=>T(x,y,'x',C.ink,o,sz,'font-style="italic"');
+const dot=(x,y,col,o=1,r=20)=>o<=0?'':`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="${o}"/>`;
+const bar=(cx,y,w,t=1,col=C.ink)=>t<=0?'':`<line x1="${cx-w/2}" y1="${y}" x2="${cx-w/2+w*t}" y2="${y}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+const ln=(P,Q,t,col,w=6,o=1)=>t<=0?'':`<line x1="${P[0]}" y1="${P[1]}" x2="${lerp(P[0],Q[0],t)}" y2="${lerp(P[1],Q[1],t)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const ring=(x,y,col,o,r=32,fill='none')=>o<=0?'':`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${col}" stroke-width="4" opacity="${o}"/>`;
+const lab=(x,y,s,col=C.mut,sz=18,anc='start')=>`<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" text-anchor="${anc}" dominant-baseline="central">${s}</text>`;
+const arrow=(x1,x2,y,t)=>t<=0?'':ln([x1,y],[x2,y],t,C.ink,4)+(t>=1?`<path d="M${x2-14} ${y-10} L${x2} ${y} L${x2-14} ${y+10}" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:'');
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const xi='<i class="x">x</i>';
+
+/* ---------- Razón ---------- */
+function razon(p){
+  let s='';
+  const pur=[150,200,250].map(x=>[x,90]),grn=[330,380,430,480,530].map(x=>[x,90]);
+  s+=lab(200,40,'chicas',C.pur,20,'middle')+lab(430,40,'chicos',C.grn,20,'middle');
+  pur.forEach(P=>s+=dot(P[0],P[1],C.pur));grn.forEach(P=>s+=dot(P[0],P[1],C.grn));
+  const pt=[150,200,250].map(x=>[x+20,215]),gt=[90,145,200,255,310].map(x=>[x+20,325]);
+  pur.forEach((P,i)=>{const t=ease(seg(p,.12+i*.03,.36+i*.03));if(t>0){const Q=fly(P,pt[i],t);s+=dot(Q[0],Q[1],C.pur)}});
+  grn.forEach((P,i)=>{const t=ease(seg(p,.2+i*.03,.42+i*.03));if(t>0){const Q=fly(P,gt[i],t);s+=dot(Q[0],Q[1],C.grn)}});
+  s+=bar(220,270,300,ease(seg(p,.44,.52)));
+  s+=arrow(410,480,270,ease(seg(p,.54,.6)));
+  const o=seg(p,.6,.68);
+  s+=T(560,215,'3',C.pur,o,52)+bar(560,270,70,o>0?1:0)+T(560,325,'5',C.grn,o,52);
+  s+=T(640,270,'=',C.ink,seg(p,.72,.78),46)+T(720,270,'0,6',C.ink,seg(p,.74,.82),46);
+  s+=T(560,415,'Se lee «3 es a 5»',C.ink,seg(p,.86,.94),28);
+  cap.textContent=p<.12?'En un grupo hay 3 chicas y 5 chicos. Queremos compararlos.'
+   :p<.54?'Ponemos las chicas arriba y los chicos abajo, separados por una raya.'
+   :p<.72?'La razón de chicas a chicos es 3/5.'
+   :p<.86?'Una razón es un cociente: 3 : 5 = 0,6.'
+   :'La razón 3/5 se lee «3 es a 5». Compara dos cantidades dividiendo.';
+  return s;
+}
+
+/* ---------- Proporción ---------- */
+function proporcion(p){
+  let s='';
+  const rows=[{Y:120,v:{a:'a',b:'b',c:'c',d:'d'},it:1},{Y:305,v:{a:6,b:8,c:15,d:20},it:0}];
+  const eqL=[{Y:120,x:[500,540,580,630,680,720,760]},{Y:305,x:[490,530,575,630,680,720,765]}];
+  rows.forEach((r,ri)=>{
+    const Y=r.Y,P={a:[110,Y-42],b:[110,Y+42],c:[270,Y-42],d:[270,Y+42]};
+    const oe=seg(p,.15,.25),om=seg(p,.35,.45);
+    // líneas suaves que unen extremos (a-d) y medios (b-c)
+    const link=(P1,P2,bow,col,t)=>{if(t<=0)return'';const dx=P2[0]-P1[0],dy=P2[1]-P1[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+      const A=[P1[0]+ux*34,P1[1]+uy*34],B=[P2[0]-ux*34,P2[1]-uy*34],M=[(A[0]+B[0])/2-uy*bow,(A[1]+B[1])/2+ux*bow];
+      return `<path d="M${A[0]} ${A[1]} Q${M[0]} ${M[1]} ${B[0]} ${B[1]}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity=".45" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-t}"/>`};
+    s+=link(P.a,P.d,-55,C.blue,ease(seg(p,.2,.32)));
+    s+=link(P.b,P.c,55,C.org,ease(seg(p,.4,.52)));
+    ['a','d'].forEach(k=>s+=ring(P[k][0],P[k][1],C.blue,oe,30,'#e6effc'));
+    ['b','c'].forEach(k=>s+=ring(P[k][0],P[k][1],C.org,om,30,'#fdf0dc'));
+    for(const k in P){const ex=r.it?'font-style="italic"':'';s+=T(P[k][0],P[k][1],r.v[k],C.ink,1,40,ex)}
+    s+=bar(110,Y,70)+bar(270,Y,70)+T(190,Y,'=',C.ink,1,40,'stroke="#fff" stroke-width="10" paint-order="stroke"');
+    const E=eqL[ri].x;const tgt={a:E[0],d:E[2],b:E[4],c:E[6]};
+    ['a','d','b','c'].forEach((k,i)=>{const t=ease(seg(p,.55+i*.05,.7+i*.05));if(t>0){const Q=fly(P[k],[tgt[k],Y],t,40);s+=T(Q[0],Q[1],r.v[k],(k==='a'||k==='d')?C.blue:C.org,1,40,r.it?'font-style="italic"':'')}});
+    s+=T(E[1],Y,'·',C.blue,seg(p,.62,.66),40)+T(E[5],Y,'·',C.org,seg(p,.75,.8),40)+T(E[3],Y,'=',C.ink,seg(p,.7,.74),40);
+  });
+  if(p>=.15){s+=lab(42,78,'extremo',C.blue,17,'middle')+lab(338,162,'extremo',C.blue,17,'middle')}
+  if(p>=.35){s+=lab(42,162,'medio',C.org,17,'middle')+lab(338,78,'medio',C.org,17,'middle')}
+  const o=seg(p,.86,.94);
+  s+=T(570,405,'120',C.blue,o,40)+T(630,405,'=',C.ink,o,40)+T(690,405,'120',C.org,o,40)+T(760,405,'✓',C.grn,seg(p,.92,.98),40);
+  cap.textContent=p<.15?'Una proporción es una igualdad entre dos razones: 6/8 = 15/20.'
+   :p<.35?'Los extremos son el primero y el último: a y d (6 y 20).'
+   :p<.55?'Los medios son los del centro: b y c (8 y 15).'
+   :p<.86?'Multiplicamos los extremos y multiplicamos los medios.'
+   :'Producto de extremos = producto de medios: 6 · 20 = 8 · 15 = 120.';
+  return s;
+}
+
+/* ---------- Casos de la x ---------- */
+const CASES=[
+ {x:'d',lone:'a',col:C.blue,colT:C.blue,v:{a:6,b:8,c:15,d:20},cls:'bl'},
+ {x:'c',lone:'b',col:C.pur,colT:C.pur,v:{a:4,b:10,c:6,d:15},cls:'pu'},
+ {x:'b',lone:'c',col:C.yel,colT:C.yelT,v:{a:9,b:21,c:6,d:14},cls:'ye'},
+ {x:'a',lone:'d',col:C.grn,colT:C.grn,v:{a:15,b:12,c:10,d:8},cls:'gr'}
+];
+CASES.forEach(c=>{c.oth=['a','b','c','d'].filter(k=>k!==c.x&&k!==c.lone);c.ans=c.v[c.x]});
+const sq=(x,y,col,o=1)=>o<=0?'':`<rect x="${x-19}" y="${y-19}" width="38" height="38" rx="7" fill="${col}" opacity="${o}"/>`;
+function caseDraw(cs,p){
+  let s='';
+  [{Y:120,m:'dot'},{Y:320,m:'num'}].forEach(r=>{
+    const Y=r.Y,P={a:[110,Y-42],b:[110,Y+42],c:[270,Y-42],d:[270,Y+42]};
+    s+=lab(14,Y-88,r.m==='dot'?'Modelo':'Ejemplo',C.mut,17);
+    const t=ease(seg(p,.12,.3));
+    const xAD=(cs.x==='a'||cs.x==='d');
+    s+=ln([75,Y-77],[305,Y+77],t,xAD?cs.col:C.red,7,.35);
+    s+=ln([75,Y+77],[305,Y-77],t,xAD?C.red:cs.col,7,.35);
+    const term=(k,Q,o=1)=>{
+      if(k===cs.x)return X(Q[0],Q[1],o);
+      if(k===cs.lone)return r.m==='dot'?dot(Q[0],Q[1],cs.col,o):T(Q[0],Q[1],cs.v[k],cs.colT,o,40);
+      const second=k===cs.oth[1],col=second?C.red2:C.red;
+      if(r.m==='dot')return second?sq(Q[0],Q[1],col,o):dot(Q[0],Q[1],col,o);
+      return T(Q[0],Q[1],cs.v[k],col,o,40);
+    };
+    for(const k in P)s+=term(k,P[k]);
+    s+=bar(110,Y,70)+bar(270,Y,70)+T(190,Y,'=',C.ink,1,40);
+    s+=arrow(335,415,Y,ease(seg(p,.28,.34)));
+    // 1) x =
+    const tx=ease(seg(p,.34,.46));if(tx>0){const Q=fly(P[cs.x],[470,Y],tx,50);s+=X(Q[0],Q[1])}
+    s+=T(515,Y,'=',C.ink,seg(p,.44,.48),40);
+    // 2) denominador: el que acompaña a la x
+    s+=bar(620,Y,140,ease(seg(p,.48,.52)));
+    const D=[620,Y+42],tl=ease(seg(p,.5,.62));if(tl>0)s+=term(cs.lone,fly(P[cs.lone],D,tl,80));
+    const ol=seg(p,.6,.66);
+    if(ol>0)s+=`<g opacity="${ol}"><path d="M672 ${Y+42} L688 ${Y+34} L688 ${Y+50} Z" fill="${cs.col}"/><rect x="688" y="${Y+28}" width="160" height="28" rx="14" fill="#fff" stroke="${cs.col}" stroke-width="2.5"/>${lab(768,Y+42,'acompaña a la x',C.ink,16,'middle')}</g>`;
+    // 3) numerador: producto de la otra diagonal
+    const N=[[575,Y-42],[665,Y-42]];
+    cs.oth.forEach((k,i)=>{const tt=ease(seg(p,.66+i*.07,.78+i*.07));if(tt>0)s+=term(k,fly(P[k],N[i],tt))});
+    s+=T(620,Y-42,'·',C.ink,seg(p,.84,.87),44);
+    if(r.m==='num'){const o=seg(p,.9,.97);s+=T(728,Y,'=',C.ink,o,40)+T(790,Y,cs.ans,C.ink,o,44)}
+  });
+  const v=cs.v,[o1,o2]=cs.oth;
+  cap.textContent=p<.12?'Esta es la proporción. Buscamos el valor de x.'
+   :p<.34?'Trazamos las diagonales. La x está en la diagonal de color; la otra diagonal tiene un rojo y un granate.'
+   :p<.5?'Primero escribimos «x =».'
+   :p<.66?`Abajo ponemos el número que acompaña a la x en su diagonal: ${v[cs.lone]}.`
+   :p<.9?`Arriba multiplicamos los dos de la otra diagonal: ${v[o1]} · ${v[o2]}.`
+   :`Calculamos: x = ${cs.ans}. Antes de multiplicar, mira si puedes simplificar (botón «Simplificar»).`;
+  return s;
+}
+
+/* ---------- Simplificar ---------- */
+const SIMP=[
+ {prop:[6,8,15,'x'],a:8,af:[2,4],b:15,bf:[3,5],c:6,cf:[2,3],m:[[0,0],[2,1]]},
+ {prop:['x',12,10,8],a:12,af:[4,3],b:10,bf:[2,5],c:8,cf:[4,2],m:[[0,0],[2,1]]},
+ {prop:[9,'x',6,14],a:9,af:[3,3],b:14,bf:[2,7],c:6,cf:[2,3],m:[[2,0],[0,1]]},
+ {prop:[45,25,36,'x'],a:25,af:[5,5],b:36,bf:[4,9],c:45,cf:[5,9],m:[[0,0],[3,1]]},
+ {prop:[21,18,35,'x'],a:18,af:[6,3],b:35,bf:[5,7],c:21,cf:[3,7],m:[[1,0],[3,1]]}
+];
+const PC=[C.blue,C.grn,C.pur];
+const tw=t=>t==='·'?28:String(t).length*24+16;
+function lay(toks,start,center=true){const W=toks.reduce((a,t)=>a+tw(t),0);let x=center?start-W/2:start;return {W,pos:toks.map(t=>{const c=x+tw(t)/2;x+=tw(t);return c})}}
+const withDots=a=>a.flatMap((v,i)=>i?['·',v]:[v]);
+function simpDraw(e,P0){
+  let s='';
+  const Y=[80,228,378],FX=575,CA=C.org,CB=C.pur;
+  // 0) la proporcion de la que venimos
+  const pp=[[70,Y[0]-40],[70,Y[0]+40],[190,Y[0]-40],[190,Y[0]+40]];
+  const pcol=v=>v===e.a?CA:v===e.b?CB:C.ink;
+  e.prop.forEach((v,i)=>s+=v==='x'?X(pp[i][0],pp[i][1],1,40):T(pp[i][0],pp[i][1],v,pcol(v),1,36));
+  s+=bar(70,Y[0],60)+bar(190,Y[0],60)+T(130,Y[0],'=',C.ink,1,36);
+  s+=arrow(232,292,Y[0],ease(seg(P0,.02,.05)));
+  const from=v=>pp[e.prop.indexOf(v)],t0=k=>ease(seg(P0,.04+k*.02,.09+k*.02));
+  const p=seg(P0,.12,1);
+  const nf=[...e.af,...e.bf],nc=nf.map((_,i)=>i<e.af.length?CA:CB);
+  const remI=nf.map((_,i)=>i).filter(i=>!e.m.some(m=>m[0]===i));
+  const res=e.a*e.b/e.c;
+  // linea 1: x = a·b / c   (a y b en colores distintos)
+  {const t=t0(0);if(t>0){const R=fly(from('x'),[330,Y[0]],t,40);s+=X(R[0],R[1])}}s+=T(370,Y[0],'=',C.ink,seg(P0,.06,.08),40);
+  const n1=lay([e.a,'·',e.b],FX),d1=lay([e.c],FX);
+  const mv=(v,Q,t,col)=>{if(t<=0)return'';const R=fly(from(v),Q,t,40);return T(R[0],R[1],v,col,1,40)};
+  s+=bar(FX,Y[0],Math.max(n1.W,d1.W)+30,ease(seg(P0,.06,.08)));
+  s+=mv(e.c,[d1.pos[0],Y[0]+40],t0(1),C.ink)+mv(e.a,[n1.pos[0],Y[0]-40],t0(2),CA)+mv(e.b,[n1.pos[2],Y[0]-40],t0(3),CB)+T(n1.pos[1],Y[0]-40,'·',C.ink,seg(P0,.1,.12),40);
+  // linea 2
+  const nt=withDots(nf),dt=withDots(e.cf),n2=lay(nt,FX),d2=lay(dt,FX);
+  const nIdx=[],dIdx=[];nt.forEach((t,i)=>{if(t!=='·')nIdx.push(i)});dt.forEach((t,i)=>{if(t!=='·')dIdx.push(i)});
+  s+=T(370,Y[1],'=',C.ink,seg(p,.08,.12),40)+bar(FX,Y[1],Math.max(n2.W,d2.W)+30,ease(seg(p,.08,.14)));
+  // emparejamientos
+  const H0=.6,H1=.75,sp=(H1-H0)/e.m.length,ringN={},ringD={};
+  e.m.forEach((m,k)=>{ringD[m[1]]={col:PC[k],o:seg(p,H0+k*sp,H0+k*sp+sp*.3)};ringN[m[0]]={col:PC[k],o:seg(p,H0+k*sp+sp*.5,H0+k*sp+sp*.8)}});
+  const piece=(f,col,par,Q,t,rg)=>{if(t<=0)return'';let o='';const R=fly(par,Q,t,-30);
+    if(rg&&t>=1)o+=ring(Q[0],Q[1],rg.col,rg.o,24,rg.o>0?rg.col+'22':'none');
+    o+=T(R[0],R[1],f,col,1,40);
+    if(rg)o+=ln([Q[0]-18,Q[1]+22],[Q[0]+18,Q[1]-22],ease(seg(p,.76,.84)),rg.col,5);return o};
+  // 1) primero el denominador
+  e.cf.forEach((f,i)=>s+=piece(f,C.ink,[d1.pos[0],Y[0]+40],[d2.pos[dIdx[i]],Y[1]+40],ease(seg(p,.12+i*.04,.24+i*.04)),ringD[i]));
+  dt.forEach((t,i)=>{if(t==='·')s+=T(d2.pos[i],Y[1]+40,'·',C.ink,seg(p,.2,.26),40)});
+  // 2) pausa: pregunta
+  const qo=Math.min(seg(p,.28,.32),1-seg(p,.42,.46));
+  if(qo>0){const q=`¿Puedo conseguir ${e.cf.join(' y ')} en el numerador?`,w=q.length*10.5+30;
+    s+=`<g opacity="${qo}"><rect x="${FX-w/2}" y="${Y[1]-62}" width="${w}" height="44" rx="22" fill="#fffbe6" stroke="${C.yel}" stroke-width="3"/>${lab(FX,Y[1]-40,q,C.ink,20,'middle')}</g>`}
+  // 3) descomponer el numerador, cada número con su color
+  nf.forEach((f,i)=>{const fromA=i<e.af.length,par=[n1.pos[fromA?0:2],Y[0]-40],st=fromA?.46+i*.03:.53+(i-e.af.length)*.03;
+    s+=piece(f,nc[i],par,[n2.pos[nIdx[i]],Y[1]-40],ease(seg(p,st,st+.08)),ringN[i])});
+  nt.forEach((t,i)=>{if(t==='·')s+=T(n2.pos[i],Y[1]-40,'·',C.ink,seg(p,.54,.6),40)});
+  // 4) lo que queda
+  s+=T(370,Y[2],'=',C.ink,seg(p,.84,.87),40);
+  const rt=withDots(remI.map(i=>nf[i])),l3=lay(rt,405,false);
+  remI.forEach((ni,j)=>{const t=ease(seg(p,.85+j*.02,.93+j*.02));if(t>0){const R=fly([n2.pos[nIdx[ni]],Y[1]-40],[l3.pos[j*2],Y[2]],t,-20);s+=T(R[0],R[1],nf[ni],nc[ni],1,40)}});
+  rt.forEach((t,i)=>{if(t==='·')s+=T(l3.pos[i],Y[2],'·',C.ink,seg(p,.92,.95),40)});
+  const ex=405+l3.W;
+  s+=T(ex+32,Y[2],'=',C.ink,seg(p,.94,.97),40)+T(ex+95,Y[2],res,C.ink,seg(p,.95,.99),46);
+  const k=Math.min(e.m.length-1,Math.floor((p-H0)/sp)),f=k>=0?e.cf[e.m[k][1]]:0;
+  cap.textContent=P0<.12?`Partimos de la proporción ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]} y despejamos la x.`
+   :p<.1?'Ya tenemos la x despejada. ¡No multipliques todavía!'
+   :p<.28?`Primero descomponemos el denominador: ${e.c} = ${e.cf.join(' · ')}.`
+   :p<.46?`Pausa: ¿puedo conseguir ${e.cf.join(' y ')} en el numerador? Piensa un momento…`
+   :p<H0?`Ahora descomponemos el numerador: ${e.a} = ${e.af.join(' · ')} y ${e.b} = ${e.bf.join(' · ')}. Cada uno con su color.`
+   :p<H1?`Emparejamos: el ${f} de abajo… ¡también está arriba!`
+   :p<.84?'Los tachamos: un factor arriba y el mismo abajo se anulan (su cociente es 1).'
+   :`Multiplicamos lo que queda: x = ${remI.map(i=>nf[i]).join(' · ')} = ${res}. ¡Sin divisiones difíciles!`;
+  return s;
+}
+
+/* ---------- Secciones (añadir aquí las siguientes: regla de tres directa, inversa...) ---------- */
+const mini=(xp,col)=>{const P={a:[14,8],b:[14,26],c:[48,8],d:[48,26]};let s='<svg viewBox="0 0 64 34" aria-hidden="true">';
+  for(const k in P){const [x,y]=P[k];s+=k===xp?`<text x="${x}" y="${y}" font-size="15" font-style="italic" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${C.ink}">x</text>`:(({a:'d',b:'c',c:'b',d:'a'})[xp]===k?`<circle cx="${x}" cy="${y}" r="5.5" fill="${col}"/>`:(k===['a','b','c','d'].filter(q=>q!==xp&&q!==({a:'d',b:'c',c:'b',d:'a'})[xp])[1]?`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="${C.red2}"/>`:`<circle cx="${x}" cy="${y}" r="5.5" fill="${C.red}"/>`))}
+  return s+`<line x1="5" y1="17" x2="23" y2="17" stroke="${C.ink}" stroke-width="2"/><line x1="39" y1="17" x2="57" y2="17" stroke="${C.ink}" stroke-width="2"/><text x="31" y="17" font-size="13" text-anchor="middle" dominant-baseline="central" fill="${C.ink}">=</text></svg>`};
+const caseRule=(i)=>{
+  const c=CASES[i],L={a:'a',b:'b',c:'c',d:'d'};
+  const sp=k=>k===c.x?xi:`<span class="${k===c.lone?c.cls:(k===c.oth[1]?'r2':'r')}">${L[k]}</span>`;
+  return {h:`Caso ${i+1}: la x ${['abajo a la derecha','arriba a la derecha','abajo a la izquierda','arriba a la izquierda'][i]}`,
+   f:`${F(sp('a'),sp('b'))} = ${F(sp('c'),sp('d'))} &rarr; ${xi} = ${F(sp(c.oth[0])+' · '+sp(c.oth[1]),sp(c.lone))}`,
+   p:`1.º Escribe x =. 2.º Abajo, el de <span class="${c.cls}">color</span>, que acompaña a la x en su diagonal. 3.º Arriba, multiplica los dos de la otra diagonal (<span class="r">rojo</span> y <span class="r2">granate</span>).`};
+};
+const SECTIONS=[
+ {id:'razon',btn:'<b>Razón</b><span>a : b</span>',rule:{h:'Razón',f:`${F('<span class="pu">a</span>','<span class="gr">b</span>')} &nbsp;«a es a b»`,p:'Una razón compara dos cantidades mediante un cociente.'},draw:razon},
+ {id:'proporcion',btn:'<b>Proporción</b><span>a·d = b·c</span>',rule:{h:'Proporción',f:`${F('a','b')} = ${F('c','d')} &rarr; <span class="bl">a · d</span> = <span class="or">b · c</span>`,p:'Una proporción es una igualdad de dos razones. El producto de los extremos es igual al producto de los medios.'},draw:proporcion},
+ ...CASES.map((c,i)=>({id:'caso'+(i+1),btn:mini(c.x,c.col)+`<b>Caso ${i+1}</b>`,rule:caseRule(i),draw:p=>caseDraw(c,p)})),
+ {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="or">8</span>·<span class="pu">15</span>','6')} = ${F('<span class="or">2·4</span>·<span class="pu">3·5</span>','2·3')} = <span class="or">4</span>·<span class="pu">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[exI],p),chips:true},
+ {id:'directa',btn:'<b>Regla de 3</b><span>directa</span>',soon:true},
+ {id:'inversa',btn:'<b>Regla de 3</b><span>inversa</span>',soon:true}
+];
+
+let cur=SECTIONS[0],prog=0,playing=false,speed=.5,last=0,exI=0;
+const BASE=6000;
+const nav=document.getElementById('nav'),rule=document.getElementById('rule'),chips=document.getElementById('chips'),extra=document.getElementById('extra');
+nav.innerHTML=SECTIONS.map(s=>`<button type="button" data-id="${s.id}" ${s.soon?'disabled title="Próximamente"':''} aria-pressed="false">${s.btn}${s.soon?'<span>próximamente</span>':''}</button>`).join('');
+function setPlay(v){playing=v;playB.textContent=v?'❚❚ Pausa':'▶ Reproducir'}
+function renderExtra(){
+  if(cur.id!=='simplificar'){extra.innerHTML='<p class="tip">Usa el deslizador para ir hacia delante o hacia atrás, paso a paso.</p>';return}
+  const e=SIMP[exI],nf=[...e.af,...e.bf],rem=nf.filter((_,i)=>!e.m.some(m=>m[0]===i)),res=e.a*e.b/e.c;
+  extra.innerHTML=`<div class="cmp"><div><strong>Sin simplificar</strong>${e.a} · ${e.b} = ${e.a*e.b} &nbsp;y luego&nbsp; ${e.a*e.b} : ${e.c} = ${res}</div><div class="ok"><strong>Con ojo matemático</strong>${rem.join(' · ')} = ${res} &nbsp;(sin dividir)</div></div><p class="tip">Truco: mira primero el denominador y pregúntate «¿dónde está este número escondido arriba?».</p>`;
+}
+function select(id){
+  cur=SECTIONS.find(s=>s.id===id);
+  nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  rule.innerHTML=`<h2>${cur.rule.h}</h2><div class="f">${cur.rule.f}</div><p>${cur.rule.p}</p>`;
+  chips.hidden=!cur.chips;
+  if(cur.chips)chips.innerHTML=SIMP.map((e,i)=>`<button type="button" data-e="${i}" aria-pressed="${i===exI}">Ejemplo ${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}</button>`).join('');
+  prog=0;setPlay(false);renderExtra();draw();
+}
+function draw(){svg.innerHTML=cur.draw(prog);rng.value=prog}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)select(b.dataset.id)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;exI=+b.dataset.e;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));prog=0;setPlay(false);renderExtra();draw()});
+playB.addEventListener('click',()=>{if(prog>=1)prog=0;setPlay(!playing)});
+document.getElementById('rst').addEventListener('click',()=>{prog=0;setPlay(false);draw()});
+rng.addEventListener('input',()=>{prog=+rng.value;setPlay(false);draw()});
+document.getElementById('spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;document.querySelectorAll('#spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function frame(t){if(playing){prog+=Math.min(100,t-last)/BASE*speed;if(prog>=1){prog=1;setPlay(false)}draw()}last=t;requestAnimationFrame(frame)}
+select('razon');requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
