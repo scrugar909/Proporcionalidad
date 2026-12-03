@@ -1,4 +1,17 @@
-# Registro de cambios - Proporciones
+# Registro de cambios - Proporcionalidad
+
+## v2.1 (2026-12-03)
+- La app pasa a llamarse «Proporcionalidad».
+- Menú por temas con iconos: Razón y proporción, Término desconocido, Simplificar con ojo matemático y Proporcionalidad simple. En el ordenador, menú lateral fijo; en el móvil, menú escondido (☰) con animación suave.
+- Adaptación al móvil: todas las animaciones se colocan en vertical en pantallas estrechas.
+- Regla de tres:
+  - Paso 1: se resaltan en el enunciado lo que nos preguntan y las magnitudes; bajan las cabeceras con sus unidades; los datos destellan y bajan por parejas.
+  - Paso 2 (inversa): la flecha doble y el cartel «¡No lo olvides!» destellan 3 veces, y otra vez al dar la vuelta.
+  - Paso 3: toda la tabla baja a la vez y forma la proporción.
+  - Paso 4: flecha de deducción (→) tras la proporción; diagonales del producto cruzado; factorización tipo «mitosis»; tachado pareja a pareja con pausa.
+  - Paso 5: comprobación marcando de nuevo el producto cruzado; solución con unidades y aviso «⚠️ ¡No olvides las unidades!».
+  - El botón Reproducir avanza paso a paso.
+- Corregido: los botones de ejemplos aparecían en apartados que no les correspondían.
 
 ## v2.0 (2026-12-03)
 - Nuevos botones «Regla de 3 · D» y «Regla de 3 · I» con el algoritmo en 5 pasos:
