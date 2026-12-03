@@ -61,7 +61,7 @@ i.x{font-weight:700}
 </head>
 <body>
 <header>
-  <h1>Proporciones <span>Cálculo del término desconocido</span> <span class="ver">v1.4</span></h1>
+  <h1>Proporciones <span>Cálculo del término desconocido</span> <span class="ver">v1.5</span></h1>
   <nav id="nav" aria-label="Apartados"></nav>
 </header>
 <main>
@@ -252,9 +252,9 @@ function simpDraw(e,P0){
   const H0=.6,H1=.75,sp=(H1-H0)/e.m.length,ringN={},ringD={};
   e.m.forEach((m,k)=>{ringD[m[1]]={col:PC[k],o:seg(p,H0+k*sp,H0+k*sp+sp*.3)};ringN[m[0]]={col:PC[k],o:seg(p,H0+k*sp+sp*.5,H0+k*sp+sp*.8)}});
   const piece=(f,col,par,Q,t,rg)=>{if(t<=0)return'';let o='';const R=fly(par,Q,t,-30);
-    if(rg&&t>=1)o+=ring(Q[0],Q[1],rg.col,rg.o,24,rg.o>0?rg.col+'22':'none');
     o+=T(R[0],R[1],f,col,1,40);
-    if(rg)o+=ln([Q[0]-18,Q[1]+22],[Q[0]+18,Q[1]-22],ease(seg(p,.76,.84)),rg.col,5);return o};
+    if(rg&&t>=1)o+=ring(Q[0],Q[1],rg.col,rg.o,24,rg.o>0?rg.col+'14':'none');
+    if(rg)o+=ln([Q[0]-18,Q[1]+22],[Q[0]+18,Q[1]-22],ease(seg(p,.76,.84)),rg.col,3.5,.45);return o};
   // 1) primero el denominador
   e.cf.forEach((f,i)=>s+=piece(f,C.ink,[d1.pos[0],Y[0]+40],[d2.pos[dIdx[i]],Y[1]+40],ease(seg(p,.12+i*.04,.24+i*.04)),ringD[i]));
   dt.forEach((t,i)=>{if(t==='·')s+=T(d2.pos[i],Y[1]+40,'·',C.ink,seg(p,.2,.26),40)});
