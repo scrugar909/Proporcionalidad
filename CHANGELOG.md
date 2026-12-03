@@ -1,5 +1,15 @@
 # Registro de cambios - Proporciones
 
+## v2.0 (2026-12-03)
+- Nuevos botones «Regla de 3 · D» y «Regla de 3 · I» con el algoritmo en 5 pasos:
+  1. Tabla (magnitud preguntada a la derecha, x en lo que nos preguntan).
+  2. ¿D o I? (llave roja con la letra; en la inversa, flecha doble junto a la magnitud de la izquierda).
+  3. Proporción (en la inversa se da la vuelta a la fracción de la izquierda).
+  4. Calcular x factorizando (ojo matemático).
+  5. ¿Tiene lógica? Comprobación con el producto cruzado.
+- 3 ejemplos de directa (cepas, cuadernos, tela) y 3 de inversa (obreros, grifos, coche).
+- Botones de paso para ver solo un paso y pregunta interactiva «¿es directa o inversa?».
+
 ## v1.5 (2026-12-03)
 - Simplificar: la raya que tacha los factores es más fina y semitransparente; el número se ve debajo.
 
