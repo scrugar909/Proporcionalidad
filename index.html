@@ -84,14 +84,14 @@ aside h1{font-size:24px;margin:0 0 16px 6px}
 #groups button[aria-current=true]{background:#fdeeee;border-color:var(--red);font-weight:700}
 #groups button[aria-current=true] .n{background:var(--red);color:#fff}
 .gname{margin:0 0 6px;font-weight:700;font-size:20px}
-@media(max-width:760px){.app{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}aside h1{font-size:22px;margin:0 0 6px 4px}#groups{display:grid;grid-template-columns:1fr 1fr;gap:4px}#groups button{min-height:46px;font-size:13px;padding:4px 6px;gap:6px}#groups .n{width:30px;height:30px}#groups .n svg{width:21px;height:21px}.gname{font-size:16px;margin-bottom:4px}}
+@media(max-width:760px),(max-height:500px){.app{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}aside h1{font-size:22px;margin:0 0 6px 4px}#groups{display:grid;grid-template-columns:1fr 1fr;gap:4px}#groups button{min-height:46px;font-size:13px;padding:4px 6px;gap:6px}#groups .n{width:30px;height:30px}#groups .n svg{width:21px;height:21px}.gname{font-size:16px;margin-bottom:4px}}
 .hrow{display:flex;align-items:center;gap:12px;margin-bottom:6px}.hrow .gname{margin:0}
 #menu{font:inherit;font-size:16px;min-height:44px;padding:4px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;flex:none}
 #menu[aria-expanded=true]{border-color:var(--ink)}
 .noside .app{grid-template-columns:minmax(0,1fr)}.noside main{margin:0 auto}.noside aside{display:none}
 /* ordenador: menú lateral fijo; móvil: menú escondido (cajón lateral) */
 #menu,#close,#scrim{display:none}
-@media(max-width:760px){
+@media(max-width:760px),(max-height:500px){
 #scrim{display:block}#close{display:block}
 .app{display:block!important}
 aside{position:fixed!important;left:0;top:0;bottom:0;height:100vh!important;height:100dvh!important;width:min(290px,86vw);transform:translateX(-105%);transition:transform .42s cubic-bezier(.22,.8,.24,1),visibility 0s linear .42s;box-shadow:6px 0 28px rgba(0,0,0,.18);z-index:20;border-right:1px solid var(--line)!important;padding:18px 12px!important;visibility:hidden}
@@ -117,21 +117,72 @@ main{margin:0 auto!important}
 #calm[aria-pressed=true]{background:#e8f3ec;border-color:var(--grn);font-weight:700}
 body.calm .u.fl{animation:none;background:rgba(255,206,0,.5)}
 body.calm aside,body.calm #scrim,body.calm #groups button{transition-duration:.2s!important;transition-delay:0s!important}
+/* orden en vertical / móvil */
+main{display:flex;flex-direction:column}.lcol{display:contents}
+.legend{order:1}.rule{order:2}.chips{order:3}.stage{order:4}.ctl{order:5}#extra{order:6}
+/* pantallas horizontales: todo en una pantalla, sin scroll */
+@media (min-width:761px) and (orientation:landscape){
+ html,body{height:100%;overflow:hidden}
+ .app{height:100vh;height:100dvh}
+ .col{display:flex;flex-direction:column;height:100vh;height:100dvh;min-width:0}
+ header{position:static;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:8px 16px}
+ .hrow{display:contents}
+ #menu{order:-1}.gname{margin:0!important;order:0}
+ #nav{order:1;display:flex!important;flex-wrap:wrap;gap:6px}#nav[hidden]{display:none!important}
+ #nav button{min-height:46px;padding:2px 14px}
+ #calm{order:2;margin-left:auto}
+ main{flex:1;min-height:0;max-width:none!important;width:100%;margin:0!important;display:grid;grid-template-columns:minmax(290px,30%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px 14px;padding:12px 16px!important}
+ .lcol{grid-column:1;grid-row:1/span 2}.stage{grid-column:2;grid-row:1}.ctl{grid-column:2;grid-row:2;flex-wrap:nowrap}
+ .ctl input[type=range]{flex:1 1 auto!important;order:0!important}
+ .steps button{min-height:36px;font-size:14px;padding:2px 10px}.enun{font-size:16px}.rule{padding:10px 14px}.rule h2{font-size:18px}
+ .lcol{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding-right:2px}
+ .legend,.chips,.ctl,.cmp,.quiz{margin:0!important}
+ .legend{font-size:13px;gap:4px 12px}
+ .rule .f{font-size:22px}
+ .tip{display:none}
+ .stage{margin:0!important;display:flex;flex-direction:column;min-height:0;min-width:0}
+ .stage svg{flex:1 1 auto;min-height:0;width:100%;height:100%!important;aspect-ratio:auto!important}
+ .cap{flex:none;min-height:0}
+ .cmp{grid-template-columns:1fr}
+ .xl{display:none}
+ .legend{font-size:12px;gap:2px 10px}
+ .steps{gap:4px}.steps button{min-height:34px!important;font-size:13px!important;padding:2px 8px!important}
+ .chips{gap:4px}.chips button{min-height:38px;font-size:14px;padding:2px 12px}
+ .quiz{padding:8px 12px}.quiz strong{font-size:15px}.quiz p{margin:4px 0;font-size:15px}.qb button{min-height:40px;font-size:15px}
+ .cmp div{padding:6px 10px;font-size:14px}.cmp strong{display:inline;font-size:13px;margin-right:6px}.cmp{gap:6px}
+ .rule p{font-size:14px}.ctl .b{white-space:nowrap}
+}
+@media (min-width:761px) and (max-width:1400px) and (orientation:landscape) and (min-height:501px){.app{grid-template-columns:205px minmax(0,1fr)}aside{padding:14px 8px}aside h1{font-size:21px!important}#groups button{font-size:14px;min-height:50px;padding:6px 8px;gap:8px}#groups .n{width:32px;height:32px}#groups .n svg{width:22px;height:22px}}
+@media (min-width:761px) and (orientation:landscape) and (max-height:500px){
+ header{padding:4px 10px}#nav button{min-height:38px;font-size:12px}#nav button svg{width:44px;height:20px}.gname{font-size:15px}
+ main{padding:6px 10px!important;gap:10px;grid-template-columns:minmax(250px,34%) minmax(0,1fr)}
+ .rule{padding:8px 10px}.rule h2{font-size:16px}.rule .f{font-size:18px}.rule p{font-size:14px}.enun{font-size:14px}
+ .legend{display:none}.cap{font-size:14px;padding:6px 10px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chips button{flex:none}.cmp{display:none}.rule .f{font-size:15px!important}.rule p{font-size:12px!important;line-height:1.35}.quiz p{display:none}.quiz strong{font-size:13px}.enun{font-size:13px!important;line-height:1.4}.rule{gap:4px 10px}.steps button{min-height:30px!important;font-size:12px!important}.chips button{min-height:32px!important;font-size:12px!important}.qb button{min-height:34px;font-size:13px;padding:2px 10px}.lcol{gap:6px}
+ .ctl .b{min-height:38px}.spd button,.chips button,.steps button{min-height:36px;font-size:13px}
+}
+@media (min-width:1500px) and (min-height:900px) and (orientation:landscape){
+ .legend{font-size:15px!important}.rule h2{font-size:22px}.rule .f{font-size:28px}.rule p{font-size:17px}.enun{font-size:19px}
+ .steps button{font-size:16px!important;min-height:42px!important;padding:2px 12px!important}.chips button{font-size:16px;min-height:44px}
+ .quiz strong,.quiz p{font-size:17px}.qb button{font-size:17px;min-height:46px}.cmp div{font-size:17px}.cap{font-size:22px}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.2</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.3</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
   <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos">Modo calma</button></div>
   <nav id="nav" aria-label="Apartados"></nav>
 </header>
 <main>
+<div class="lcol">
   <p class="legend" aria-label="Código de colores"><span><i style="background:#d64545"></i><i style="background:#8e1b3c"></i>se multiplican</span><span><i style="background:#1f6fd1"></i>divide</span><span><i style="background:#7a3fb0"></i>se tachan</span><span><i style="background:#c77700"></i>¡atención!</span><span><i style="background:#2e8a4a"></i>comprobado</span><span><b style="color:#1d2330;font-style:italic">x</b> lo que buscamos</span></p>
   <section class="rule" id="rule" aria-live="polite"></section>
   <div id="chips" class="chips" hidden></div>
+  <div id="extra"></div>
+</div>
   <div class="stage">
     <svg id="st" viewBox="0 0 860 460" role="img" aria-label="Animación"></svg>
     <p class="cap" id="cap" aria-live="polite"></p>
@@ -146,7 +197,6 @@ body.calm aside,body.calm #scrim,body.calm #groups button{transition-duration:.2
       <button type="button" data-s="0.25">0,25x</button>
     </div>
   </div>
-  <div id="extra"></div>
 </main>
 </div></div>
 <script>
@@ -481,9 +531,9 @@ const SECTIONS=[
  {id:'razon',btn:'<b>Razón</b><span>a : b</span>',rule:{h:'Razón',f:`${F('<span class="te">a</span>','<span class="brn">b</span>')} &nbsp;«a es a b»`,p:'Una razón compara dos cantidades mediante un cociente.'},draw:razon,mh:650},
  {id:'proporcion',btn:'<b>Proporción</b><span>a·d = b·c</span>',rule:{h:'Proporción',f:`${F('a','b')} = ${F('c','d')} &rarr; <span class="r">a · d</span> = <span class="r2">b · c</span>`,p:'Una proporción es una igualdad de dos razones. El producto de los extremos es igual al producto de los medios.'},draw:proporcion,mh:680},
  ...CASES.map((c,i)=>({id:'caso'+(i+1),btn:mini(c.x,c.col)+`<b>Caso ${i+1}</b>`,rule:caseRule(i),draw:p=>caseDraw(c,p),mh:700})),
- {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="r">8</span>·<span class="r2">15</span>','<span class="bl">6</span>')} = ${F('<span class="r">2·4</span>·<span class="r2">3·5</span>','<span class="bl">2·3</span>')} = <span class="r">4</span>·<span class="r2">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[cur.exI],p),mh:600,ex:SIMP,exI:0,lab:(e,i)=>`Ejemplo ${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}`},
- {id:'directa',btn:'<b>Regla de 3</b><span>D · directa</span>',steps:true,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='D'),exI:0,lab:(e,i)=>`Ejemplo ${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
- {id:'inversa',btn:'<b>Regla de 3</b><span>I · inversa</span>',steps:true,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='I'),exI:0,lab:(e,i)=>`Ejemplo ${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)}
+ {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="r">8</span>·<span class="r2">15</span>','<span class="bl">6</span>')} = ${F('<span class="r">2·4</span>·<span class="r2">3·5</span>','<span class="bl">2·3</span>')} = <span class="r">4</span>·<span class="r2">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[cur.exI],p),mh:600,ex:SIMP,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}`},
+ {id:'directa',btn:'<b>Regla de 3</b><span>D · directa</span>',steps:true,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='D'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
+ {id:'inversa',btn:'<b>Regla de 3</b><span>I · inversa</span>',steps:true,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='I'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)}
 ];
 
 let cur=SECTIONS[0],prog=0,playing=false,speed=.5,last=0,stopAt=1;

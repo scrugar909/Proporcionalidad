@@ -1,5 +1,14 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.3 (2026-12-04)
+- Pantallas horizontales (ordenador, pantalla digital, móvil girado): todo cabe en una sola pantalla, sin scroll.
+  - Izquierda: leyenda de colores, enunciado/regla con los pasos, ejemplos y pregunta D o I.
+  - Derecha: la animación, que se ajusta al alto disponible, con los controles justo debajo.
+  - Cabecera en una sola fila (tema, botones de apartado y Modo calma).
+  - En móvil girado el menú queda escondido (☰) y se compactan textos y botones.
+  - En pantallas grandes (1920×1080) los textos se agrandan.
+- En vertical (móvil) se mantiene el orden de siempre: enunciado, animación y controles.
+
 ## v2.2 (2026-12-03)
 - Botón «Modo calma» (arriba a la derecha): quita destellos y parpadeos; el resaltado se queda fijo. Se recuerda en cada navegador.
 - Código de colores único en toda la app, con leyenda visible:
