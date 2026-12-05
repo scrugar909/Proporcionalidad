@@ -1,5 +1,14 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.9 (2026-12-05)
+- Razón: «línea de fracción» en lugar de «raya» (con rótulo en la animación); la razón se lee «3 a 5» (hay 3 chicas por cada 5 chicos), también en la voz y en el cuadro de la regla.
+- Razón: se explica que abajo va la cantidad respecto a la que comparamos.
+- Razón: nueva razón inversa 5/3 («5 a 3»: 5 chicos por cada 3 chicas ≈ 1,67), con el 3 y el 5 intercambiándose.
+- Voz: «3 : 5» se lee «3 dividido entre 5»; «≈» se lee «aproximadamente».
+- Voz: la pregunta de D o I se dice una sola vez (en la parada) y la respuesta no se repite; el texto sigue en pantalla.
+- Voz: momentos clave aún más despacio, con pausa más larga y apoyo visual (el texto o el cuadro de la pregunta se resalta en ámbar mientras se lee).
+- Preguntas de D o I reescritas con verbos y contexto del problema (p. ej. «Trabajando las mismas horas al día, si aumentamos el número de obreros, ¿necesitarán más o menos días?»), en la simple y en la compuesta.
+
 ## v2.8 (2026-12-05)
 - Voz con lenguaje más natural: anuncia cada paso una sola vez («Paso 4: calculamos la x») y dentro del paso enlaza con «Seguimos», «Continuamos», «Ahora», «A continuación», «Después», «Por tanto» y «Se deduce que».
 - Momentos clave con énfasis: aviso sonoro suave (no suena en Modo calma), pausa, voz más lenta y tono más alto. Son: ¿directa o inversa?, flecha doble y dar la vuelta, deducir la x, el que acompaña a la x y «no olvides las unidades».

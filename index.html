@@ -191,12 +191,17 @@ body.calm .steps button.on.run{animation:none}
 .vz-off .rd{display:none}
 @media (min-width:761px) and (orientation:landscape){.rdt{display:none}.rd{min-height:30px;padding:0 8px;font-size:14px}}
 @media (min-width:761px) and (max-width:1150px) and (orientation:landscape){.hl{display:none}#calm::first-letter{text-transform:uppercase}.gname{font-size:17px!important}#nav button{padding:2px 10px}}
+.cap.key{background:#fff1cc;box-shadow:inset 6px 0 0 #c77700;font-weight:700;animation:kp 1.2s ease-in-out infinite}
+#ask.key{animation:kp2 1.2s ease-in-out infinite}
+@keyframes kp{50%{background:#ffe39a}}@keyframes kp2{50%{box-shadow:0 0 0 8px rgba(199,119,0,.25),0 10px 30px rgba(0,0,0,.18)}}
+body.calm .cap.key,body.calm #ask.key{animation:none}
+@media(prefers-reduced-motion:reduce){.cap.key,#ask.key{animation:none}}
 </style>
 </head>
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.8</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.9</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
   <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="voz" aria-pressed="false" title="Leer en voz alta cada paso">🔊 Voz</button><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos"><span class="hl">Modo </span>calma</button></div>
@@ -255,22 +260,31 @@ function razon(p){
   s+=M?lab(30,80,'chicas',C.teal,20)+lab(30,150,'chicos',C.brn,20):lab(200,40,'chicas',C.teal,20,'middle')+lab(430,40,'chicos',C.brn,20,'middle');
   pur.forEach(P=>s+=dot(P[0],P[1],C.teal));grn.forEach(P=>s+=dot(P[0],P[1],C.brn));
   const pt=M?[190,240,290].map(x=>[x,260]):[150,200,250].map(x=>[x+20,215]),gt=M?[140,190,240,290,340].map(x=>[x,350]):[90,145,200,255,310].map(x=>[x+20,325]);
-  pur.forEach((P,i)=>{const t=ease(seg(p,.12+i*.03,.36+i*.03));if(t>0){const Q=fly(P,pt[i],t);s+=dot(Q[0],Q[1],C.teal)}});
-  grn.forEach((P,i)=>{const t=ease(seg(p,.2+i*.03,.42+i*.03));if(t>0){const Q=fly(P,gt[i],t);s+=dot(Q[0],Q[1],C.brn)}});
-  s+=M?bar(240,305,300,ease(seg(p,.44,.52))):bar(220,270,300,ease(seg(p,.44,.52)));
-  s+=M?varrow(240,385,430,ease(seg(p,.54,.6))):arrow(410,480,270,ease(seg(p,.54,.6)));
-  const o=seg(p,.6,.68),fx=M?170:560,fy=M?515:270;
+  pur.forEach((P,i)=>{const t=ease(seg(p,.08+i*.03,.28+i*.03));if(t>0){const Q=fly(P,pt[i],t);s+=dot(Q[0],Q[1],C.teal)}});
+  grn.forEach((P,i)=>{const t=ease(seg(p,.14+i*.03,.34+i*.03));if(t>0){const Q=fly(P,gt[i],t);s+=dot(Q[0],Q[1],C.brn)}});
+  s+=M?bar(240,305,300,ease(seg(p,.36,.42))):bar(220,270,300,ease(seg(p,.36,.42)));
+  s+=M?lab(240,395,'línea de fracción',C.mut,16,'middle'):lab(220,370,'línea de fracción',C.mut,16,'middle');
+  s+=M?varrow(240,410,445,ease(seg(p,.44,.48))):arrow(410,480,270,ease(seg(p,.44,.48)));
+  // razón 3 a 5
+  const o=seg(p,.48,.54),fx=M?170:560,fy=M?515:270,fy2=M?720:460;
   s+=T(fx,fy-55,'3',C.teal,o,52)+bar(fx,fy,70,o>0?1:0)+T(fx,fy+55,'5',C.brn,o,52);
-  s+=T(M?250:640,fy,'=',C.ink,seg(p,.72,.78),46)+T(M?330:720,fy,'0,6',C.ink,seg(p,.74,.82),46);
-  s+=T(M?240:560,M?620:415,'Se lee «3 es a 5»',C.ink,seg(p,.86,.94),M?26:28);
-  cap.textContent=p<.12?'En un grupo hay 3 chicas y 5 chicos. Queremos compararlos.'
-   :p<.54?'Ponemos las chicas arriba y los chicos abajo, separados por una raya.'
-   :p<.72?'La razón de chicas a chicos es 3/5.'
-   :p<.86?'Una razón es un cociente: 3 : 5 = 0,6.'
-   :'La razón 3/5 se lee «3 es a 5». Compara dos cantidades dividiendo.';
+  s+=T(M?250:635,fy,'=',C.ink,seg(p,.6,.63),46)+T(M?330:710,fy,'0,6',C.ink,seg(p,.62,.67),46);
+  s+=G(seg(p,.52,.56),M?lab(240,fy+100,'«3 a 5»: 3 chicas por cada 5 chicos',C.ink,18,'middle'):lab(710,fy+52,'«3 a 5»',C.ink,20,'middle'));
+  // razón inversa 5 a 3
+  s+=bar(fx,fy2,70,ease(seg(p,.69,.71)));
+  {const t=ease(seg(p,.7,.78));if(t>0){const A=flyX([fx,fy+55],[fx,fy2-55],t,-60),B=flyX([fx,fy-55],[fx,fy2+55],t,60);s+=T(A[0],A[1],'5',C.brn,1,52)+T(B[0],B[1],'3',C.teal,1,52)}}
+  s+=T(M?250:635,fy2,'≈',C.ink,seg(p,.84,.86),46)+T(M?340:720,fy2,'1,67',C.ink,seg(p,.85,.9),46);
+  s+=G(seg(p,.9,.94),M?lab(240,fy2+100,'«5 a 3»: 5 chicos por cada 3 chicas',C.ink,18,'middle'):lab(720,fy2+52,'«5 a 3»',C.ink,20,'middle'));
+  s+=G(seg(p,.7,.74),M?lab(30,fy2,'razón inversa',C.mut,15):lab(fx-60,fy2,'razón inversa',C.mut,16,'end'));
+  cap.textContent=p<.08?'En un grupo hay 3 chicas y 5 chicos. Queremos comparar las chicas respecto a los chicos.'
+   :p<.44?'Ponemos las chicas arriba y los chicos abajo, separados por la línea de fracción. Abajo va siempre la cantidad respecto a la que comparamos.'
+   :p<.6?'La razón de chicas respecto a chicos es 3/5. Se lee «3 a 5»: hay 3 chicas por cada 5 chicos.'
+   :p<.69?'Una razón es un cociente: 3 : 5 = 0,6.'
+   :p<.84?'Razón inversa: ahora comparamos los chicos respecto a las chicas. Arriba y abajo se intercambian: 5/3.'
+   :p<.94?'5 : 3 ≈ 1,67. Se lee «5 a 3»: hay 5 chicos por cada 3 chicas.'
+   :'Fíjate: 3/5 y 5/3 son razones inversas. Lo de abajo es siempre la cantidad respecto a la que comparamos.';
   return s;
 }
-
 /* ---------- Proporción ---------- */
 function proporcion(p){
   let s='';const M=isMob(),X0=M?160:110,X1=M?320:270,XE=M?240:190;
@@ -434,12 +448,12 @@ function simpDraw(e,P0){
 
 /* ---------- Regla de tres (algoritmo en 5 pasos) ---------- */
 const R3=[
- {t:'D',short:'Cepas',txt:'Una vendimiadora ha recolectado {b|14} {B|kilos} de uva en las {a|4} primeras {A|cepas} de la viña. {q|¿Cuántos kilos} puede esperar de las próximas {c|10} {A|cepas}?',A:'Nº cepas',B:'Cantidad uvas (kg)',a:4,b:14,c:10,n1:[2,5],n2:[2,7],d:[2,2],m:[[0,0],[2,1]],q:'Más cepas → ¿más kilos o menos kilos?',ans:'Más cepas → más kilos: es DIRECTA (D)',logic:'Más cepas → más kilos: 35 kg es más que 14 kg',sol:'De 10 cepas puede esperar 35 kg.',u:'kg'},
- {t:'D',short:'Cuadernos',txt:'{a|5} {A|cuadernos} cuestan {b|15} {B|€}. {q|¿Cuánto costarán} {c|8} {A|cuadernos}?',A:'Nº cuadernos',B:'Precio (€)',a:5,b:15,c:8,n1:[8],n2:[3,5],d:[5],m:[[2,0]],q:'Más cuadernos → ¿más dinero o menos dinero?',ans:'Más cuadernos → más dinero: es DIRECTA (D)',logic:'Más cuadernos → más dinero: 24 € es más que 15 €',sol:'8 cuadernos cuestan 24 €.',u:'€'},
- {t:'D',short:'Tela',txt:'{a|6} {A|metros} de tela cuestan {b|27} {B|€}. {q|¿Cuánto cuestan} {c|10} {A|metros}?',A:'Tela (m)',B:'Precio (€)',a:6,b:27,c:10,n1:[2,5],n2:[3,9],d:[2,3],m:[[0,0],[2,1]],q:'Más metros → ¿más dinero o menos dinero?',ans:'Más metros → más dinero: es DIRECTA (D)',logic:'Más metros → más dinero: 45 € es más que 27 €',sol:'10 metros de tela cuestan 45 €.',u:'€'},
- {t:'I',short:'Obreros',txt:'{a|4} {A|obreros} tardan {b|6} {B|días} en pintar una casa. {q|¿Cuánto tardarían} {c|8} {A|obreros}?',A:'Nº obreros',B:'Tiempo (días)',a:4,b:6,c:8,n1:[4],n2:[2,3],d:[4,2],m:[[0,0],[1,1]],q:'Más obreros → ¿más días o menos días?',ans:'Más obreros → menos días: es INVERSA (I)',logic:'Más obreros → menos días: 3 días es menos que 6 días',sol:'8 obreros tardarían 3 días.',u:'días'},
- {t:'I',short:'Grifos',txt:'{a|6} {A|grifos} llenan un depósito en {b|10} {B|horas}. {q|¿Cuánto tardarán} {c|4} {A|grifos}?',A:'Nº grifos',B:'Tiempo (h)',a:6,b:10,c:4,n1:[2,3],n2:[2,5],d:[2,2],m:[[0,0],[2,1]],q:'Menos grifos → ¿más horas o menos horas?',ans:'Menos grifos → más horas: es INVERSA (I)',logic:'Menos grifos → más horas: 15 h es más que 10 h',sol:'4 grifos tardarán 15 horas.',u:'h'},
- {t:'I',short:'Coche',txt:'Un coche a {a|60} {A|km/h} tarda {b|5} {B|horas} en hacer un viaje. {q|¿Cuánto tardará} a {c|75} {A|km/h}?',A:'Velocidad (km/h)',B:'Tiempo (h)',a:60,b:5,c:75,n1:[15,4],n2:[5],d:[15,5],m:[[0,0],[2,1]],q:'Más velocidad → ¿más horas o menos horas?',ans:'Más velocidad → menos horas: es INVERSA (I)',logic:'Más velocidad → menos horas: 4 h es menos que 5 h',sol:'A 75 km/h tardará 4 horas.',u:'h'}
+ {t:'D',short:'Cepas',txt:'Una vendimiadora ha recolectado {b|14} {B|kilos} de uva en las {a|4} primeras {A|cepas} de la viña. {q|¿Cuántos kilos} puede esperar de las próximas {c|10} {A|cepas}?',A:'Nº cepas',B:'Cantidad uvas (kg)',a:4,b:14,c:10,n1:[2,5],n2:[2,7],d:[2,2],m:[[0,0],[2,1]],q:'Si recogemos uva de más cepas, ¿obtendremos más o menos kilos?',ans:'De más cepas obtenemos más kilos: es DIRECTA (D)',logic:'Más cepas → más kilos: 35 kg es más que 14 kg',sol:'De 10 cepas puede esperar 35 kg.',u:'kg'},
+ {t:'D',short:'Cuadernos',txt:'{a|5} {A|cuadernos} cuestan {b|15} {B|€}. {q|¿Cuánto costarán} {c|8} {A|cuadernos}?',A:'Nº cuadernos',B:'Precio (€)',a:5,b:15,c:8,n1:[8],n2:[3,5],d:[5],m:[[2,0]],q:'Si compramos más cuadernos, ¿pagaremos más o menos dinero?',ans:'Por más cuadernos pagamos más dinero: es DIRECTA (D)',logic:'Más cuadernos → más dinero: 24 € es más que 15 €',sol:'8 cuadernos cuestan 24 €.',u:'€'},
+ {t:'D',short:'Tela',txt:'{a|6} {A|metros} de tela cuestan {b|27} {B|€}. {q|¿Cuánto cuestan} {c|10} {A|metros}?',A:'Tela (m)',B:'Precio (€)',a:6,b:27,c:10,n1:[2,5],n2:[3,9],d:[2,3],m:[[0,0],[2,1]],q:'Si compramos más metros de tela, ¿pagaremos más o menos dinero?',ans:'Por más metros pagamos más dinero: es DIRECTA (D)',logic:'Más metros → más dinero: 45 € es más que 27 €',sol:'10 metros de tela cuestan 45 €.',u:'€'},
+ {t:'I',short:'Obreros',txt:'{a|4} {A|obreros} tardan {b|6} {B|días} en pintar una casa. {q|¿Cuánto tardarían} {c|8} {A|obreros}?',A:'Nº obreros',B:'Tiempo (días)',a:4,b:6,c:8,n1:[4],n2:[2,3],d:[4,2],m:[[0,0],[1,1]],q:'Si trabajan más obreros, ¿tardarán más o menos días en pintar la casa?',ans:'Más obreros tardan menos días: es INVERSA (I)',logic:'Más obreros → menos días: 3 días es menos que 6 días',sol:'8 obreros tardarían 3 días.',u:'días'},
+ {t:'I',short:'Grifos',txt:'{a|6} {A|grifos} llenan un depósito en {b|10} {B|horas}. {q|¿Cuánto tardarán} {c|4} {A|grifos}?',A:'Nº grifos',B:'Tiempo (h)',a:6,b:10,c:4,n1:[2,3],n2:[2,5],d:[2,2],m:[[0,0],[2,1]],q:'Si abrimos menos grifos, ¿tardará más o menos horas en llenarse el depósito?',ans:'Con menos grifos tarda más horas: es INVERSA (I)',logic:'Menos grifos → más horas: 15 h es más que 10 h',sol:'4 grifos tardarán 15 horas.',u:'h'},
+ {t:'I',short:'Coche',txt:'Un coche a {a|60} {A|km/h} tarda {b|5} {B|horas} en hacer un viaje. {q|¿Cuánto tardará} a {c|75} {A|km/h}?',A:'Velocidad (km/h)',B:'Tiempo (h)',a:60,b:5,c:75,n1:[15,4],n2:[5],d:[15,5],m:[[0,0],[2,1]],q:'Si el coche va más rápido, ¿tardará más o menos horas en hacer el viaje?',ans:'Yendo más rápido tarda menos horas: es INVERSA (I)',logic:'Más velocidad → menos horas: 4 h es menos que 5 h',sol:'A 75 km/h tardará 4 horas.',u:'h'}
 ];
 const R3S=[0,.22,.36,.56,.86],R3N=['Tabla','¿D o I?','Proporción','Calcular x','¿Tiene lógica?'];
 const R3U={q:0,B:.01,A:.02,a:.14,b:.14,c:.18},R3F={q:[.03,.07],B:[.03,.07],A:[.06,.1],a:[.1,.17],b:[.1,.17],c:[.1,.12,.18,.21]};
@@ -548,22 +562,22 @@ const r3Rule=e=>`<h2>Regla de tres ${e.t==='D'?'directa':'inversa'} <button type
 // columnas: 1 (A), 2 (E), 3 = lo que nos preguntan (B). Fila 1: a, e, b. Fila 2: c, f, x.
 const C3=[
  {t:'DD',short:'Grifos',txt:'{a|3} {A|grifos} abiertos durante {e|4} {E|horas} llenan {b|6} {B|depósitos}. {q|¿Cuántos depósitos} llenarán {c|5} {A|grifos} abiertos durante {f|8} {E|horas}?',A:'Nº grifos',E:'Tiempo (h)',B:'Nº depósitos',a:3,e:4,b:6,c:5,f:8,t1:'D',t2:'D',
-  q1:'Con las mismas horas, más grifos → ¿más o menos depósitos?',a1:'más grifos → más depósitos: DIRECTA (D)',q2:'Con los mismos grifos, más horas → ¿más o menos depósitos?',a2:'más horas → más depósitos: DIRECTA (D)',
+  q1:'Abriéndolos las mismas horas, si abrimos más grifos, ¿llenaremos más o menos depósitos?',a1:'Con más grifos llenamos más depósitos: DIRECTA (D)',q2:'Con los mismos grifos, si los tenemos abiertos más horas, ¿llenaremos más o menos depósitos?',a2:'Con más horas llenamos más depósitos: DIRECTA (D)',
   nn:[[5],[4,2],[3,2]],dd:[[3],[4]],m:[[1,1],[3,0]],logic:'Más grifos y más horas → más depósitos: 20 es más que 6',sol:'Llenarán 20 depósitos.'},
  {t:'DD',short:'Vacas',txt:'{a|5} {A|vacas} comen {b|100} {B|kg de pienso} en {e|4} {E|días}. {q|¿Cuántos kilos} comerán {c|10} {A|vacas} en {f|6} {E|días}?',A:'Nº vacas',E:'Tiempo (días)',B:'Pienso (kg)',a:5,e:4,b:100,c:10,f:6,t1:'D',t2:'D',
-  q1:'En los mismos días, más vacas → ¿más o menos pienso?',a1:'más vacas → más pienso: DIRECTA (D)',q2:'Con las mismas vacas, más días → ¿más o menos pienso?',a2:'más días → más pienso: DIRECTA (D)',
+  q1:'Durante los mismos días, si hay más vacas, ¿comerán más o menos pienso?',a1:'Más vacas comen más pienso: DIRECTA (D)',q2:'Con las mismas vacas, si pasan más días, ¿comerán más o menos pienso?',a2:'En más días comen más pienso: DIRECTA (D)',
   nn:[[5,2],[6],[4,25]],dd:[[5],[4]],m:[[0,0],[3,1]],logic:'Más vacas y más días → más pienso: 300 kg es más que 100 kg',sol:'Comerán 300 kg de pienso.'},
  {t:'DI',short:'Grifos y tiempo',txt:'{a|4} {A|grifos} llenan {e|2} {E|depósitos} en {b|6} {B|horas}. {q|¿Cuánto tardarán} {c|3} {A|grifos} en llenar {f|4} {E|depósitos}?',A:'Nº grifos',E:'Nº depósitos',B:'Tiempo (h)',a:4,e:2,b:6,c:3,f:4,t1:'I',t2:'D',
-  q1:'Con los mismos depósitos, más grifos → ¿más o menos horas?',a1:'más grifos → menos horas: INVERSA (I)',q2:'Con los mismos grifos, más depósitos → ¿más o menos horas?',a2:'más depósitos → más horas: DIRECTA (D)',
+  q1:'Llenando los mismos depósitos, si abrimos más grifos, ¿tardaremos más o menos horas?',a1:'Con más grifos tardamos menos horas: INVERSA (I)',q2:'Con los mismos grifos, si tenemos que llenar más depósitos, ¿tardaremos más o menos horas?',a2:'Para llenar más depósitos tardamos más horas: DIRECTA (D)',
   nn:[[4],[4],[2,3]],dd:[[3],[2]],m:[[2,1],[3,0]],logic:'Menos grifos y más depósitos → más horas: 16 h es más que 6 h',sol:'Tardarán 16 horas.'},
  {t:'DI',short:'Excursión',txt:'{a|4} {A|personas} gastan {e|60} {E|€} de comida en {b|3} {B|días}. {q|¿Cuántos días} podrán comer {c|5} {A|personas} con {f|100} {E|€}?',A:'Nº personas',E:'Dinero (€)',B:'Tiempo (días)',a:4,e:60,b:3,c:5,f:100,t1:'I',t2:'D',
-  q1:'Con el mismo dinero, más personas → ¿más o menos días?',a1:'más personas → menos días: INVERSA (I)',q2:'Con las mismas personas, más dinero → ¿más o menos días?',a2:'más dinero → más días: DIRECTA (D)',
+  q1:'Gastando el mismo dinero, si comen más personas, ¿la comida durará más o menos días?',a1:'Si comen más personas, la comida dura menos días: INVERSA (I)',q2:'Siendo las mismas personas, si tenemos más dinero, ¿podremos comer más o menos días?',a2:'Con más dinero podemos comer más días: DIRECTA (D)',
   nn:[[4],[5,20],[3]],dd:[[5],[20,3]],m:[[1,0],[2,1],[3,2]],logic:'Más personas pero mucho más dinero → algún día más: 4 días es más que 3',sol:'Podrán comer 4 días.'},
  {t:'II',short:'Obreros',txt:'{a|8} {A|obreros}, trabajando {e|6} {E|horas al día}, terminan una obra en {b|15} {B|días}. {q|¿Cuántos días tardarán} {c|10} {A|obreros} trabajando {f|8} {E|horas al día}?',A:'Nº obreros',E:'Horas al día',B:'Tiempo (días)',a:8,e:6,b:15,c:10,f:8,t1:'I',t2:'I',
-  q1:'Con las mismas horas al día, más obreros → ¿más o menos días?',a1:'más obreros → menos días: INVERSA (I)',q2:'Con los mismos obreros, más horas al día → ¿más o menos días?',a2:'más horas al día → menos días: INVERSA (I)',
+  q1:'Trabajando las mismas horas al día, si aumentamos el número de obreros, ¿necesitarán más o menos días?',a1:'Más obreros necesitan menos días: INVERSA (I)',q2:'Con los mismos obreros, si trabajan más horas al día, ¿necesitarán más o menos días?',a2:'Trabajando más horas al día necesitan menos días: INVERSA (I)',
   nn:[[8],[2,3],[3,5]],dd:[[2,5],[8]],m:[[0,2],[1,0],[4,1]],logic:'Más obreros y más horas → menos días: 9 días es menos que 15',sol:'Tardarán 9 días.'},
  {t:'II',short:'Máquinas',txt:'{a|4} {A|máquinas}, funcionando {e|6} {E|horas al día}, fabrican un pedido en {b|10} {B|días}. {q|¿Cuántos días tardarán} {c|5} {A|máquinas} funcionando {f|8} {E|horas al día}?',A:'Nº máquinas',E:'Horas al día',B:'Tiempo (días)',a:4,e:6,b:10,c:5,f:8,t1:'I',t2:'I',
-  q1:'Con las mismas horas al día, más máquinas → ¿más o menos días?',a1:'más máquinas → menos días: INVERSA (I)',q2:'Con las mismas máquinas, más horas al día → ¿más o menos días?',a2:'más horas al día → menos días: INVERSA (I)',
+  q1:'Funcionando las mismas horas al día, si ponemos más máquinas, ¿tardarán más o menos días?',a1:'Más máquinas tardan menos días: INVERSA (I)',q2:'Con las mismas máquinas, si funcionan más horas al día, ¿tardarán más o menos días?',a2:'Funcionando más horas al día tardan menos días: INVERSA (I)',
   nn:[[4],[6],[5,2]],dd:[[5],[4,2]],m:[[0,1],[2,0],[3,2]],logic:'Más máquinas y más horas → menos días: 6 días es menos que 10',sol:'Tardarán 6 días.'}
 ];
 const C3S=[0,.2,.38,.56,.86];
@@ -669,7 +683,7 @@ function c3Draw(e,P){
    :P<.2?'Paso 1. Bajamos los datos a la tabla, fila a fila. Ponemos x en lo que nos preguntan.'
    :P<.27?`Paso 2. Comparamos ${e.A} con ${e.B}. ${e.q1}`
    :P<.3?`Paso 2. ${e.a1}.${inv1?' ¡Atención! No se te olvide poner la flecha doble, porque después hay que darle la vuelta a esta fracción.':''}`
-   :P<.35?`Paso 2. Ahora ${e.E} con ${e.B}. ${e.q2}`
+   :P<.35?`Paso 2. Ahora comparamos ${e.E} con ${e.B}. ${e.q2}`
    :P<.38?`Paso 2. ${e.a2}.${inv2?' ¡Atención! No se te olvide poner la flecha doble, porque después hay que darle la vuelta a esta fracción.':''}`
    :P<.49?'Paso 3. Bajamos la tabla entera: fracción · fracción = fracción de la x.'
    :P<.56?(inv1||inv2?'Paso 3. Damos la vuelta a las fracciones con flecha doble. ¡No lo olvides!':'Paso 3. Las dos son directas: no damos la vuelta a ninguna.')
@@ -699,7 +713,7 @@ const caseRule=(i)=>{
    p:`1.º Escribe x =. 2.º Abajo, el <span class="bl">azul</span>, que acompaña a la x en su diagonal. 3.º Arriba, multiplica los dos de la otra diagonal (<span class="r">rojo</span> y <span class="r2">granate</span>).`};
 };
 const SECTIONS=[
- {id:'razon',btn:'<b>Razón</b><span>a : b</span>',rule:{h:'Razón',f:`${F('<span class="te">a</span>','<span class="brn">b</span>')} &nbsp;«a es a b»`,p:'Una razón compara dos cantidades mediante un cociente.'},draw:razon,mh:650},
+ {id:'razon',btn:'<b>Razón</b><span>a : b</span>',rule:{h:'Razón',f:`${F('<span class="te">a</span>','<span class="brn">b</span>')} &nbsp;se lee «a a b»`,p:'Una razón compara dos cantidades mediante un cociente. Abajo va la cantidad respecto a la que comparamos. Su razón inversa es b/a, que se lee «b a a».'},draw:razon,mh:860,vb:560},
  {id:'proporcion',btn:'<b>Proporción</b><span>a·d = b·c</span>',rule:{h:'Proporción',f:`${F('a','b')} = ${F('c','d')} &rarr; <span class="r">a · d</span> = <span class="r2">b · c</span>`,p:'Una proporción es una igualdad de dos razones. El producto de los extremos es igual al producto de los medios.'},draw:proporcion,mh:680},
  ...CASES.map((c,i)=>({id:'caso'+(i+1),btn:mini(c.x,c.col)+`<b>Caso ${i+1}</b>`,rule:caseRule(i),draw:p=>caseDraw(c,p),mh:700})),
  {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="r">8</span>·<span class="r2">15</span>','<span class="bl">6</span>')} = ${F('<span class="r">2·4</span>·<span class="r2">3·5</span>','<span class="bl">2·3</span>')} = <span class="r">4</span>·<span class="r2">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[cur.exI],p),mh:600,ex:SIMP,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}`},
@@ -778,7 +792,7 @@ const vozB=document.getElementById('voz');
 if(!VZ.ok)vozB.hidden=true;
 function pickVoice(){if(!VZ.ok)return;const vs=speechSynthesis.getVoices();VZ.voice=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}
 if(VZ.ok){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function hablable(t){return t.replace(/«=»/g,'igual').replace(/«x =»/g,'equis igual').replace(/km\/h/g,' kilómetros por hora').replace(/\(kg\)/g,' (kilos)').replace(/(\d+)\s*kg/g,'$1 kilos').replace(/(\d+)\s*€/g,'$1 euros').replace(/\(€\)/g,'(euros)').replace(/(\d+)\s*h\b/g,'$1 horas')
+function hablable(t){t=t.replace(/Nº\s*/g,'número de ');t=t.replace(/(\d)\s*:\s*(\d)/g,'$1 dividido entre $2').replace(/≈/g,' aproximadamente ');if(/raz[oó]n/i.test(t))t=t.replace(/(\d+)\/(\d+)/g,'$1 a $2');return t.replace(/«=»/g,'igual').replace(/«x =»/g,'equis igual').replace(/km\/h/g,' kilómetros por hora').replace(/\(kg\)/g,' (kilos)').replace(/(\d+)\s*kg/g,'$1 kilos').replace(/(\d+)\s*€/g,'$1 euros').replace(/\(€\)/g,'(euros)').replace(/(\d+)\s*h\b/g,'$1 horas')
   .replace(/(\w+)\/(\w+)/g,'$1 entre $2').replace(/\s·\s/g,' por ').replace(/·/g,' por ').replace(/→/g,', ').replace(/↓/g,'').replace(/=/g,' igual a ').replace(/\bx\b/g,'equis').replace(/\(D\)/g,'').replace(/\(I\)/g,'').replace(/[«»]/g,'').replace(/⚠️/g,'')}
 const PNOM=['','construimos la tabla','¿directa o inversa?','planteamos la proporción','calculamos la x','¿tiene lógica?'];
 const CONEC=['Seguimos.','Continuamos.','Ahora,','A continuación,','Después,'];
@@ -788,26 +802,32 @@ function vozDe(t){
   const m=t.match(/^Paso (\d)\.\s*(.*)$/);
   if(!m){if(/^Solución/.test(t))return t;if(!VZ.k++)return t;const c=CONEC[(VZ.k-2)%CONEC.length];return c+' '+(c.endsWith(',')?t.charAt(0).toLowerCase()+t.slice(1):t)}
   const n=+m[1];let r=m[2];
-  r=r.replace(/^…\s*/,'').replace(/^y\s+/,'');
+  r=r.replace(/^…\s*/,'').replace(/^y\s+/,'').trim();
   if(n!==VZ.step){VZ.step=n;VZ.k=0;const nm=PNOM[n];if(r.toLowerCase().startsWith(nm.toLowerCase()))return `Paso ${n}: ${r}`;return `Paso ${n}: ${nm}${/[?!]$/.test(nm)?'':'.'} ${r}`}
+  if(!r)return '';
+  if(/^¡/.test(r))return r;
   if(/^x\s*=/.test(r))return 'Por tanto, '+r;
   if(/DEDUCIMOS|deducimos/.test(r))return 'Se deduce que… '+r.replace(/^De la proporción DEDUCIMOS \(→\) la x[.:]?\s*/,'de la proporción sacamos la x. ');
   const c=CONEC[VZ.k++%CONEC.length];return c+' '+(c.endsWith(',')?r.charAt(0).toLowerCase()+r.slice(1):r);
 }
 let AC=null;
 function tilin(){if(document.body.classList.contains('calm'))return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;[880,1320].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.12);g.gain.linearRampToValueAtTime(.18,t0+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.12+.35);o.connect(g).connect(AC.destination);o.start(t0+i*.12);o.stop(t0+i*.12+.4)})}catch(e){}}
-function decir(t,force){if(!VZ.ok||(!VZ.on&&!force))return;speechSynthesis.cancel();
-  const key=CLAVE.test(t),u=new SpeechSynthesisUtterance(hablable(t));u.lang='es-ES';if(VZ.voice)u.voice=VZ.voice;
-  u.rate=key?.8:.95;u.pitch=key?1.2:1;
-  if(key){VZ.busy=true;tilin();setTimeout(()=>{VZ.busy=false;speechSynthesis.speak(u)},550)}else speechSynthesis.speak(u)}
+function decir(t,force,clave){if(!t||!VZ.ok||(!VZ.on&&!force))return;speechSynthesis.cancel();
+  const key=clave||CLAVE.test(t),u=new SpeechSynthesisUtterance(hablable(t));u.lang='es-ES';if(VZ.voice)u.voice=VZ.voice;
+  u.rate=key?.72:.95;u.pitch=key?1.15:1;
+  const tgt=!askEl.hidden?askEl:cap;
+  if(key){u.onstart=()=>tgt.classList.add('key');u.onend=u.onerror=()=>{cap.classList.remove('key');askEl.classList.remove('key')}}
+  clearTimeout(VZ.tm);VZ.busy=false;
+  if(key){VZ.busy=true;tgt.classList.add('key');tilin();VZ.tm=setTimeout(()=>{VZ.busy=false;speechSynthesis.speak(u)},800)}else speechSynthesis.speak(u)}
 function setVoz(v){VZ.on=v;vozB.setAttribute('aria-pressed',v);document.body.classList.toggle('vz-off',!v);try{localStorage.setItem('voz',v?'1':'0')}catch(e){}if(!v&&VZ.ok)speechSynthesis.cancel();else{VZ.step=null;VZ.k=0;VZ.last=cap.textContent;decir(vozDe(cap.textContent))}}
 vozB.addEventListener('click',()=>setVoz(!VZ.on));
-window.VZ_reset=()=>{VZ.step=null;VZ.k=0;if(VZ.ok)speechSynthesis.cancel();VZ.busy=false};
+window.VZ_reset=()=>{clearTimeout(VZ.tm);VZ.step=null;VZ.k=0;if(VZ.ok)speechSynthesis.cancel();VZ.busy=false;cap.classList.remove('key');askEl.classList.remove('key')};
 {let v=false;try{v=localStorage.getItem('voz')==='1'}catch(e){}VZ.on=v;vozB.setAttribute('aria-pressed',v);document.body.classList.toggle('vz-off',!v)}
 // cada vez que cambia el texto del paso, se lee (la animación espera a que termine)
-new MutationObserver(()=>{const t=cap.textContent;if(t&&t!==VZ.last){VZ.last=t;if(VZ.on&&playing)decir(vozDe(t))}}).observe(cap,{childList:true,characterData:true,subtree:true});
+function sinParada(t){if(!cur.gates||!cur.ex)return t;const e=cur.ex[cur.exI];cur.gates.forEach(g=>{const q=g.q(e),a=g.ans(e);t=t.split(q).join('').split(a+'.').join('').split(a).join('')});return t.replace('¿Directa o inversa?','').replace(/\s+/g,' ').trim()}
+new MutationObserver(()=>{const t=cap.textContent;if(t&&t!==VZ.last){VZ.last=t;if(VZ.on&&playing){const v=vozDe(sinParada(t));if(v)decir(v)}}}).observe(cap,{childList:true,characterData:true,subtree:true});
 // pregunta de la parada y su respuesta
-new MutationObserver(()=>{if(!askEl.hidden&&VZ.on)decir('¿Directa o inversa? '+aq.textContent)}).observe(askEl,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(!askEl.hidden&&VZ.on)decir(aq.textContent,false,true)}).observe(askEl,{attributes:true,attributeFilter:['hidden']});
 new MutationObserver(()=>{if(VZ.on&&af.textContent)decir(af.textContent)}).observe(af,{childList:true,characterData:true,subtree:true});
 rule.addEventListener('click',ev=>{const b=ev.target.closest('[data-read]');if(!b)return;ev.stopPropagation();const p=rule.querySelector('.enun');if(p)decir(p.textContent,true)});
 select('razon');requestAnimationFrame(frame);
