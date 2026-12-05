@@ -201,7 +201,7 @@ body.calm .cap.key,body.calm #ask.key{animation:none}
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.9</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v3.0</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
   <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="voz" aria-pressed="false" title="Leer en voz alta cada paso">🔊 Voz</button><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos"><span class="hl">Modo </span>calma</button></div>
@@ -701,6 +701,217 @@ function c3Draw(e,P){
 const c3Rule=e=>`<h2>Regla de tres compuesta (${e.t1} y ${e.t2}) <button type="button" class="rd" data-read="enun" aria-label="Leer el enunciado">🔊<span class="rdt"> Leer</span></button></h2><p class="enun">${r3Txt(e.txt)}</p><ol class="steps">${R3N.map((n,i)=>`<li><button type="button" data-step="${i}">${i+1}. ${n}</button></li>`).join('')}</ol>`;
 const c3Quiz=e=>`<div class="quiz"><strong>Pruébalo tú: ¿cómo es cada relación?</strong><p class="qq">${e.q1}</p><div class="qb"><span class="ql">${e.A}:</span><button type="button" data-r="1D">D</button><button type="button" data-r="1I">I</button></div><p class="qq">${e.q2}</p><div class="qb"><span class="ql">${e.E}:</span><button type="button" data-r="2D">D</button><button type="button" data-r="2I">I</button></div><p id="fb" aria-live="polite"></p></div>`;
 
+/* ---------- Repartos proporcionales (directos) ---------- */
+const RP=[
+ {short:'Propaganda',txt:'Ana, Carmen y Begoña han repartido propaganda: Ana, {a|4} paquetes; Carmen, {b|6}, y Begoña, {c|8}. Les pagan {T|90 €} en total. {q|¿Cómo se repartirán el dinero} de forma proporcional a los paquetes?',
+  T:90,u:'€',names:['Ana','Carmen','Begoña'],v:[4,6,8],nf:[9,10],df:[2,9],m:[[0,1]],
+  q:'Si una amiga reparte más paquetes, ¿deberá cobrar más o menos dinero?',ans:'Quien reparte más paquetes cobra más: reparto DIRECTO (D)',logic:'Begoña, que repartió más paquetes, cobra más'},
+ {short:'Hermanos',txt:'Tres hermanos de {a|5}, {b|7} y {c|12} años se reparten {T|120 €} de forma proporcional a sus edades. {q|¿Cuánto le toca a cada uno?}',
+  T:120,u:'€',names:['Hugo','Lucía','Mario'],v:[5,7,12],nf:[3,8,5],df:[3,8],m:[[0,0],[1,1]],
+  q:'Si un hermano tiene más años, ¿le tocará más o menos dinero?',ans:'Al que tiene más años le toca más: reparto DIRECTO (D)',logic:'Mario, el mayor, recibe más'},
+ {short:'Lotería',txt:'Cuatro amigos compran un décimo de lotería: Luis pone {a|2 €}, Marta {b|5 €}, Pablo {c|6 €} y Sara {d|7 €}. Les tocan {T|1000 €}. {q|¿Cuánto debe cobrar cada uno} si lo reparten de forma proporcional a lo que pusieron?',
+  T:1000,u:'€',names:['Luis','Marta','Pablo','Sara'],v:[2,5,6,7],nf:[20,50],df:[20],m:[[0,0]],
+  q:'Si alguien pone más dinero en el décimo, ¿deberá cobrar más o menos del premio?',ans:'Quien pone más dinero cobra más: reparto DIRECTO (D)',logic:'Sara, que puso más, cobra más'}
+];
+const RPS=[0,.25,.62,.86],RPN=['Datos','Calcular p','Repartir','Comprobar'];
+const RPU={T:.03,q:.0,a:.13,b:.16,c:.19,d:.22},RPF={T:[.03,.08],a:[.12,.15],b:[.15,.18],c:[.18,.21],d:[.21,.24]};
+function rpDraw(e,P){
+  let s='';const M=isMob(),AM=C.amb,BL=C.blue,RD=C.red,n=e.v.length,S=e.v.reduce((a,b)=>a+b,0),p=e.T/S,res=e.v.map(v=>v*p);
+  const fs=M?26:30;
+  /* PASO 1: cantidad a repartir y participantes */
+  const HY=50,AX=M?300:360;
+  s+=G(seg(P,0,.03),`<text x="${M?16:40}" y="${HY}" font-size="${M?22:26}" font-weight="700" fill="${C.ink}" dominant-baseline="central">Cantidad a repartir:</text>`);
+  {const t=ease(seg(P,.03,.07));if(t>0)s+=T(AX,lerp(HY-30,HY,t),`${e.T} ${e.u}`,C.ink,t,M?28:32)}
+  s+=G(seg(P,.1,.12),`<circle cx="${AX+(M?80:95)}" cy="${HY}" r="17" fill="#fff" stroke="${AM}" stroke-width="3"/>`+T(AX+(M?80:95),HY+1,'D',AM,1,22));
+  const RY=i=>120+i*60,NX=M?16:60,AR1=M?150:210,VX=M?215:290,DX=M?248:335,PX=M?282:375,EX=M?318:420,RX=M?412:548;
+  e.names.forEach((nm,i)=>{const t=ease(seg(P,.13+i*.03,.16+i*.03));if(t<=0)return;const y=lerp(RY(i)-20,RY(i),t);
+    s+=G(t,`<text x="${NX}" y="${y}" font-size="${fs}" font-weight="700" fill="${C.ink}" dominant-baseline="central">${nm}</text>`)+G(t,`<line x1="${AR1}" y1="${y}" x2="${AR1+34}" y2="${y}" stroke="${C.mut}" stroke-width="3" stroke-linecap="round"/><path d="M${AR1+24} ${y-8} L${AR1+34} ${y} L${AR1+24} ${y+8}" fill="none" stroke="${C.mut}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`)+T(VX,y,e.v[i],C.ink,t,fs+2)});
+  /* PASO 2: p = cantidad / suma de participaciones */
+  const RE=RY(n-1),LA=RE+170,PL=M?30:50,PE=M?64:88,LA2=M?LA+125:LA,LB=M?LA+250:LA+138;
+  s+=T(PL,LA,'p',C.ink,seg(P,.26,.28),fs+6,'font-style="italic"')+T(PE,LA,'=',C.ink,seg(P,.26,.28),fs);
+  const sumT=e.v.flatMap((v,i)=>i?['+',v]:[v]),sw=lay(sumT,0).W,F1=M?Math.max(245,PE+sw/2+40):Math.max(230,PE+sw/2+40),E2=F1+sw/2+38,F2=M?150:E2+38+(Math.max(String(e.T).length,String(S).length)*24+40)/2,sl=lay(sumT,F1);
+  s+=bar(F1,LA,Math.max(sl.W,80)+20,ease(seg(P,.28,.3)));
+  {const t=ease(seg(P,.28,.32));if(t>0){const Q=fly([AX,HY],[F1,LA-38],t,-40);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2)}}
+  e.v.forEach((v,i)=>{const t=ease(seg(P,.32+i*.025,.35+i*.025));if(t>0){const Q=fly([VX,RY(i)],[sl.pos[i*2],LA+38],t,-30);s+=T(Q[0],Q[1],v,BL,1,fs+2)}});
+  sumT.forEach((t,i)=>{if(t==='+')s+=T(sl.pos[i],LA+38,'+',C.ink,seg(P,.34+i*.012,.36+i*.012),fs)});
+  // = T / S  (la suma se convierte en S)
+  const s0=.43;s+=T(M?PE:E2,LA2,'=',C.ink,seg(P,s0,s0+.01),fs);
+  s+=bar(F2,LA2,Math.max(String(e.T).length,String(S).length)*24+40,ease(seg(P,s0,s0+.01)));
+  {const t=ease(seg(P,s0,s0+.03));if(t>0){const Q=fly([F1,LA-38],[F2,LA2-38],t,30);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2)}}
+  {const t=ease(seg(P,s0+.01,s0+.04));if(t>0){const Q=fly([F1,LA+38],[F2,LA2+38],t,-30);s+=T(Q[0],Q[1],S,BL,1,fs+4)}}
+  // ojo matemático: factorizar y tachar
+  const FB=M?250:230,EB=M?64:88;s+=T(EB,LB,'=',C.ink,seg(P,.475,.48),fs);
+  const nt=withDots(e.nf),dt=withDots(e.df),nl=lay(nt,FB),dl=lay(dt,FB);
+  s+=bar(FB,LB,Math.max(nl.W,dl.W)+16,ease(seg(P,.475,.485)));
+  const nI=[],dI=[];nt.forEach((t,i)=>{if(t!=='·')nI.push(i)});dt.forEach((t,i)=>{if(t!=='·')dI.push(i)});
+  const W0=.53,W1=.575,wp=(W1-W0)/e.m.length,rN={},rD={};
+  e.m.forEach((m,k)=>{const a=W0+k*wp;rD[m[1]]={o:seg(P,a,a+.15*wp),st:ease(seg(P,a+.4*wp,a+.6*wp))};rN[m[0]]={o:seg(P,a+.18*wp,a+.33*wp),st:ease(seg(P,a+.4*wp,a+.6*wp))}});
+  const mit=(f,col,par,Q,t,up,spread,rg)=>{if(t<=0)return'';let q,sz;const mid=[par[0]+spread,par[1]+(up?-44:44)];
+    if(t<.45){const u=ease(t/.45);q=[lerp(par[0],mid[0],u),lerp(par[1],mid[1],u)];sz=lerp(17,21,u)}else{const u=ease((t-.45)/.55);q=[lerp(mid[0],Q[0],u),lerp(mid[1],Q[1],u)];sz=lerp(21,fs+2,u)}
+    let o=T(q[0],q[1],f,col,1,sz);if(rg&&t>=1)o+=ring(Q[0],Q[1],C.pur,rg.o,21,rg.o>0?C.pur+'14':'none');if(rg)o+=ln([Q[0]-14,Q[1]+18],[Q[0]+14,Q[1]-18],rg.st,C.pur,3.5,.45);return o};
+  e.nf.forEach((f,i)=>s+=mit(f,C.ink,[F2,LA2-38],[nl.pos[nI[i]],LB-38],ease(seg(P,.485,.505)),true,(i-(e.nf.length-1)/2)*30,rN[i]));
+  e.df.forEach((f,i)=>s+=mit(f,BL,[F2,LA2+38],[dl.pos[dI[i]],LB+38],ease(seg(P,.495,.515)),false,(i-(e.df.length-1)/2)*30,rD[i]));
+  nt.forEach((t,i)=>{if(t==='·')s+=T(nl.pos[i],LB-38,'·',C.ink,seg(P,.505,.51),fs)});dt.forEach((t,i)=>{if(t==='·')s+=T(dl.pos[i],LB+38,'·',C.ink,seg(P,.515,.52),fs)});
+  // lo que queda → p
+  const rn=e.nf.filter((_,i)=>!e.m.some(m=>m[0]===i)),rd=e.df.filter((_,i)=>!e.m.some(m=>m[1]===i));
+  const LC=M?LB+125:LB,XC=M?110:(FB+Math.max(nl.W,dl.W)/2+40);let xc=XC;
+  s+=T(M?EB:xc,LC,'=',C.ink,seg(P,.578,.582),fs);if(!M)xc+=40;else xc=110;
+  if(rd.length){const nn=rn.join(' · ')||'1',dd=rd.join(' · ');s+=T(xc+30,LC-38,nn,C.ink,seg(P,.582,.59),fs+2)+bar(xc+30,LC,Math.max(nn.length,dd.length)*20+24,seg(P,.582,.59)>0?1:0)+T(xc+30,LC+38,dd,BL,seg(P,.582,.59),fs+2);xc+=95;s+=T(xc,LC,'=',C.ink,seg(P,.59,.595),fs);xc+=40}
+  else if(rn.length>1){s+=T(xc+40,LC,rn.join(' · '),C.ink,seg(P,.582,.59),fs+2);xc+=110;s+=T(xc,LC,'=',C.ink,seg(P,.59,.595),fs);xc+=40}
+  const po=seg(P,.595,.61),PR=[xc+28,LC];
+  s+=G(po,`<rect x="${PR[0]-34}" y="${LC-30}" width="68" height="60" rx="12" fill="#fde9e9" stroke="${RD}" stroke-width="3"/>`)+T(PR[0],LC,p,RD,po,fs+6);
+  /* PASO 3: p sube y multiplica cada participación */
+  e.v.forEach((v,i)=>{const a=.63+i*(.2/n);const t=ease(seg(P,a,a+.6*.2/n));
+    s+=T(DX,RY(i),'·',C.ink,seg(P,a,a+.01),fs);
+    if(t>0){const Q=fly(PR,[PX,RY(i)],t,60);s+=T(Q[0],Q[1],p,RD,1,fs+2)}
+    const o=seg(P,a+.65*.2/n,a+.9*.2/n);s+=T(EX,RY(i),'=',C.ink,o,fs)+T(RX,RY(i),`${res[i]} ${e.u}`,C.ink,o,fs+2)});
+  /* PASO 4: comprobación en suma vertical, debajo de lo que recibe cada uno */
+  const SY=RE+34,TY=RE+72;
+  s+=T(RX-(M?58:84),RY(n-1),'+',C.ink,seg(P,.86,.875),fs);
+  s+=ln([RX-(M?55:70),SY],[RX+(M?55:70),SY],ease(seg(P,.875,.895)),C.ink,3);
+  s+=G(seg(P,.88,.9),`<text x="${NX}" y="${TY}" font-size="${M?17:18}" fill="${C.mut}" dominant-baseline="central">Comprobación:</text>`);
+  s+=T(RX,TY,`${e.T} ${e.u}`,C.grn,seg(P,.9,.93),fs+2)+T(RX+(M?58:76),TY,'✓',C.grn,seg(P,.92,.95),fs);
+  {const w=String(e.T).length*20+60;s+=G(seg(P,.95,.98),`<rect x="${AX-w/2}" y="${HY-26}" width="${w}" height="52" rx="12" fill="none" stroke="${C.grn}" stroke-width="3"/>`)}
+  s+=G(seg(P,.97,1),M?pill(240,LC+95,320,'⚠️ ¡No olvides las unidades!','#fff4d6',AM):pill(NX+290,TY,250,'⚠️ ¡No olvides las unidades!','#fff4d6',AM));
+  cap.textContent=P<.03?'Paso 1. Leemos el enunciado: ¿qué hay que repartir?'
+   :P<.09?`Paso 1. Primero, la cantidad a repartir: ${e.T} ${e.u}.`
+   :P<.12?`Paso 1. ¿El reparto es directo o inverso? ${e.q}`
+   :P<.13?`Paso 1. ${e.ans}.`
+   :P<.25?'Paso 1. Debajo ponemos los participantes, cada uno con su participación. Dejamos sitio a la derecha.'
+   :P<.32?`Paso 2. Calculamos p: arriba va la cantidad a repartir, ${e.T}.`
+   :P<.43?`Paso 2. Abajo, la suma de todas las participaciones: ${e.v.join(' + ')}.`
+   :P<.475?`Paso 2. Sumamos: ${e.v.join(' + ')} = ${S}.`
+   :P<W0?'Paso 2. ¡Ojo matemático! Factorizamos antes de dividir.'
+   :P<W1?'Paso 2. Tachamos pareja a pareja: un factor de abajo con el mismo de arriba.'
+   :P<.62?`Paso 2. Por tanto, p = ${p}. Es lo que corresponde a cada parte.`
+   :P<.86?`Paso 3. Repartimos: cada participación por p = ${p}. ${e.names.map((nm,i)=>`${nm}: ${e.v[i]} · ${p} = ${res[i]} ${e.u}`).join('. ')}.`
+   :P<.95?`Paso 4. Comprobamos sumando en vertical lo que recibe cada uno: ${res.join(' + ')} = ${e.T} ${e.u}. ¡Coincide con la cantidad a repartir! ${e.logic}.`
+   :'Paso 4. ¡Correcto! ¡No olvides las unidades!';
+  return s;
+}
+const rpRule=e=>`<h2>Reparto directamente proporcional <button type="button" class="rd" data-read="enun" aria-label="Leer el enunciado">🔊<span class="rdt"> Leer</span></button></h2><p class="enun">${r3Txt(e.txt)}</p><ol class="steps">${RPN.map((n,i)=>`<li><button type="button" data-step="${i}">${i+1}. ${n}</button></li>`).join('')}</ol>`;
+
+/* ---------- Reparto inversamente proporcional ---------- */
+const RPI=[
+ {short:'Faltas',txt:'Un profesor reparte {T|52 caramelos} entre tres alumnos de forma inversamente proporcional a sus faltas de ortografía: Eva ha tenido {a|2} faltas, Íker {b|3} y Noa {c|4}. {q|¿Cuántos caramelos le tocan a cada uno?}',
+  T:52,u:'caramelos',names:['Eva','Íker','Noa'],v:[2,3,4],mcm:12,nf:[4,13,12],df:[13],m:[[1,0]],
+  q:'Si un alumno tiene más faltas, ¿le tocarán más o menos caramelos?',ans:'Con más faltas, menos caramelos: reparto INVERSO (I)',logic:'Eva, que tuvo menos faltas, recibe más'},
+ {short:'Repartidores',txt:'Una empresa reparte un premio de {T|310 €} entre tres repartidores de forma inversamente proporcional al tiempo que tardaron en hacer su ruta: Leo, {a|2} horas; Rosa, {b|3}, e Iván, {c|5}. {q|¿Cuánto cobra cada uno?}',
+  T:310,u:'€',names:['Leo','Rosa','Iván'],v:[2,3,5],mcm:30,nf:[10,31,30],df:[31],m:[[1,0]],
+  q:'Si un repartidor tarda más horas, ¿deberá cobrar más o menos?',ans:'Quien tarda más cobra menos: reparto INVERSO (I)',logic:'Leo, el más rápido, cobra más'},
+ {short:'Pueblos',txt:'La Diputación reparte {T|1100 €} entre tres pueblos de forma inversamente proporcional a su distancia a la capital: Alba está a {a|10} km, Bería a {b|20} km y Cela a {c|30} km. {q|¿Cuánto recibe cada pueblo?}',
+  T:1100,u:'€',names:['Alba','Bería','Cela'],v:[10,20,30],mcm:60,nf:[100,11,60],df:[11],m:[[1,0]],
+  q:'Si un pueblo está más lejos, ¿recibirá más o menos dinero?',ans:'Cuanto más lejos, menos dinero: reparto INVERSO (I)',logic:'Alba, el pueblo más cercano, recibe más'}
+];
+const RPIS=[0,.28,.66,.86];
+const RPIU={T:.03,q:0,a:.13,b:.16,c:.19},RPIF={T:[.03,.08],a:[.12,.15],b:[.15,.18],c:[.18,.21]};
+function mfr(x,y,n,d,cn,cd,o=1,sz=26){if(o<=0)return'';const w=Math.max(String(n).length,String(d).length)*sz*.58+12;return T(x,y-sz*.78,n,cn,o,sz)+`<line x1="${x-w/2}" y1="${y}" x2="${x+w/2}" y2="${y}" stroke="${C.ink}" stroke-width="2.5" opacity="${o}" stroke-linecap="round"/>`+T(x,y+sz*.8,d,cd,o,sz)}
+function rpiDraw(e,P){
+  let s='';const M=isMob(),AM=C.amb,BL=C.blue,RD=C.red,n=e.v.length,ks=e.v.map(v=>e.mcm/v),Sn=ks.reduce((a,b)=>a+b,0),p=e.T*e.mcm/Sn,res=e.v.map(v=>p/v);
+  const fs=M?22:30,ms=M?20:26,us=(M&&e.u.length>2)?'':' '+e.u;
+  /* PASO 1 */
+  const HY=50,amt=`${e.T}${M&&e.u.length>2?'':' '+e.u}`,aw=amt.length*(M?15:18),AX=(M?262:330)+aw/2,CX=AX+aw/2+28;
+  s+=G(seg(P,0,.03),`<text x="${M?16:40}" y="${HY}" font-size="${M?22:26}" font-weight="700" fill="${C.ink}" dominant-baseline="central">Cantidad a repartir:</text>`);
+  {const t=ease(seg(P,.03,.07));if(t>0)s+=T(AX,lerp(HY-30,HY,t),amt,C.ink,t,M?28:32)}
+  const io=P<.21?seg(P,.1,.12):P<.27?blink(P,.21,.27,3):1;
+  s+=G(io,`<circle cx="${CX}" cy="${HY}" r="17" fill="#fff" stroke="${AM}" stroke-width="3"/>`+T(CX,HY+1,'I',AM,1,22));
+  const RY=i=>134+i*(M?74:78),NX=M?12:60,AR1=M?80:175,VX=M?132:255,D1=M?156:290,IX=M?205:375,DX=M?232:418,pw0=String(e.T*e.mcm/e.v.reduce((a,b)=>a+e.mcm/b,0)).length*(M?14:18),PX=DX+(M?14:20)+pw0/2,EX=PX+pw0/2+(M?18:26),rw=Math.max(...e.v.map(v=>(String(e.T*e.mcm/e.v.reduce((a,b)=>a+e.mcm/b,0)/v)+((M&&e.u.length>2)?'':' '+e.u)).length))*(M?14:17),RX=EX+(M?44:58)+rw/2;
+  e.names.forEach((nm,i)=>{const t=ease(seg(P,.13+i*.03,.16+i*.03));if(t<=0)return;const y=lerp(RY(i)-20,RY(i),t);
+    s+=G(t,`<text x="${NX}" y="${y}" font-size="${fs}" font-weight="700" fill="${C.ink}" dominant-baseline="central">${nm}</text><line x1="${AR1}" y1="${y}" x2="${AR1+30}" y2="${y}" stroke="${C.mut}" stroke-width="3" stroke-linecap="round"/><path d="M${AR1+21} ${y-8} L${AR1+30} ${y} L${AR1+21} ${y+8}" fill="none" stroke="${C.mut}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`)+T(VX,y,e.v[i],C.ink,t,fs+2)});
+  // flecha de deducción e inverso de cada participación
+  e.v.forEach((v,i)=>{const a=.21+i*.015,t=ease(seg(P,a,a+.02)),y=RY(i);
+    if(t>0)s+=`<line x1="${D1}" y1="${y}" x2="${D1+(M?26:34)*t}" y2="${y}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`+(t>=1?`<path d="M${D1+(M?16:24)} ${y-10} L${D1+(M?26:34)} ${y} L${D1+(M?16:24)} ${y+10}" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:'');
+    const o=seg(P,a+.015,a+.035);if(o>0){const Q=fly([VX,y],[IX,y],ease(o),25);s+=mfr(Q[0],Q[1],1,v,C.ink,C.ink,1,ms-3)}});
+  /* PASO 2: p = cantidad / (suma de inversos) */
+  const RE=RY(n-1),LA=RE+190,PL=M?30:50,PE=M?62:88;
+  s+=T(PL,LA,'p',C.ink,seg(P,.29,.3),fs+6,'font-style="italic"')+T(PE,LA,'=',C.ink,seg(P,.29,.3),fs);
+  const dw=M?44:52,pw=M?24:30,dW=n*dw+(n-1)*pw,FA=PE+dW/2+(M?34:40),dx=i=>FA-dW/2+dw/2+i*(dw+pw);
+  s+=bar(FA,LA,dW+16,ease(seg(P,.3,.32)));
+  {const t=ease(seg(P,.3,.33));if(t>0){const Q=fly([AX,HY],[FA,LA-36],t,-40);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2)}}
+  e.v.forEach((v,i)=>{const t=ease(seg(P,.33+i*.02,.36+i*.02));if(t>0){const Q=fly([IX,RY(i)],[dx(i),LA+44],t,-30);s+=mfr(Q[0],Q[1],1,v,BL,BL,1,ms-2)}
+    if(i)s+=T(dx(i)-(dw+pw)/2,LA+44,'+',C.ink,seg(P,.35+i*.02,.37+i*.02),fs-4)});
+  // suma de fracciones del denominador, en la línea de abajo
+  const BY=LA+(M?170:150),BX=M?16:60;let bx=BX;
+  const fw=M?40:46,gw=M?22:28;
+  s+=G(seg(P,.43,.45),M?lab(240,BY-62,`m.c.m.(${e.v.join(', ')}) = ${e.mcm}`,AM,17,'middle'):lab(BX+(n*46+(n-1)*28)*2+150,BY,`m.c.m.(${e.v.join(', ')}) = ${e.mcm}`,AM,18,'start'));
+  e.v.forEach((v,i)=>{const t=ease(seg(P,.4+i*.01,.43+i*.01)),x=bx+fw/2+i*(fw+gw);if(t>0){const Q=fly([dx(i),LA+44],[x,BY],t,-30);s+=mfr(Q[0],Q[1],1,v,BL,BL,1,ms-2)}
+    if(i)s+=T(x-(fw+gw)/2,BY,'+',C.ink,seg(P,.42,.43),fs-6)});
+  bx+=n*fw+(n-1)*gw+18;s+=T(bx,BY,'=',C.ink,seg(P,.455,.46),fs-4);bx+=22;
+  e.v.forEach((v,i)=>{const x=bx+fw/2+i*(fw+gw),o=seg(P,.46+i*.012,.475+i*.012);s+=mfr(x,BY,ks[i],e.mcm,BL,BL,o,ms-2);if(i)s+=T(x-(fw+gw)/2,BY,'+',C.ink,o,fs-6)});
+  bx+=n*fw+(n-1)*gw+18;s+=T(bx,BY,'=',C.ink,seg(P,.51,.515),fs-4);bx+=36;
+  const SB=[bx,BY];s+=G(seg(P,.515,.53),`<rect x="${bx-30}" y="${BY-42}" width="60" height="84" rx="10" fill="#e7f0fd" stroke="${BL}" stroke-width="2.5"/>`)+mfr(bx,BY,Sn,e.mcm,BL,BL,seg(P,.515,.53),ms);
+  // volvemos al cálculo de p: división de dos fracciones  T/1 : Sn/mcm
+  const YA=M?BY+150:LA;let xa=M?PE:FA+dW/2+28;
+  if(M)s+=T(PL,YA,'p',C.ink,seg(P,.54,.545),fs+6,'font-style="italic"');
+  s+=T(xa,YA,'=',C.ink,seg(P,.54,.545),fs);
+  const w1=String(e.T).length*(M?15:19)+16,X1=xa+22+w1/2;
+  {const t=ease(seg(P,.545,.56));if(t>0){const Q=fly([FA,LA-36],[X1,YA-34],t,M?-40:30);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2)}}
+  s+=bar(X1,YA,w1,ease(seg(P,.55,.56)))+T(X1,YA+36,'1',BL,seg(P,.555,.565),fs+2);
+  const XD=X1+w1/2+(M?16:20);s+=T(XD,YA,':',C.ink,seg(P,.56,.565),fs+6);
+  const XS=XD+(M?32:36);
+  {const t=ease(seg(P,.56,.575));if(t>0){const Q=fly(SB,[XS,YA],t,-40);s+=mfr(Q[0],Q[1],Sn,e.mcm,BL,BL,1,ms+2)}}
+  const XE=XS+(M?34:40);s+=T(XE,YA,'=',C.ink,seg(P,.58,.585),fs);
+  // producto cruzado de la división
+  const cx=ease(seg(P,.58,.6)),cxo=Math.min(1,1-seg(P,.63,.66));
+  if(cx>0&&cxo>0){s+=ln([X1-8,YA-48],[XS+14,YA+48],cx,RD,5,.35*cxo)+ln([X1-8,YA+48],[XS+14,YA-48],cx,BL,5,.35*cxo)}
+  const nW=lay([e.T,'·',e.mcm],0).W,F2=XE+22+nW/2,n2=lay([e.T,'·',e.mcm],F2),d2=lay([1,'·',Sn],F2);
+  s+=bar(F2,YA,nW+14,ease(seg(P,.59,.6)));
+  {const t=ease(seg(P,.59,.61));if(t>0){let Q=fly([X1,YA-34],[n2.pos[0],YA-36],t,30);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2);
+    Q=fly([XS,YA+ms*1.05],[n2.pos[2],YA-36],t,60);s+=T(Q[0],Q[1],e.mcm,RD,1,fs+2);
+    Q=fly([X1,YA+36],[d2.pos[0],YA+38],t,-30);s+=T(Q[0],Q[1],1,BL,1,fs+2);
+    Q=fly([XS,YA-ms*1.05],[d2.pos[2],YA+38],t,-60);s+=T(Q[0],Q[1],Sn,BL,1,fs+2)}}
+  s+=T(n2.pos[1],YA-36,'·',C.ink,seg(P,.605,.61),fs)+T(d2.pos[1],YA+38,'·',C.ink,seg(P,.605,.61),fs);
+  // ojo matemático (si hace falta) en la línea siguiente
+  const LC2=YA===LA?BY+150:YA+150,E3=PE;s+=T(E3,LC2,'=',C.ink,seg(P,.612,.615),fs);
+  const df1=[1,...e.df],nt=withDots(e.nf),dt=withDots(df1),fw3=Math.max(lay(nt,0).W,lay(dt,0).W),F3=E3+26+fw3/2,E4=F3+fw3/2+34,nl=lay(nt,F3),dl=lay(dt,F3);s+=bar(F3,LC2,Math.max(nl.W,dl.W)+14,ease(seg(P,.612,.618)));
+  const nI=[],dI=[];nt.forEach((t,i)=>{if(t!=='·')nI.push(i)});dt.forEach((t,i)=>{if(t!=='·')dI.push(i)});
+  const W0=.632,W1=.648,wp=(W1-W0)/e.m.length,rN={},rD={};
+  e.m.forEach((m,k)=>{const a=W0+k*wp;rD[m[1]+1]={o:seg(P,a,a+.2*wp),st:ease(seg(P,a+.45*wp,a+.7*wp))};rN[m[0]]={o:seg(P,a+.22*wp,a+.4*wp),st:ease(seg(P,a+.45*wp,a+.7*wp))}});
+  const mit=(f,col,par,Q,t,up,spread,rg)=>{if(t<=0)return'';let q,sz;const mid=[par[0]+spread,par[1]+(up?-44:44)];
+    if(t<.45){const u=ease(t/.45);q=[lerp(par[0],mid[0],u),lerp(par[1],mid[1],u)];sz=lerp(17,21,u)}else{const u=ease((t-.45)/.55);q=[lerp(mid[0],Q[0],u),lerp(mid[1],Q[1],u)];sz=lerp(21,fs+2,u)}
+    let o=T(q[0],q[1],f,col,1,sz);if(rg&&t>=1)o+=ring(Q[0],Q[1],C.pur,rg.o,22,rg.o>0?C.pur+'14':'none');if(rg)o+=ln([Q[0]-15,Q[1]+19],[Q[0]+15,Q[1]-19],rg.st,C.pur,3.5,.45);return o};
+  const tf=e.nf.length-1;
+  e.nf.forEach((f,i)=>{const fromT=i<tf,par=fromT?[n2.pos[0],YA-36]:[n2.pos[2],YA-36];s+=mit(f,fromT?C.ink:RD,par,[nl.pos[nI[i]],LC2-36],ease(seg(P,.615+(fromT?0:.006),.63+(fromT?0:.006))),true,fromT?(i-(tf-1)/2)*30:0,rN[i])});
+  df1.forEach((f,i)=>s+=mit(f,BL,[d2.pos[i?2:0],YA+38],[dl.pos[dI[i]],LC2+38],ease(seg(P,.618,.632)),false,0,rD[i]));
+  nt.forEach((t,i)=>{if(t==='·')s+=T(nl.pos[i],LC2-36,'·',C.ink,seg(P,.628,.632),fs)});dt.forEach((t,i)=>{if(t==='·')s+=T(dl.pos[i],LC2+38,'·',C.ink,seg(P,.628,.632),fs)});
+  const LC3=M?LC2+115:LC2;s+=T(M?PE:E4,LC3,'=',C.ink,seg(P,.65,.653),fs);
+  const bw=String(p).length*19+34,po=seg(P,.653,.66),PR=[M?PE+40+bw/2:E4+28+bw/2,LC3];
+  s+=G(po,`<rect x="${PR[0]-bw/2}" y="${LC3-30}" width="${bw}" height="60" rx="12" fill="#fde9e9" stroke="${RD}" stroke-width="3"/>`)+T(PR[0],LC3,p,RD,po,fs+4);
+  /* PASO 3: cada inverso por p */
+  e.v.forEach((v,i)=>{const a=.665+i*(.19/n),t=ease(seg(P,a,a+.6*.19/n)),y=RY(i);
+    s+=T(DX,y,'·',C.ink,seg(P,a,a+.01),fs);
+    if(t>0){const Q=fly(PR,[PX,y],t,60);s+=T(Q[0],Q[1],p,RD,1,M?fs-2:fs+2)}
+    const o=seg(P,a+.65*.19/n,a+.9*.19/n);s+=T(EX,y,'=',C.ink,o,fs)+T(RX,y,`${res[i]}${us}`,C.ink,o,M?fs:fs+2)});
+  /* PASO 4: suma vertical */
+  const SY=RE+38,TY=RE+76;
+  s+=T(EX+(M?24:32),RY(n-1),'+',C.ink,seg(P,.86,.875),fs);
+  s+=ln([RX-rw/2-8,SY],[RX+rw/2+8,SY],ease(seg(P,.875,.895)),C.ink,3);
+  s+=G(seg(P,.88,.9),`<text x="${NX}" y="${TY}" font-size="${M?17:18}" fill="${C.mut}" dominant-baseline="central">Comprobación:</text>`);
+  s+=T(RX,TY,`${e.T}${us}`,C.grn,seg(P,.9,.93),M?fs:fs+2)+T(RX+rw/2+(M?18:24),TY,'✓',C.grn,seg(P,.92,.95),fs);
+  s+=G(seg(P,.97,1),pill(M?240:NX+290,M?LC3+80:TY+(RX-rw/2<NX+420?62:0),M?320:250,'⚠️ ¡No olvides las unidades!','#fff4d6',AM));
+  const fr=e.v.map(v=>`1/${v}`).join(' + ');
+  cap.textContent=P<.03?'Paso 1. Leemos el enunciado: ¿qué hay que repartir?'
+   :P<.09?`Paso 1. Primero, la cantidad a repartir: ${e.T} ${e.u}.`
+   :P<.12?`Paso 1. ¿El reparto es directo o inverso? ${e.q}`
+   :P<.13?`Paso 1. ${e.ans}.`
+   :P<.21?'Paso 1. Debajo ponemos los participantes con su participación.'
+   :P<.28?'Paso 1. Como el reparto es inverso, deducimos (→) el inverso de cada participación: lo que se reparte de forma directa son los inversos.'
+   :P<.33?`Paso 2. Calculamos p: arriba va la cantidad a repartir, ${e.T}.`
+   :P<.4?`Paso 2. Abajo, la suma de los inversos: ${fr}.`
+   :P<.46?`Paso 2. Para sumar fracciones buscamos el mínimo común múltiplo: m.c.m.(${e.v.join(', ')}) = ${e.mcm}.`
+   :P<.515?`Paso 2. Pasamos a fracciones con denominador ${e.mcm}: ${ks.map(k=>k+'/'+e.mcm).join(' + ')}.`
+   :P<.54?`Paso 2. Sumamos los numeradores: la suma es ${Sn}/${e.mcm}.`
+   :P<.58?`Paso 2. Volvemos al cálculo de p: es una división de dos fracciones, ${e.T}/1 : ${Sn}/${e.mcm}.`
+   :P<.612?`Paso 2. Recordamos la división de fracciones: producto cruzado. Arriba ${e.T} · ${e.mcm} y abajo 1 · ${Sn}.`
+   :P<W1?'Paso 2. ¡Ojo matemático! Factorizamos y tachamos la pareja.'
+   :P<.665?`Paso 2. Por tanto, p = ${p}.`
+   :P<.86?`Paso 3. Repartimos: cada inverso por p = ${p}. ${e.names.map((nm,i)=>`${nm}: ${p} : ${e.v[i]} = ${res[i]}`).join('. ')}.`
+   :P<.95?`Paso 4. Comprobamos sumando en vertical: ${res.join(' + ')} = ${e.T} ${e.u}. ¡Coincide! ${e.logic}.`
+   :'Paso 4. ¡Correcto! ¡No olvides las unidades!';
+  return s;
+}
+const rpiRule=e=>`<h2>Reparto inversamente proporcional <button type="button" class="rd" data-read="enun" aria-label="Leer el enunciado">🔊<span class="rdt"> Leer</span></button></h2><p class="enun">${r3Txt(e.txt)}</p><ol class="steps">${RPN.map((n,i)=>`<li><button type="button" data-step="${i}">${i+1}. ${n}</button></li>`).join('')}</ol>`;
+
 /* ---------- Secciones (añadir aquí las siguientes: regla de tres directa, inversa...) ---------- */
 const mini=(xp,col)=>{const P={a:[14,8],b:[14,26],c:[48,8],d:[48,26]};let s='<svg viewBox="0 0 64 34" aria-hidden="true">';
   for(const k in P){const [x,y]=P[k];s+=k===xp?`<text x="${x}" y="${y}" font-size="15" font-style="italic" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="${C.ink}">x</text>`:(({a:'d',b:'c',c:'b',d:'a'})[xp]===k?`<circle cx="${x}" cy="${y}" r="5.5" fill="${col}"/>`:(k===['a','b','c','d'].filter(q=>q!==xp&&q!==({a:'d',b:'c',c:'b',d:'a'})[xp])[1]?`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="${C.red2}"/>`:`<circle cx="${x}" cy="${y}" r="5.5" fill="${C.red}"/>`))}
@@ -719,6 +930,8 @@ const SECTIONS=[
  {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="r">8</span>·<span class="r2">15</span>','<span class="bl">6</span>')} = ${F('<span class="r">2·4</span>·<span class="r2">3·5</span>','<span class="bl">2·3</span>')} = <span class="r">4</span>·<span class="r2">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[cur.exI],p),mh:600,ex:SIMP,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}`},
  {id:'directa',btn:'<b>D · Directa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,gates:[{p:.266,q:e=>e.q,ok:e=>e.t,ans:e=>e.ans}],dur:30000,mh:955,vb:580,ex:R3.filter(e=>e.t==='D'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
  {id:'inversa',btn:'<b>I · Inversa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,gates:[{p:.266,q:e=>e.q,ok:e=>e.t,ans:e=>e.ans}],dur:30000,mh:955,vb:580,ex:R3.filter(e=>e.t==='I'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
+ {id:'rdir',btn:'<b>D · Directo</b><span>reparto</span>',steps:true,S:RPS,U:RPU,F:RPF,ruleF:rpRule,PN:['','datos','calculamos p','repartimos','comprobamos'],gates:[{p:.1,q:e=>e.q,ok:e=>'D',ans:e=>e.ans}],dur:34000,mh:990,vb:690,ex:RP,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>rpDraw(cur.ex[cur.exI],p)},
+ {id:'rinv',btn:'<b>I · Inverso</b><span>reparto</span>',steps:true,S:RPIS,U:RPIU,F:RPIF,ruleF:rpiRule,PN:['','datos','calculamos p','repartimos','comprobamos'],gates:[{p:.1,q:e=>e.q,ok:e=>'I',ans:e=>e.ans}],dur:40000,mh:1180,vb:840,ex:RPI,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>rpiDraw(cur.ex[cur.exI],p)},
  {id:'cdd',btn:'<b>D y D</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DD'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
  {id:'cdi',btn:'<b>D e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DI'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
  {id:'cii',btn:'<b>I e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='II'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)}
@@ -736,7 +949,8 @@ const GROUPS=[
  {name:'Término desconocido',ic:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" font-size="13" font-style="italic" font-weight="700" text-anchor="middle" fill="currentColor">x</text></svg>',items:['caso1','caso2','caso3','caso4']},
  {name:'Simplificar con ojo matemático',ic:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">2</text><line x1="6" y1="18" x2="18" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',items:['simplificar']},
  {name:'Proporcionalidad simple',ic:'<svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="10" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="14" y1="7" x2="21" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6.5" cy="12" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12" r="1.6" fill="currentColor"/><circle cx="6.5" cy="18" r="1.6" fill="currentColor"/><text x="17.5" y="21" font-size="8" font-style="italic" font-weight="700" text-anchor="middle" fill="currentColor">x</text></svg>',items:['directa','inversa']},
- {name:'Proporcionalidad compuesta',ic:'<svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2" y1="7" x2="7" y2="7"/><line x1="9.5" y1="7" x2="14.5" y2="7"/><line x1="17" y1="7" x2="22" y2="7"/></g><g fill="currentColor"><circle cx="4.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/></g><text x="19.5" y="21" font-size="8" font-style="italic" font-weight="700" text-anchor="middle" fill="currentColor">x</text></svg>',items:['cdd','cdi','cii']}
+ {name:'Proporcionalidad compuesta',ic:'<svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2" y1="7" x2="7" y2="7"/><line x1="9.5" y1="7" x2="14.5" y2="7"/><line x1="17" y1="7" x2="22" y2="7"/></g><g fill="currentColor"><circle cx="4.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/></g><text x="19.5" y="21" font-size="8" font-style="italic" font-weight="700" text-anchor="middle" fill="currentColor">x</text></svg>',items:['cdd','cdi','cii']},
+ {name:'Repartos proporcionales',ic:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M12 8v3M12 11L5 16M12 11v5M12 11l7 5"/></g><circle cx="5" cy="19" r="2.2" fill="currentColor"/><circle cx="12" cy="19" r="2.2" fill="currentColor"/><circle cx="19" cy="19" r="2.2" fill="currentColor"/></svg>',items:['rdir','rinv']}
 ];
 const groupsEl=document.getElementById('groups'),gname=document.getElementById('gname');
 groupsEl.innerHTML=GROUPS.map((g,i)=>`<button type="button" data-g="${i}"><span class="n">${g.ic}</span>${g.name}</button>`).join('');
@@ -755,6 +969,7 @@ function renderExtra(){
     const e=SIMP[cur.exI],nf=[...e.af,...e.bf],rem=nf.filter((_,i)=>!e.m.some(m=>m[0]===i)),res=e.a*e.b/e.c;
     extra.innerHTML=`<div class="cmp"><div><strong>Sin simplificar</strong>${e.a} · ${e.b} = ${e.a*e.b} &nbsp;y luego&nbsp; ${e.a*e.b} : ${e.c} = ${res}</div><div class="ok"><strong>Con ojo matemático</strong>${rem.join(' · ')} = ${res} &nbsp;(sin dividir)</div></div><p class="tip">Truco: mira primero el denominador y pregúntate «¿dónde está este número escondido arriba?».</p>`;return}
   if(cur.quiz){extra.innerHTML=cur.quiz(cur.ex[cur.exI])+'<p class="tip">Pulsa un paso en el cuadro de arriba para ver solo ese paso.</p>';return}
+  if(cur.id==='rdir'||cur.id==='rinv'){extra.innerHTML='<p class="tip">Pulsa un paso en el cuadro de arriba para ver solo ese paso.</p>';return}
   if(cur.steps){const e=cur.ex[cur.exI];
     extra.innerHTML=`<div class="quiz"><strong>Pruébalo tú: ¿es directa o inversa?</strong><p>${e.q}</p><div class="qb"><button type="button" data-r="D">D · Directa</button><button type="button" data-r="I">I · Inversa</button></div><p id="fb" aria-live="polite"></p></div><p class="tip">Pulsa un paso en el cuadro de arriba para ver solo ese paso.</p>`;return}
   extra.innerHTML='<p class="tip">Usa el deslizador para ir hacia delante o hacia atrás, paso a paso.</p>';
@@ -774,7 +989,7 @@ function draw(){const mb=isMob()&&cur.mh,w=mb?480:860,h=mb?cur.mh:(cur.vb||460),
   if(cur.steps){let k=0;cur.S.forEach((v,i)=>{if(prog>=v)k=i});rule.querySelectorAll('[data-step]').forEach((b,i)=>{b.classList.toggle('on',i===k);b.classList.toggle('run',playing&&i===k)})}}
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.id)});
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur.exI=+b.dataset.e;renderAll()});
-rule.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const i=+b.dataset.step;prog=cur.S[i]+.0005;stopAt=i<4?cur.S[i+1]:1;(cur.gates||[]).forEach((g,j)=>{if(g.p>prog)answered.delete(j)});hideAsk();setPlay(true);draw()});
+rule.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const i=+b.dataset.step;prog=cur.S[i]+.0005;stopAt=i<cur.S.length-1?cur.S[i+1]:1;(cur.gates||[]).forEach((g,j)=>{if(g.p>prog)answered.delete(j)});hideAsk();setPlay(true);draw()});
 extra.addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const e=cur.ex[cur.exI],fb=document.getElementById('fb');
   if(cur.quiz){const n=b.dataset.r[0],l=b.dataset.r[1],ok=l===(n==='1'?e.t1:e.t2);fb.textContent=ok?`¡Correcto! ${n==='1'?e.a1:e.a2}.`:`Piénsalo otra vez: ${n==='1'?e.q1:e.q2}`;fb.className=ok?'ok':'no';return}
   const ok=b.dataset.r===e.t;fb.textContent=ok?`¡Correcto! ${e.ans}.`:`Piénsalo otra vez: ${e.q}`;fb.className=ok?'ok':'no'});
@@ -803,7 +1018,7 @@ function vozDe(t){
   if(!m){if(/^Solución/.test(t))return t;if(!VZ.k++)return t;const c=CONEC[(VZ.k-2)%CONEC.length];return c+' '+(c.endsWith(',')?t.charAt(0).toLowerCase()+t.slice(1):t)}
   const n=+m[1];let r=m[2];
   r=r.replace(/^…\s*/,'').replace(/^y\s+/,'').trim();
-  if(n!==VZ.step){VZ.step=n;VZ.k=0;const nm=PNOM[n];if(r.toLowerCase().startsWith(nm.toLowerCase()))return `Paso ${n}: ${r}`;return `Paso ${n}: ${nm}${/[?!]$/.test(nm)?'':'.'} ${r}`}
+  if(n!==VZ.step){VZ.step=n;VZ.k=0;const nm=(cur.PN||PNOM)[n];if(r.toLowerCase().startsWith(nm.toLowerCase()))return `Paso ${n}: ${r}`;return `Paso ${n}: ${nm}${/[?!]$/.test(nm)?'':'.'} ${r}`}
   if(!r)return '';
   if(/^¡/.test(r))return r;
   if(/^x\s*=/.test(r))return 'Por tanto, '+r;

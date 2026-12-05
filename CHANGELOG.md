@@ -1,5 +1,11 @@
 # Registro de cambios - Proporcionalidad
 
+## v3.0 (2026-12-05)
+- Nuevo tema «Repartos proporcionales» con dos apartados (3 ejemplos cada uno), en 4 pasos: Datos, Calcular p, Repartir y Comprobar.
+  - D · Directo: cantidad a repartir con su D (parada con pregunta), participantes con su participación; p = cantidad / suma de participaciones, con los números saliendo de su sitio y el ojo matemático; p sube y multiplica cada participación.
+  - I · Inverso: tras las participaciones, flecha de deducción y el inverso de cada una mientras parpadea la I; la suma de inversos se resuelve en la línea de abajo con el m.c.m.; después se vuelve al cálculo de p como división de dos fracciones (cantidad/1 : suma), producto cruzado y simplificación.
+  - Comprobación en suma vertical, debajo de lo que recibe cada uno.
+
 ## v2.9 (2026-12-05)
 - Razón: «línea de fracción» en lugar de «raya» (con rótulo en la animación); la razón se lee «3 a 5» (hay 3 chicas por cada 5 chicos), también en la voz y en el cuadro de la regla.
 - Razón: se explica que abajo va la cantidad respecto a la que comparamos.
