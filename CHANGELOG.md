@@ -1,5 +1,10 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.8 (2026-12-05)
+- Voz con lenguaje más natural: anuncia cada paso una sola vez («Paso 4: calculamos la x») y dentro del paso enlaza con «Seguimos», «Continuamos», «Ahora», «A continuación», «Después», «Por tanto» y «Se deduce que».
+- Momentos clave con énfasis: aviso sonoro suave (no suena en Modo calma), pausa, voz más lenta y tono más alto. Son: ¿directa o inversa?, flecha doble y dar la vuelta, deducir la x, el que acompaña a la x y «no olvides las unidades».
+- Flecha doble: nuevo aviso en pantalla y en voz: «¡Atención! No se te olvide poner la flecha doble, porque después hay que darle la vuelta a esta fracción».
+
 ## v2.7 (2026-12-05)
 - Lectura en voz alta (botón «🔊 Voz»): lee el texto de cada paso mientras se reproduce y la animación espera a que termine de hablar; también lee la pregunta de la parada D/I y la respuesta. Se recuerda en cada navegador.
 - Con la voz activada aparece un botón 🔊 junto al título para leer el enunciado completo.
