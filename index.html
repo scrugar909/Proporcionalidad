@@ -167,12 +167,20 @@ main{display:flex;flex-direction:column}.lcol{display:contents}
 }
 .ql{display:none;font-weight:700;font-size:15px;min-width:8.5em}.qb{align-items:center}
 @media (min-width:761px) and (orientation:landscape){.quiz .qq{display:none}.ql{display:inline-block}.quiz .qb+.qb{margin-top:6px}}
+#ask{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);width:min(92%,540px);background:#fff;border:3px solid var(--amb,#c77700);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 18px;z-index:4;text-align:center}
+#ask[hidden]{display:none}
+#ask .at{margin:0;font-weight:700;color:#c77700;font-size:18px}#ask .aq{margin:6px 0 10px;font-size:22px;font-weight:700;line-height:1.3}
+#ask .ab{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#ask .ab button{font:inherit;font-size:20px;font-weight:700;min-height:54px;padding:4px 22px;border:3px solid #c77700;border-radius:12px;background:#fff8e6;color:var(--ink);cursor:pointer}
+#ask .ab button:hover{background:#ffeec2}#ask .af{margin:8px 0 0;min-height:1.3em;font-weight:700}#ask .af.ok{color:var(--grn)}#ask .af.no{color:var(--red)}
+.stage{position:relative}
+@media(max-width:600px){#ask{position:fixed;bottom:12px;width:94vw}#ask .aq{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.4</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.5</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
   <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos">Modo calma</button></div>
@@ -187,6 +195,7 @@ main{display:flex;flex-direction:column}.lcol{display:contents}
 </div>
   <div class="stage">
     <svg id="st" viewBox="0 0 860 460" role="img" aria-label="Animación"></svg>
+    <div id="ask" hidden role="dialog" aria-live="assertive"><p class="at">Paramos: ¿directa o inversa?</p><p class="aq" id="aq"></p><div class="ab"><button type="button" data-a="D">D · Directa</button><button type="button" data-a="I">I · Inversa</button></div><p class="af" id="af"></p></div>
     <p class="cap" id="cap" aria-live="polite"></p>
   </div>
   <div class="ctl">
@@ -436,7 +445,7 @@ function r3Draw(e,P){
   const p1=ease(seg(P,.14,.17)),p2=ease(seg(P,.18,.21));
   s+=drop(L,140,e.a,C.ink,p1)+drop(Rr,140,e.b,C.ink,p1)+drop(L,192,e.c,C.ink,p2)+drop(Rr,192,'x',C.ink,p2);
   /* PASO 2: D o I */
-  const bt=ease(seg(P,.24,.28));
+  const bt=ease(seg(P,.24,.265));
   if(bt>0)s+=`<path d="M${L} 58 V36 H${Rr} V58" fill="none" stroke="${AM}" stroke-width="3" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-bt}"/>`;
   s+=G(seg(P,.27,.29),`<circle cx="${(L+Rr)/2}" cy="36" r="17" fill="#fff" stroke="${AM}" stroke-width="3"/>`+T((L+Rr)/2,37,e.t,AM,1,22));
   if(inv){const bo=blink(P,.29,.35,3);
@@ -460,36 +469,36 @@ function r3Draw(e,P){
   const Y=M?515:335,Y2=M?635:335,FX1=M?255:432,FX2=M?290:712,XX=M?100:290,EQ1=M?132:322,EQ2=M?120:553,Y3=M?740:445,ST3=M?150:583;
   {const t=ease(seg(P,.59,.61));if(M){if(t>0)s+=`<line x1="${ox+55}" y1="405" x2="${ox+55}" y2="${405+40*t}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`+(t>=1?`<path d="M${ox+45} 431 L${ox+55} 445 L${ox+65} 431" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:'')}else s+=arrow(222,262,Y,t)}
   {const t=ease(seg(P,.6,.625));if(t>0){const Q=fly(BR,[XX,Y],t,40);s+=X(Q[0],Q[1],1,38)}}
-  s+=T(EQ1,Y,'=',C.ink,seg(P,.615,.625),34);
+  s+=T(EQ1,Y,'=',C.ink,seg(P,.615,.62),34);
   const n1=lay([Q_,'·',R_],FX1),d1=lay([P_],FX1);
   s+=bar(FX1,Y,Math.max(n1.W,d1.W)+30,ease(seg(P,.62,.63)));
   const fl=(from,to,t,v,col)=>{if(t<=0)return'';const Q=fly(from,to,t,40);return T(Q[0],Q[1],v,col,1,34)};
-  s+=fl(TL,[d1.pos[0],Y+35],ease(seg(P,.62,.645)),P_,CL);
-  s+=fl(BL,[n1.pos[0],Y-35],ease(seg(P,.645,.67)),Q_,RD)+fl(TR,[n1.pos[2],Y-35],ease(seg(P,.65,.675)),R_,CR)+T(n1.pos[1],Y-35,'·',C.ink,seg(P,.67,.68),34);
+  s+=fl(TL,[d1.pos[0],Y+35],ease(seg(P,.625,.655)),P_,CL);
+  s+=fl(BL,[n1.pos[0],Y-35],ease(seg(P,.685,.71)),Q_,RD)+fl(TR,[n1.pos[2],Y-35],ease(seg(P,.695,.72)),R_,CR)+T(n1.pos[1],Y-35,'·',C.ink,seg(P,.72,.725),34);
   // factorización tipo "mitosis"
   const nf=[...e.n1,...e.n2],nc=nf.map((_,i)=>i<e.n1.length?RD:CR);
   const nt=withDots(nf),dt=withDots(e.d),n2=lay(nt,FX2),d2=lay(dt,FX2);
   const nI=[],dI=[];nt.forEach((t,i)=>{if(t!=='·')nI.push(i)});dt.forEach((t,i)=>{if(t!=='·')dI.push(i)});
-  s+=T(EQ2,Y2,'=',C.ink,seg(P,.675,.685),34)+bar(FX2,Y2,Math.max(n2.W,d2.W)+10,ease(seg(P,.68,.69)));
+  s+=T(EQ2,Y2,'=',C.ink,seg(P,.725,.73),34)+bar(FX2,Y2,Math.max(n2.W,d2.W)+10,ease(seg(P,.728,.736)));
   // tachado pareja a pareja con pausa
-  const W0=.75,W1=.835,wp=(W1-W0)/e.m.length,rN={},rD={};
+  const W0=.795,W1=.84,wp=(W1-W0)/e.m.length,rN={},rD={};
   e.m.forEach((m,k)=>{const a=W0+k*wp;rD[m[1]]={col:PC2[k],o:seg(P,a,a+.15*wp),st:ease(seg(P,a+.4*wp,a+.6*wp))};rN[m[0]]={col:PC2[k],o:seg(P,a+.18*wp,a+.33*wp),st:ease(seg(P,a+.4*wp,a+.6*wp))}});
   const mit=(f,col,par,Q,t,up,spread,rg)=>{if(t<=0)return'';let pos,sz;const mid=[par[0]+spread,par[1]+(up?-48:48)];
     if(t<.45){const u=ease(t/.45);pos=[lerp(par[0],mid[0],u),lerp(par[1],mid[1],u)];sz=lerp(18,22,u)}else{const u=ease((t-.45)/.55);pos=[lerp(mid[0],Q[0],u),lerp(mid[1],Q[1],u)];sz=lerp(22,34,u)}
     let o=T(pos[0],pos[1],f,col,1,sz);
     if(rg&&t>=1)o+=ring(Q[0],Q[1],rg.col,rg.o,21,rg.o>0?rg.col+'14':'none');
     if(rg)o+=ln([Q[0]-15,Q[1]+19],[Q[0]+15,Q[1]-19],rg.st,rg.col,3.5,.45);return o};
-  e.d.forEach((f,i)=>s+=mit(f,CL,[d1.pos[0],Y+35],[d2.pos[dI[i]],Y2+35],ease(seg(P,.685,.715)),false,(i-(e.d.length-1)/2)*32,rD[i]));
-  nf.forEach((f,i)=>{const g=i<e.n1.length,k=g?i:i-e.n1.length,len=g?e.n1.length:e.n2.length,st=g?.705:.72;
-    s+=mit(f,nc[i],[n1.pos[g?0:2],Y-35],[n2.pos[nI[i]],Y2-35],ease(seg(P,st,st+.03)),true,(k-(len-1)/2)*32,rN[i])});
-  dt.forEach((t,i)=>{if(t==='·')s+=T(d2.pos[i],Y2+35,'·',C.ink,seg(P,.71,.72),34)});
-  nt.forEach((t,i)=>{if(t==='·')s+=T(n2.pos[i],Y2-35,'·',C.ink,seg(P,.74,.75),34)});
+  e.d.forEach((f,i)=>s+=mit(f,CL,[d1.pos[0],Y+35],[d2.pos[dI[i]],Y2+35],ease(seg(P,.735,.76)),false,(i-(e.d.length-1)/2)*32,rD[i]));
+  nf.forEach((f,i)=>{const g=i<e.n1.length,k=g?i:i-e.n1.length,len=g?e.n1.length:e.n2.length,st=g?.75:.762;
+    s+=mit(f,nc[i],[n1.pos[g?0:2],Y-35],[n2.pos[nI[i]],Y2-35],ease(seg(P,st,st+.025)),true,(k-(len-1)/2)*32,rN[i])});
+  dt.forEach((t,i)=>{if(t==='·')s+=T(d2.pos[i],Y2+35,'·',C.ink,seg(P,.755,.76),34)});
+  nt.forEach((t,i)=>{if(t==='·')s+=T(n2.pos[i],Y2-35,'·',C.ink,seg(P,.785,.79),34)});
   const remI=nf.map((_,i)=>i).filter(i=>!e.m.some(m=>m[0]===i));
-  s+=T(EQ2,Y3,'=',C.ink,seg(P,.835,.84),34);
+  s+=T(EQ2,Y3,'=',C.ink,seg(P,.84,.843),34);
   const rt=withDots(remI.map(i=>nf[i])),l3=lay(rt,ST3,false);
-  remI.forEach((ni,j)=>{const t=ease(seg(P,.835+j*.004,.852+j*.004));if(t>0){const R=fly([n2.pos[nI[ni]],Y2-35],[l3.pos[j*2],Y3],t,-20);s+=T(R[0],R[1],nf[ni],nc[ni],1,34)}});
-  rt.forEach((t,i)=>{if(t==='·')s+=T(l3.pos[i],Y3,'·',C.ink,seg(P,.85,.855),34)});
-  if(remI.length>1){const ex=ST3+l3.W;s+=T(ex+28,Y3,'=',C.ink,seg(P,.855,.86),34)+T(ex+80,Y3,res,C.ink,seg(P,.855,.86),40)}
+  remI.forEach((ni,j)=>{const t=ease(seg(P,.842+j*.003,.854+j*.003));if(t>0){const R=fly([n2.pos[nI[ni]],Y2-35],[l3.pos[j*2],Y3],t,-20);s+=T(R[0],R[1],nf[ni],nc[ni],1,34)}});
+  rt.forEach((t,i)=>{if(t==='·')s+=T(l3.pos[i],Y3,'·',C.ink,seg(P,.852,.855),34)});
+  if(remI.length>1){const ex=ST3+l3.W;s+=T(ex+28,Y3,'=',C.ink,seg(P,.856,.86),34)+T(ex+80,Y3,res,C.ink,seg(P,.856,.86),40)}
   /* PASO 5: ¿tiene lógica? + comprobación con el producto cruzado */
   s+=G(seg(P,.9,.92),lab(30,M?775:430,'Comprobación (producto cruzado):',C.mut,16));
   s+=G(seg(P,.91,.94),`<text x="30" y="${M?808:462}" font-size="23" font-weight="700" fill="${C.ink}" dominant-baseline="central"><tspan fill="${CL}">${P_}</tspan> · ${res} = <tspan fill="${RD}">${Q_}</tspan> · <tspan fill="${CR}">${R_}</tspan>  →  ${P_*res} = ${Q_*R_} <tspan fill="${C.grn}">✓</tspan></text>`);
@@ -507,7 +516,8 @@ function r3Draw(e,P){
    :P<.56?(inv?`Paso 3. Como es inversa, damos la vuelta a la fracción de la izquierda: ${e.c}/${e.a}.`:'Paso 3. Como es directa, la dejamos tal cual.')
    :P<.59?'Paso 4. Producto cruzado: la x está en la diagonal azul; la otra diagonal es la roja.'
    :P<.62?'Paso 4. De la proporción DEDUCIMOS (→) la x. Ojo: aquí va una flecha, no un «=».'
-   :P<.68?'Paso 4. Primero «x =», abajo el que acompaña a la x y arriba los dos de la diagonal roja.'
+   :P<.685?`Paso 4. Primero «x =» y abajo el que acompaña a la x: el ${P_}, su pareja en la diagonal azul.`
+   :P<.73?'Paso 4. Después, arriba, los dos de la diagonal roja: se multiplican.'
    :P<W0?'Paso 4. ¡Ojo matemático! Factorizamos: cada número se divide en sus factores.'
    :P<W1?`Paso 4. Tachamos pareja a pareja: el ${fk} de abajo con el ${fk} de arriba.`
    :P<.87?`Paso 4. x = ${res}.`
@@ -557,8 +567,8 @@ function c3Draw(e,P){
   /* PASO 2: dos relaciones, siempre con la columna de la x */
   const brk=(xa,xb,y,t)=>t<=0?'':`<path d="M${xa} ${HY-22} V${y} H${xb} V${HY-22}" fill="none" stroke="${AM}" stroke-width="3" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-t}"/>`;
   const circ=(x,y,l,o)=>G(o,`<circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="${AM}" stroke-width="3"/>`+T(x,y+1,l,AM,1,20));
-  s+=brk(X1,X3,30,ease(seg(P,.21,.25)))+circ((X1+X3)/2,30,e.t1,seg(P,.25,.27));
-  s+=brk(X2,X3,62,ease(seg(P,.3,.33)))+circ((X2+X3)/2,62,e.t2,seg(P,.33,.35));
+  s+=brk(X1,X3,30,ease(seg(P,.21,.245)))+circ((X1+X3)/2,30,e.t1,seg(P,.25,.27));
+  s+=brk(X2,X3,62,ease(seg(P,.3,.325)))+circ((X2+X3)/2,62,e.t2,seg(P,.33,.35));
   const b1=inv1?blink(P,.27,.3,3):0,b2=inv2?blink(P,.35,.38,3):0;
   if(inv1)s+=G(b1,dArrow(X1-(M?55:75),R1-18,R2y+18,AM));
   if(inv2)s+=G(b2,dArrow(X2-(M?55:75),R1-18,R2y+18,AM));
@@ -602,34 +612,34 @@ function c3Draw(e,P){
   s+=M?varrow(240,CY+62,CY+100,ease(seg(P,.64,.66))):arrow(330,370,CY,0);
   {const t=ease(seg(P,.645,.665));if(t>0){const Q=fly([CF,CY+35],[XX,LY],t,40);s+=X(Q[0],Q[1],1,36)}}
   if(!M)s+=arrow(14,46,LY,ease(seg(P,.64,.66)));
-  s+=T(E1,LY,'=',C.ink,seg(P,.66,.67),34);
+  s+=T(E1,LY,'=',C.ink,seg(P,.66,.665),34);
   const nums=[bot1,bot2,e.b],ncol=[RD,R2,RD],n1=lay(withDots(nums),FX1),d1=lay([top1,'·',top2],FX1);
-  s+=bar(FX1,LY,Math.max(n1.W,d1.W)+20,ease(seg(P,.66,.67)));
+  s+=bar(FX1,LY,Math.max(n1.W,d1.W)+20,ease(seg(P,.665,.672)));
   const src=[[bn.pos[0],CY+35],[bn.pos[2],CY+35],[CF,CY-35]];
-  nums.forEach((v,i)=>s+=f4(src[i],[n1.pos[i*2],LY-35],ease(seg(P,.67+i*.006,.69+i*.006)),v,ncol[i]));
-  s+=f4([tn.pos[0],CY-35],[d1.pos[0],LY+35],ease(seg(P,.665,.685)),top1,BL)+f4([tn.pos[2],CY-35],[d1.pos[2],LY+35],ease(seg(P,.665,.685)),top2,BL);
-  [1,3].forEach(i=>s+=T(n1.pos[i],LY-35,'·',C.ink,seg(P,.69,.7),32));s+=T(d1.pos[1],LY+35,'·',C.ink,seg(P,.685,.695),32);
+  nums.forEach((v,i)=>s+=f4(src[i],[n1.pos[i*2],LY-35],ease(seg(P,.725+i*.008,.745+i*.008)),v,ncol[i]));
+  s+=f4([tn.pos[0],CY-35],[d1.pos[0],LY+35],ease(seg(P,.67,.7)),top1,BL)+f4([tn.pos[2],CY-35],[d1.pos[2],LY+35],ease(seg(P,.67,.7)),top2,BL);
+  [1,3].forEach(i=>s+=T(n1.pos[i],LY-35,'·',C.ink,seg(P,.76,.765),32));s+=T(d1.pos[1],LY+35,'·',C.ink,seg(P,.7,.705),32);
   // factorización tipo mitosis
   const nf=e.nn.flat(),nc=e.nn.flatMap((g,i)=>g.map(()=>ncol[i])),df=e.dd.flat();
   const nt=withDots(nf),dt=withDots(df),n2=lay(nt,FX2),d2=lay(dt,FX2);
   const nI=[],dI=[];nt.forEach((t,i)=>{if(t!=='·')nI.push(i)});dt.forEach((t,i)=>{if(t!=='·')dI.push(i)});
-  s+=T(E2,LY2,'=',C.ink,seg(P,.7,.705),34)+bar(FX2,LY2,Math.max(n2.W,d2.W)+10,ease(seg(P,.7,.71)));
-  const W0=.775,W1=.84,wp=(W1-W0)/e.m.length,rN={},rD={};
+  s+=T(E2,LY2,'=',C.ink,seg(P,.765,.77),34)+bar(FX2,LY2,Math.max(n2.W,d2.W)+10,ease(seg(P,.767,.775)));
+  const W0=.825,W1=.852,wp=(W1-W0)/e.m.length,rN={},rD={};
   e.m.forEach((m,k)=>{const a=W0+k*wp;rD[m[1]]={col:C.pur,o:seg(P,a,a+.15*wp),st:ease(seg(P,a+.4*wp,a+.6*wp))};rN[m[0]]={col:C.pur,o:seg(P,a+.18*wp,a+.33*wp),st:ease(seg(P,a+.4*wp,a+.6*wp))}});
   const mit=(f,col,par,Q,t,up,spread,rg)=>{if(t<=0)return'';let p,sz;const mid=[par[0]+spread,par[1]+(up?-46:46)];
     if(t<.45){const u=ease(t/.45);p=[lerp(par[0],mid[0],u),lerp(par[1],mid[1],u)];sz=lerp(17,21,u)}else{const u=ease((t-.45)/.55);p=[lerp(mid[0],Q[0],u),lerp(mid[1],Q[1],u)];sz=lerp(21,32,u)}
     let o=T(p[0],p[1],f,col,1,sz);if(rg&&t>=1)o+=ring(Q[0],Q[1],rg.col,rg.o,20,rg.o>0?rg.col+'14':'none');
     if(rg)o+=ln([Q[0]-14,Q[1]+18],[Q[0]+14,Q[1]-18],rg.st,rg.col,3.5,.45);return o};
-  let k=0;e.dd.forEach((g,gi)=>g.forEach((f,j)=>{s+=mit(f,BL,[d1.pos[gi*2],LY+35],[d2.pos[dI[k]],LY2+35],ease(seg(P,.71,.735)),false,(j-(g.length-1)/2)*30,rD[k]);k++}));
-  k=0;e.nn.forEach((g,gi)=>{const st=.725+gi*.012;g.forEach((f,j)=>{s+=mit(f,nc[k],[n1.pos[gi*2],LY-35],[n2.pos[nI[k]],LY2-35],ease(seg(P,st,st+.025)),true,(j-(g.length-1)/2)*30,rN[k]);k++})});
-  dt.forEach((t,i)=>{if(t==='·')s+=T(d2.pos[i],LY2+35,'·',C.ink,seg(P,.73,.74),32)});
-  nt.forEach((t,i)=>{if(t==='·')s+=T(n2.pos[i],LY2-35,'·',C.ink,seg(P,.765,.775),32)});
+  let k=0;e.dd.forEach((g,gi)=>g.forEach((f,j)=>{s+=mit(f,BL,[d1.pos[gi*2],LY+35],[d2.pos[dI[k]],LY2+35],ease(seg(P,.772,.792)),false,(j-(g.length-1)/2)*30,rD[k]);k++}));
+  k=0;e.nn.forEach((g,gi)=>{const st=.785+gi*.008;g.forEach((f,j)=>{s+=mit(f,nc[k],[n1.pos[gi*2],LY-35],[n2.pos[nI[k]],LY2-35],ease(seg(P,st,st+.02)),true,(j-(g.length-1)/2)*30,rN[k]);k++})});
+  dt.forEach((t,i)=>{if(t==='·')s+=T(d2.pos[i],LY2+35,'·',C.ink,seg(P,.79,.795),32)});
+  nt.forEach((t,i)=>{if(t==='·')s+=T(n2.pos[i],LY2-35,'·',C.ink,seg(P,.82,.825),32)});
   const remI=nf.map((_,i)=>i).filter(i=>!e.m.some(m=>m[0]===i)),res=bot1*bot2*e.b/(top1*top2);
-  s+=T(E3,Y3,'=',C.ink,seg(P,.84,.845),34);
+  s+=T(E3,Y3,'=',C.ink,seg(P,.852,.854),34);
   const rt=withDots(remI.map(i=>nf[i])),l3=lay(rt,S3,false);
-  remI.forEach((ni,j)=>{const t=ease(seg(P,.84+j*.004,.855+j*.004));if(t>0){const R=fly([n2.pos[nI[ni]],LY2-35],[l3.pos[j*2],Y3],t,-20);s+=T(R[0],R[1],nf[ni],nc[ni],1,34)}});
-  rt.forEach((t,i)=>{if(t==='·')s+=T(l3.pos[i],Y3,'·',C.ink,seg(P,.852,.857),34)});
-  if(remI.length>1){const ex=S3+l3.W;s+=T(ex+28,Y3,'=',C.ink,seg(P,.856,.86),34)+T(ex+80,Y3,res,C.ink,seg(P,.856,.86),40)}
+  remI.forEach((ni,j)=>{const t=ease(seg(P,.852+j*.002,.857+j*.002));if(t>0){const R=fly([n2.pos[nI[ni]],LY2-35],[l3.pos[j*2],Y3],t,-20);s+=T(R[0],R[1],nf[ni],nc[ni],1,34)}});
+  rt.forEach((t,i)=>{if(t==='·')s+=T(l3.pos[i],Y3,'·',C.ink,seg(P,.856,.858),34)});
+  if(remI.length>1){const ex=S3+l3.W;s+=T(ex+28,Y3,'=',C.ink,seg(P,.858,.86),34)+T(ex+80,Y3,res,C.ink,seg(P,.858,.86),40)}
   /* PASO 5 */
   const top=top1*top2,bot=bot1*bot2,CKY=M?985:600;
   s+=G(seg(P,.9,.92),lab(M?30:30,CKY,'Comprobación (producto cruzado):',C.mut,16));
@@ -649,9 +659,10 @@ function c3Draw(e,P){
    :P<.56?(inv1||inv2?'Paso 3. Damos la vuelta a las fracciones con flecha doble. ¡No lo olvides!':'Paso 3. Las dos son directas: no damos la vuelta a ninguna.')
    :P<.62?'Paso 4. Multiplicamos las dos fracciones: arriba con arriba y abajo con abajo.'
    :P<.665?'Paso 4. Ya es como la simple. Producto cruzado: la x está en la diagonal azul.'
-   :P<.7?'Paso 4. De la proporción DEDUCIMOS (→) la x: «x =», abajo los azules y arriba los rojos.'
-   :P<.775?'Paso 4. ¡Ojo matemático! Factorizamos cada número.'
-   :P<.84?'Paso 4. Tachamos pareja a pareja: un factor de abajo con el mismo de arriba.'
+   :P<.71?'Paso 4. De la proporción DEDUCIMOS (→) la x: «x =» y abajo los azules, que acompañan a la x en su diagonal.'
+   :P<.765?'Paso 4. Después, arriba, los rojos: se multiplican.'
+   :P<.825?'Paso 4. ¡Ojo matemático! Factorizamos cada número.'
+   :P<.852?'Paso 4. Tachamos pareja a pareja: un factor de abajo con el mismo de arriba.'
    :P<.87?`Paso 4. x = ${res}.`
    :P<.95?`Paso 5. ¿Tiene lógica? ${e.logic}. Lo comprobamos con el producto cruzado.`
    :`Solución: ${e.sol} ¡No olvides las unidades!`;
@@ -676,14 +687,18 @@ const SECTIONS=[
  {id:'proporcion',btn:'<b>Proporción</b><span>a·d = b·c</span>',rule:{h:'Proporción',f:`${F('a','b')} = ${F('c','d')} &rarr; <span class="r">a · d</span> = <span class="r2">b · c</span>`,p:'Una proporción es una igualdad de dos razones. El producto de los extremos es igual al producto de los medios.'},draw:proporcion,mh:680},
  ...CASES.map((c,i)=>({id:'caso'+(i+1),btn:mini(c.x,c.col)+`<b>Caso ${i+1}</b>`,rule:caseRule(i),draw:p=>caseDraw(c,p),mh:700})),
  {id:'simplificar',btn:'<b>Simplificar</b><span>con ojo matemático</span>',rule:{h:'Simplificar antes de multiplicar',f:`${xi} = ${F('<span class="r">8</span>·<span class="r2">15</span>','<span class="bl">6</span>')} = ${F('<span class="r">2·4</span>·<span class="r2">3·5</span>','<span class="bl">2·3</span>')} = <span class="r">4</span>·<span class="r2">5</span> = 20`,p:'1.º Descompón el denominador. 2.º Pregúntate: ¿puedo conseguir esos factores en el numerador? 3.º Descompón el numerador, cada número con su color. 4.º Tacha los factores iguales y multiplica lo que queda.'},draw:p=>simpDraw(SIMP[cur.exI],p),mh:600,ex:SIMP,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.prop[0]}/${e.prop[1]} = ${e.prop[2]}/${e.prop[3]}`},
- {id:'directa',btn:'<b>D · Directa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='D'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
- {id:'inversa',btn:'<b>I · Inversa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,dur:26000,mh:955,vb:580,ex:R3.filter(e=>e.t==='I'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
- {id:'cdd',btn:'<b>D y D</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,dur:34000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DD'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
- {id:'cdi',btn:'<b>D e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,dur:34000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DI'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
- {id:'cii',btn:'<b>I e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,dur:34000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='II'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)}
+ {id:'directa',btn:'<b>D · Directa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,gates:[{p:.266,q:e=>e.q,ok:e=>e.t,ans:e=>e.ans}],dur:30000,mh:955,vb:580,ex:R3.filter(e=>e.t==='D'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
+ {id:'inversa',btn:'<b>I · Inversa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,gates:[{p:.266,q:e=>e.q,ok:e=>e.t,ans:e=>e.ans}],dur:30000,mh:955,vb:580,ex:R3.filter(e=>e.t==='I'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
+ {id:'cdd',btn:'<b>D y D</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DD'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
+ {id:'cdi',btn:'<b>D e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DI'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
+ {id:'cii',btn:'<b>I e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='II'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)}
 ];
 
-let cur=SECTIONS[0],prog=0,playing=false,speed=.5,last=0,stopAt=1;
+let cur=SECTIONS[0],prog=0,playing=false,speed=.5,last=0,stopAt=1,answered=new Set(),asking=-1;
+const askEl=document.getElementById('ask'),aq=document.getElementById('aq'),af=document.getElementById('af');
+function hideAsk(){asking=-1;askEl.hidden=true}
+function showAsk(i){const g=cur.gates[i],e=cur.ex[cur.exI];asking=i;aq.textContent=g.q(e);af.textContent='';af.className='af';askEl.hidden=false;askEl.querySelector('button').focus({preventScroll:true})}
+askEl.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||asking<0)return;const g=cur.gates[asking],e=cur.ex[cur.exI];if(b.dataset.a===g.ok(e)){answered.add(asking);af.textContent='¡Correcto! '+g.ans(e)+'.';af.className='af ok';const i=asking;asking=-2;setTimeout(()=>{if(asking===-2){hideAsk();setPlay(true)}},1400)}else{af.textContent='Piénsalo otra vez: si una aumenta, ¿la otra aumenta o disminuye?';af.className='af no'}});
 const BASE=6000;
 const nav=document.getElementById('nav'),rule=document.getElementById('rule'),chips=document.getElementById('chips'),extra=document.getElementById('extra');
 const GROUPS=[
@@ -717,7 +732,7 @@ function renderExtra(){
 function renderAll(){
   rule.innerHTML=ruleHTML();chips.hidden=!cur.ex;
   if(cur.ex)chips.innerHTML=cur.ex.map((e,i)=>`<button type="button" data-e="${i}" aria-pressed="${i===cur.exI}">${cur.lab(e,i)}</button>`).join('');
-  prog=0;stopAt=1;setPlay(false);renderExtra();draw();
+  prog=0;stopAt=1;answered.clear();hideAsk();setPlay(false);renderExtra();draw();
 }
 function select(id){cur=SECTIONS.find(s=>s.id===id);const gi=groupOf(id),g=GROUPS[gi];
   groupsEl.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===gi));
@@ -729,15 +744,15 @@ function draw(){const mb=isMob()&&cur.mh,w=mb?480:860,h=mb?cur.mh:(cur.vb||460),
   if(cur.steps){let k=0;cur.S.forEach((v,i)=>{if(prog>=v)k=i});rule.querySelectorAll('[data-step]').forEach((b,i)=>b.classList.toggle('on',i===k))}}
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.id)});
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur.exI=+b.dataset.e;renderAll()});
-rule.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const i=+b.dataset.step;prog=cur.S[i]+.0005;stopAt=i<4?cur.S[i+1]:1;setPlay(true);draw()});
+rule.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const i=+b.dataset.step;prog=cur.S[i]+.0005;stopAt=i<4?cur.S[i+1]:1;(cur.gates||[]).forEach((g,j)=>{if(g.p>prog)answered.delete(j)});hideAsk();setPlay(true);draw()});
 extra.addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const e=cur.ex[cur.exI],fb=document.getElementById('fb');
   if(cur.quiz){const n=b.dataset.r[0],l=b.dataset.r[1],ok=l===(n==='1'?e.t1:e.t2);fb.textContent=ok?`¡Correcto! ${n==='1'?e.a1:e.a2}.`:`Piénsalo otra vez: ${n==='1'?e.q1:e.q2}`;fb.className=ok?'ok':'no';return}
   const ok=b.dataset.r===e.t;fb.textContent=ok?`¡Correcto! ${e.ans}.`:`Piénsalo otra vez: ${e.q}`;fb.className=ok?'ok':'no'});
-playB.addEventListener('click',()=>{if(playing){setPlay(false);return}if(prog>=1)prog=0;stopAt=cur.steps?(cur.S.find(v=>v>prog+1e-4)??1):1;setPlay(true)});
-document.getElementById('rst').addEventListener('click',()=>{prog=0;stopAt=1;setPlay(false);draw()});
-rng.addEventListener('input',()=>{prog=+rng.value;stopAt=1;setPlay(false);draw()});
+playB.addEventListener('click',()=>{if(asking>=0)return;if(playing){setPlay(false);return}if(prog>=1){prog=0;answered.clear()}stopAt=cur.steps?(cur.S.find(v=>v>prog+1e-4)??1):1;setPlay(true)});
+document.getElementById('rst').addEventListener('click',()=>{prog=0;stopAt=1;answered.clear();hideAsk();setPlay(false);draw()});
+rng.addEventListener('input',()=>{prog=+rng.value;stopAt=1;(cur.gates||[]).forEach((g,i)=>{if(g.p>prog)answered.delete(i)});hideAsk();setPlay(false);draw()});
 document.getElementById('spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;document.querySelectorAll('#spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-function frame(t){if(playing){prog+=Math.min(100,t-last)/(cur.dur||BASE)*speed;if(prog>=stopAt){prog=stopAt;setPlay(false)}draw()}last=t;requestAnimationFrame(frame)}
+function frame(t){if(playing){const np=prog+Math.min(100,t-last)/(cur.dur||BASE)*speed;const gi=(cur.gates||[]).findIndex((g,i)=>!answered.has(i)&&prog<g.p&&np>=g.p);if(gi>=0){prog=cur.gates[gi].p;setPlay(false);draw();showAsk(gi);last=t;requestAnimationFrame(frame);return}prog=np;if(prog>=stopAt){prog=stopAt;setPlay(false)}draw()}last=t;requestAnimationFrame(frame)}
 {const cb=document.getElementById('calm');const setCalm=v=>{document.body.classList.toggle('calm',v);cb.setAttribute('aria-pressed',v);try{localStorage.setItem('calm',v?'1':'0')}catch(e){}draw&&draw()};
  let v=false;try{v=localStorage.getItem('calm')==='1'}catch(e){}document.body.classList.toggle('calm',v);cb.setAttribute('aria-pressed',v);
  cb.addEventListener('click',()=>setCalm(!document.body.classList.contains('calm')))}

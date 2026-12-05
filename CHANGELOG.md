@@ -1,5 +1,9 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.5 (2026-12-05)
+- Paso 2 (simple y compuesta): la reproducción se PARA en la decisión clave y pregunta en pantalla «¿directa o inversa?» con la frase del problema. No continúa hasta que se contesta bien; si se falla, pide pensarlo otra vez. En la compuesta para dos veces (una por relación).
+- Paso 4 más despacio: primero «x =» y el denominador (el que acompaña a la x en su diagonal), pausa, y después sube el numerador.
+
 ## v2.4 (2026-12-05)
 - Nuevo tema «Proporcionalidad compuesta» con tres apartados: D y D, D e I, I e I (2 ejemplos cada uno).
   - Paso 1: lo que nos preguntan a la derecha y después las otras dos columnas; datos fila a fila.
