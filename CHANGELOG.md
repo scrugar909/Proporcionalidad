@@ -1,5 +1,9 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.6 (2026-12-05)
+- Los 5 pasos aparecen unidos por flechas (flujo de trabajo) y el paso que se está ejecutando parpadea mientras se reproduce (fijo en Modo calma).
+- En móvil girado se oculta «Pruébalo tú» (la pregunta D/I ya sale en la parada de la animación).
+
 ## v2.5 (2026-12-05)
 - Paso 2 (simple y compuesta): la reproducción se PARA en la decisión clave y pregunta en pantalla «¿directa o inversa?» con la frase del problema. No continúa hasta que se contesta bien; si se falla, pide pensarlo otra vez. En la compuesta para dos veces (una por relación).
 - Paso 4 más despacio: primero «x =» y el denominador (el que acompaña a la x en su diagonal), pausa, y después sube el numerador.
