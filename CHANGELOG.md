@@ -1,5 +1,8 @@
 # Registro de cambios - Proporcionalidad
 
+## v3.1 (2026-12-05)
+- Reparto inverso: al volver arriba al cálculo de p, primero aparece como fracción de fracciones (52/1 partido por 13/12) y en la línea siguiente como división de dos fracciones con los dos puntos, antes del producto cruzado y la simplificación.
+
 ## v3.0 (2026-12-05)
 - Nuevo tema «Repartos proporcionales» con dos apartados (3 ejemplos cada uno), en 4 pasos: Datos, Calcular p, Repartir y Comprobar.
   - D · Directo: cantidad a repartir con su D (parada con pregunta), participantes con su participación; p = cantidad / suma de participaciones, con los números saliendo de su sitio y el ojo matemático; p sube y multiplica cada participación.

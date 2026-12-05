@@ -201,7 +201,7 @@ body.calm .cap.key,body.calm #ask.key{animation:none}
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v3.0</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v3.1</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
   <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="voz" aria-pressed="false" title="Leer en voz alta cada paso">🔊 Voz</button><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos"><span class="hl">Modo </span>calma</button></div>
@@ -840,42 +840,46 @@ function rpiDraw(e,P){
   e.v.forEach((v,i)=>{const x=bx+fw/2+i*(fw+gw),o=seg(P,.46+i*.012,.475+i*.012);s+=mfr(x,BY,ks[i],e.mcm,BL,BL,o,ms-2);if(i)s+=T(x-(fw+gw)/2,BY,'+',C.ink,o,fs-6)});
   bx+=n*fw+(n-1)*gw+18;s+=T(bx,BY,'=',C.ink,seg(P,.51,.515),fs-4);bx+=36;
   const SB=[bx,BY];s+=G(seg(P,.515,.53),`<rect x="${bx-30}" y="${BY-42}" width="60" height="84" rx="10" fill="#e7f0fd" stroke="${BL}" stroke-width="2.5"/>`)+mfr(bx,BY,Sn,e.mcm,BL,BL,seg(P,.515,.53),ms);
-  // volvemos al cálculo de p: división de dos fracciones  T/1 : Sn/mcm
-  const YA=M?BY+150:LA;let xa=M?PE:FA+dW/2+28;
-  if(M)s+=T(PL,YA,'p',C.ink,seg(P,.54,.545),fs+6,'font-style="italic"');
-  s+=T(xa,YA,'=',C.ink,seg(P,.54,.545),fs);
-  const w1=String(e.T).length*(M?15:19)+16,X1=xa+22+w1/2;
-  {const t=ease(seg(P,.545,.56));if(t>0){const Q=fly([FA,LA-36],[X1,YA-34],t,M?-40:30);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2)}}
-  s+=bar(X1,YA,w1,ease(seg(P,.55,.56)))+T(X1,YA+36,'1',BL,seg(P,.555,.565),fs+2);
-  const XD=X1+w1/2+(M?16:20);s+=T(XD,YA,':',C.ink,seg(P,.56,.565),fs+6);
-  const XS=XD+(M?32:36);
-  {const t=ease(seg(P,.56,.575));if(t>0){const Q=fly(SB,[XS,YA],t,-40);s+=mfr(Q[0],Q[1],Sn,e.mcm,BL,BL,1,ms+2)}}
-  const XE=XS+(M?34:40);s+=T(XE,YA,'=',C.ink,seg(P,.58,.585),fs);
+  // volvemos arriba: primero como fracción de fracciones  (T/1) / (Sn/mcm)
+  const EA=FA+dW/2+26,w1=String(e.T).length*(M?14:17)+18,wFF=Math.max(w1,M?44:50)+18,XF=EA+22+wFF/2;
+  s+=T(EA,LA,'=',C.ink,seg(P,.54,.545),fs);
+  s+=`<line x1="${XF-wFF/2}" y1="${LA}" x2="${XF-wFF/2+wFF*ease(seg(P,.54,.548))}" y2="${LA}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`;
+  {const t=ease(seg(P,.545,.556));if(t>0){const Q=fly([FA,LA-36],[XF,LA-40],t,30);s+=mfr(Q[0],Q[1],e.T,1,C.ink,BL,1,ms)}}
+  {const t=ease(seg(P,.553,.566));if(t>0){const Q=fly(SB,[XF,LA+42],t,-40);s+=mfr(Q[0],Q[1],Sn,e.mcm,BL,BL,1,ms)}}
+  // después, como división de dos fracciones con los dos puntos
+  const YA=BY+150,xa=PE;
+  s+=T(xa,YA,'=',C.ink,seg(P,.57,.575),fs);
+  const X1=xa+22+w1/2;
+  {const t=ease(seg(P,.572,.585));if(t>0){const Q=fly([XF,LA-40],[X1,YA],t,-30);s+=mfr(Q[0],Q[1],e.T,1,C.ink,BL,1,fs+2)}}
+  const XD=X1+w1/2+(M?16:20);s+=T(XD,YA,':',C.ink,seg(P,.585,.59),fs+6);
+  const XS=XD+(M?32:38);
+  {const t=ease(seg(P,.585,.598));if(t>0){const Q=fly([XF,LA+42],[XS,YA],t,-30);s+=mfr(Q[0],Q[1],Sn,e.mcm,BL,BL,1,fs+2)}}
+  const XE=XS+(M?36:42);s+=T(XE,YA,'=',C.ink,seg(P,.6,.603),fs);
   // producto cruzado de la división
-  const cx=ease(seg(P,.58,.6)),cxo=Math.min(1,1-seg(P,.63,.66));
-  if(cx>0&&cxo>0){s+=ln([X1-8,YA-48],[XS+14,YA+48],cx,RD,5,.35*cxo)+ln([X1-8,YA+48],[XS+14,YA-48],cx,BL,5,.35*cxo)}
+  const cx=ease(seg(P,.6,.612)),cxo=Math.min(1,1-seg(P,.64,.66));
+  if(cx>0&&cxo>0){s+=ln([X1-10,YA-50],[XS+16,YA+50],cx,RD,5,.35*cxo)+ln([X1-10,YA+50],[XS+16,YA-50],cx,BL,5,.35*cxo)}
   const nW=lay([e.T,'·',e.mcm],0).W,F2=XE+22+nW/2,n2=lay([e.T,'·',e.mcm],F2),d2=lay([1,'·',Sn],F2);
-  s+=bar(F2,YA,nW+14,ease(seg(P,.59,.6)));
-  {const t=ease(seg(P,.59,.61));if(t>0){let Q=fly([X1,YA-34],[n2.pos[0],YA-36],t,30);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2);
-    Q=fly([XS,YA+ms*1.05],[n2.pos[2],YA-36],t,60);s+=T(Q[0],Q[1],e.mcm,RD,1,fs+2);
-    Q=fly([X1,YA+36],[d2.pos[0],YA+38],t,-30);s+=T(Q[0],Q[1],1,BL,1,fs+2);
-    Q=fly([XS,YA-ms*1.05],[d2.pos[2],YA+38],t,-60);s+=T(Q[0],Q[1],Sn,BL,1,fs+2)}}
-  s+=T(n2.pos[1],YA-36,'·',C.ink,seg(P,.605,.61),fs)+T(d2.pos[1],YA+38,'·',C.ink,seg(P,.605,.61),fs);
+  s+=bar(F2,YA,nW+14,ease(seg(P,.606,.612)));
+  {const t=ease(seg(P,.606,.62));if(t>0){const k=(fs+2)*.8;let Q=fly([X1,YA-k],[n2.pos[0],YA-36],t,30);s+=T(Q[0],Q[1],e.T,C.ink,1,fs+2);
+    Q=fly([XS,YA+k],[n2.pos[2],YA-36],t,60);s+=T(Q[0],Q[1],e.mcm,RD,1,fs+2);
+    Q=fly([X1,YA+k],[d2.pos[0],YA+38],t,-30);s+=T(Q[0],Q[1],1,BL,1,fs+2);
+    Q=fly([XS,YA-k],[d2.pos[2],YA+38],t,-60);s+=T(Q[0],Q[1],Sn,BL,1,fs+2)}}
+  s+=T(n2.pos[1],YA-36,'·',C.ink,seg(P,.618,.622),fs)+T(d2.pos[1],YA+38,'·',C.ink,seg(P,.618,.622),fs);
   // ojo matemático (si hace falta) en la línea siguiente
-  const LC2=YA===LA?BY+150:YA+150,E3=PE;s+=T(E3,LC2,'=',C.ink,seg(P,.612,.615),fs);
-  const df1=[1,...e.df],nt=withDots(e.nf),dt=withDots(df1),fw3=Math.max(lay(nt,0).W,lay(dt,0).W),F3=E3+26+fw3/2,E4=F3+fw3/2+34,nl=lay(nt,F3),dl=lay(dt,F3);s+=bar(F3,LC2,Math.max(nl.W,dl.W)+14,ease(seg(P,.612,.618)));
+  const LC2=YA+150,E3=PE;s+=T(E3,LC2,'=',C.ink,seg(P,.622,.625),fs);
+  const df1=[1,...e.df],nt=withDots(e.nf),dt=withDots(df1),fw3=Math.max(lay(nt,0).W,lay(dt,0).W),F3=E3+26+fw3/2,E4=F3+fw3/2+34,nl=lay(nt,F3),dl=lay(dt,F3);s+=bar(F3,LC2,Math.max(nl.W,dl.W)+14,ease(seg(P,.622,.628)));
   const nI=[],dI=[];nt.forEach((t,i)=>{if(t!=='·')nI.push(i)});dt.forEach((t,i)=>{if(t!=='·')dI.push(i)});
-  const W0=.632,W1=.648,wp=(W1-W0)/e.m.length,rN={},rD={};
+  const W0=.64,W1=.652,wp=(W1-W0)/e.m.length,rN={},rD={};
   e.m.forEach((m,k)=>{const a=W0+k*wp;rD[m[1]+1]={o:seg(P,a,a+.2*wp),st:ease(seg(P,a+.45*wp,a+.7*wp))};rN[m[0]]={o:seg(P,a+.22*wp,a+.4*wp),st:ease(seg(P,a+.45*wp,a+.7*wp))}});
   const mit=(f,col,par,Q,t,up,spread,rg)=>{if(t<=0)return'';let q,sz;const mid=[par[0]+spread,par[1]+(up?-44:44)];
     if(t<.45){const u=ease(t/.45);q=[lerp(par[0],mid[0],u),lerp(par[1],mid[1],u)];sz=lerp(17,21,u)}else{const u=ease((t-.45)/.55);q=[lerp(mid[0],Q[0],u),lerp(mid[1],Q[1],u)];sz=lerp(21,fs+2,u)}
     let o=T(q[0],q[1],f,col,1,sz);if(rg&&t>=1)o+=ring(Q[0],Q[1],C.pur,rg.o,22,rg.o>0?C.pur+'14':'none');if(rg)o+=ln([Q[0]-15,Q[1]+19],[Q[0]+15,Q[1]-19],rg.st,C.pur,3.5,.45);return o};
   const tf=e.nf.length-1;
-  e.nf.forEach((f,i)=>{const fromT=i<tf,par=fromT?[n2.pos[0],YA-36]:[n2.pos[2],YA-36];s+=mit(f,fromT?C.ink:RD,par,[nl.pos[nI[i]],LC2-36],ease(seg(P,.615+(fromT?0:.006),.63+(fromT?0:.006))),true,fromT?(i-(tf-1)/2)*30:0,rN[i])});
-  df1.forEach((f,i)=>s+=mit(f,BL,[d2.pos[i?2:0],YA+38],[dl.pos[dI[i]],LC2+38],ease(seg(P,.618,.632)),false,0,rD[i]));
-  nt.forEach((t,i)=>{if(t==='·')s+=T(nl.pos[i],LC2-36,'·',C.ink,seg(P,.628,.632),fs)});dt.forEach((t,i)=>{if(t==='·')s+=T(dl.pos[i],LC2+38,'·',C.ink,seg(P,.628,.632),fs)});
-  const LC3=M?LC2+115:LC2;s+=T(M?PE:E4,LC3,'=',C.ink,seg(P,.65,.653),fs);
-  const bw=String(p).length*19+34,po=seg(P,.653,.66),PR=[M?PE+40+bw/2:E4+28+bw/2,LC3];
+  e.nf.forEach((f,i)=>{const fromT=i<tf,par=fromT?[n2.pos[0],YA-36]:[n2.pos[2],YA-36];s+=mit(f,fromT?C.ink:RD,par,[nl.pos[nI[i]],LC2-36],ease(seg(P,.624+(fromT?0:.004),.636+(fromT?0:.004))),true,fromT?(i-(tf-1)/2)*30:0,rN[i])});
+  df1.forEach((f,i)=>s+=mit(f,BL,[d2.pos[i?2:0],YA+38],[dl.pos[dI[i]],LC2+38],ease(seg(P,.626,.638)),false,0,rD[i]));
+  nt.forEach((t,i)=>{if(t==='·')s+=T(nl.pos[i],LC2-36,'·',C.ink,seg(P,.636,.64),fs)});dt.forEach((t,i)=>{if(t==='·')s+=T(dl.pos[i],LC2+38,'·',C.ink,seg(P,.636,.64),fs)});
+  const LC3=M?LC2+115:LC2;s+=T(M?PE:E4,LC3,'=',C.ink,seg(P,.653,.655),fs);
+  const bw=String(p).length*19+34,po=seg(P,.655,.66),PR=[M?PE+40+bw/2:E4+28+bw/2,LC3];
   s+=G(po,`<rect x="${PR[0]-bw/2}" y="${LC3-30}" width="${bw}" height="60" rx="12" fill="#fde9e9" stroke="${RD}" stroke-width="3"/>`)+T(PR[0],LC3,p,RD,po,fs+4);
   /* PASO 3: cada inverso por p */
   e.v.forEach((v,i)=>{const a=.665+i*(.19/n),t=ease(seg(P,a,a+.6*.19/n)),y=RY(i);
@@ -901,8 +905,9 @@ function rpiDraw(e,P){
    :P<.46?`Paso 2. Para sumar fracciones buscamos el mínimo común múltiplo: m.c.m.(${e.v.join(', ')}) = ${e.mcm}.`
    :P<.515?`Paso 2. Pasamos a fracciones con denominador ${e.mcm}: ${ks.map(k=>k+'/'+e.mcm).join(' + ')}.`
    :P<.54?`Paso 2. Sumamos los numeradores: la suma es ${Sn}/${e.mcm}.`
-   :P<.58?`Paso 2. Volvemos al cálculo de p: es una división de dos fracciones, ${e.T}/1 : ${Sn}/${e.mcm}.`
-   :P<.612?`Paso 2. Recordamos la división de fracciones: producto cruzado. Arriba ${e.T} · ${e.mcm} y abajo 1 · ${Sn}.`
+   :P<.57?`Paso 2. Volvemos arriba al cálculo de p: nos queda una fracción de fracciones, ${e.T}/1 partido por ${Sn}/${e.mcm}.`
+   :P<.6?`Paso 2. La escribimos como división de dos fracciones: ${e.T}/1 : ${Sn}/${e.mcm}.`
+   :P<.622?`Paso 2. Recordamos la división de fracciones: producto cruzado. Arriba ${e.T} · ${e.mcm} y abajo 1 · ${Sn}.`
    :P<W1?'Paso 2. ¡Ojo matemático! Factorizamos y tachamos la pareja.'
    :P<.665?`Paso 2. Por tanto, p = ${p}.`
    :P<.86?`Paso 3. Repartimos: cada inverso por p = ${p}. ${e.names.map((nm,i)=>`${nm}: ${p} : ${e.v[i]} = ${res[i]}`).join('. ')}.`
@@ -931,7 +936,7 @@ const SECTIONS=[
  {id:'directa',btn:'<b>D · Directa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,gates:[{p:.266,q:e=>e.q,ok:e=>e.t,ans:e=>e.ans}],dur:30000,mh:955,vb:580,ex:R3.filter(e=>e.t==='D'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
  {id:'inversa',btn:'<b>I · Inversa</b><span>regla de 3</span>',steps:true,S:R3S,U:R3U,F:R3F,ruleF:r3Rule,gates:[{p:.266,q:e=>e.q,ok:e=>e.t,ans:e=>e.ans}],dur:30000,mh:955,vb:580,ex:R3.filter(e=>e.t==='I'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>r3Draw(cur.ex[cur.exI],p)},
  {id:'rdir',btn:'<b>D · Directo</b><span>reparto</span>',steps:true,S:RPS,U:RPU,F:RPF,ruleF:rpRule,PN:['','datos','calculamos p','repartimos','comprobamos'],gates:[{p:.1,q:e=>e.q,ok:e=>'D',ans:e=>e.ans}],dur:34000,mh:990,vb:690,ex:RP,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>rpDraw(cur.ex[cur.exI],p)},
- {id:'rinv',btn:'<b>I · Inverso</b><span>reparto</span>',steps:true,S:RPIS,U:RPIU,F:RPIF,ruleF:rpiRule,PN:['','datos','calculamos p','repartimos','comprobamos'],gates:[{p:.1,q:e=>e.q,ok:e=>'I',ans:e=>e.ans}],dur:40000,mh:1180,vb:840,ex:RPI,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>rpiDraw(cur.ex[cur.exI],p)},
+ {id:'rinv',btn:'<b>I · Inverso</b><span>reparto</span>',steps:true,S:RPIS,U:RPIU,F:RPIF,ruleF:rpiRule,PN:['','datos','calculamos p','repartimos','comprobamos'],gates:[{p:.1,q:e=>e.q,ok:e=>'I',ans:e=>e.ans}],dur:42000,mh:1180,vb:985,ex:RPI,exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>rpiDraw(cur.ex[cur.exI],p)},
  {id:'cdd',btn:'<b>D y D</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DD'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
  {id:'cdi',btn:'<b>D e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='DI'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)},
  {id:'cii',btn:'<b>I e I</b><span>compuesta</span>',steps:true,S:C3S,U:C3U,F:C3F,ruleF:c3Rule,quiz:c3Quiz,gates:[{p:.248,q:e=>e.q1,ok:e=>e.t1,ans:e=>e.a1},{p:.328,q:e=>e.q2,ok:e=>e.t2,ans:e=>e.a2}],dur:38000,mh:1150,vb:760,ex:C3.filter(e=>e.t==='II'),exI:0,lab:(e,i)=>`<span class="xl">Ejemplo </span>${i+1}: ${e.short}`,draw:p=>c3Draw(cur.ex[cur.exI],p)}
