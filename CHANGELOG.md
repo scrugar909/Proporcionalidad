@@ -1,5 +1,16 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.4 (2026-12-05)
+- Nuevo tema «Proporcionalidad compuesta» con tres apartados: D y D, D e I, I e I (2 ejemplos cada uno).
+  - Paso 1: lo que nos preguntan a la derecha y después las otras dos columnas; datos fila a fila.
+  - Paso 2: cada columna se compara con la de la x manteniendo fija la otra (dos llaves con D o I); flecha doble en las inversas.
+  - Paso 3: la tabla baja entera: fracción · fracción = fracción de la x; se da la vuelta a las inversas.
+  - Paso 4: se multiplican las fracciones (arriba con arriba, abajo con abajo) y se resuelve igual que la simple: producto cruzado, ojo matemático y tachado pareja a pareja.
+  - Paso 5: comprobación con el producto cruzado y solución con unidades.
+  - «Pruébalo tú» con las dos relaciones.
+- Enunciados con letra más grande (se leen desde el fondo del aula).
+- Proporcionalidad simple: los botones destacan «D · Directa» e «I · Inversa» (la regla de 3 en la segunda línea).
+
 ## v2.3 (2026-12-04)
 - Pantallas horizontales (ordenador, pantalla digital, móvil girado): todo cabe en una sola pantalla, sin scroll.
   - Izquierda: leyenda de colores, enunciado/regla con los pasos, ejemplos y pregunta D o I.
