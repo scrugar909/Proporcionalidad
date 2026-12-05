@@ -1,5 +1,10 @@
 # Registro de cambios - Proporcionalidad
 
+## v2.7 (2026-12-05)
+- Lectura en voz alta (botón «🔊 Voz»): lee el texto de cada paso mientras se reproduce y la animación espera a que termine de hablar; también lee la pregunta de la parada D/I y la respuesta. Se recuerda en cada navegador.
+- Con la voz activada aparece un botón 🔊 junto al título para leer el enunciado completo.
+- Los símbolos se leen en palabras: «·» por, «=» igual a, «/» entre, «→» pausa, km/h, kg, €, h.
+
 ## v2.6 (2026-12-05)
 - Los 5 pasos aparecen unidos por flechas (flujo de trabajo) y el paso que se está ejecutando parpadea mientras se reproduce (fijo en Modo calma).
 - En móvil girado se oculta «Pruébalo tú» (la pregunta D/I ya sale en la parada de la animación).

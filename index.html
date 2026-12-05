@@ -183,15 +183,23 @@ main{display:flex;flex-direction:column}.lcol{display:contents}
 body.calm .steps button.on.run{animation:none}
 @media(prefers-reduced-motion:reduce){.steps button.on.run{animation:none}}
 @media (min-width:761px) and (orientation:landscape) and (max-height:500px){.steps li:not(:last-child)::after{width:12px;margin:0 1px}.steps button{padding:2px 6px!important}.rule h2{font-size:14px!important;margin:0}.rule{gap:2px 8px}#extra .quiz{display:none}}
+#voz{font:inherit;font-size:14px;min-height:40px;padding:4px 12px;border:2px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer;margin-left:auto}
+#voz[aria-pressed=true]{background:#e7f0fd;border-color:var(--blue);font-weight:700}
+#voz+#calm{margin-left:0}
+@media (min-width:761px) and (orientation:landscape){#voz{order:2;margin-left:auto}#calm{order:3}}
+.rd{font:inherit;font-size:15px;min-height:36px;padding:2px 10px;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;margin-left:6px;vertical-align:middle;font-style:normal}
+.vz-off .rd{display:none}
+@media (min-width:761px) and (orientation:landscape){.rdt{display:none}.rd{min-height:30px;padding:0 8px;font-size:14px}}
+@media (min-width:761px) and (max-width:1150px) and (orientation:landscape){.hl{display:none}#calm::first-letter{text-transform:uppercase}.gname{font-size:17px!important}#nav button{padding:2px 10px}}
 </style>
 </head>
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.6</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v2.7</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
-  <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos">Modo calma</button></div>
+  <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="voz" aria-pressed="false" title="Leer en voz alta cada paso">🔊 Voz</button><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos"><span class="hl">Modo </span>calma</button></div>
   <nav id="nav" aria-label="Apartados"></nav>
 </header>
 <main>
@@ -534,7 +542,7 @@ function r3Draw(e,P){
   return s;
 }
 const r3Txt=t=>t.replace(/\{(\w)\|([^}]+)\}/g,(_,k,w)=>`<span class="u u${k}" data-k="${k}">${w}</span>`);
-const r3Rule=e=>`<h2>Regla de tres ${e.t==='D'?'directa':'inversa'}</h2><p class="enun">${r3Txt(e.txt)}</p><ol class="steps">${R3N.map((n,i)=>`<li><button type="button" data-step="${i}">${i+1}. ${n}</button></li>`).join('')}</ol>`;
+const r3Rule=e=>`<h2>Regla de tres ${e.t==='D'?'directa':'inversa'} <button type="button" class="rd" data-read="enun" aria-label="Leer el enunciado">🔊<span class="rdt"> Leer</span></button></h2><p class="enun">${r3Txt(e.txt)}</p><ol class="steps">${R3N.map((n,i)=>`<li><button type="button" data-step="${i}">${i+1}. ${n}</button></li>`).join('')}</ol>`;
 
 /* ---------- Proporcionalidad compuesta ---------- */
 // columnas: 1 (A), 2 (E), 3 = lo que nos preguntan (B). Fila 1: a, e, b. Fila 2: c, f, x.
@@ -676,7 +684,7 @@ function c3Draw(e,P){
    :`Solución: ${e.sol} ¡No olvides las unidades!`;
   return s;
 }
-const c3Rule=e=>`<h2>Regla de tres compuesta (${e.t1} y ${e.t2})</h2><p class="enun">${r3Txt(e.txt)}</p><ol class="steps">${R3N.map((n,i)=>`<li><button type="button" data-step="${i}">${i+1}. ${n}</button></li>`).join('')}</ol>`;
+const c3Rule=e=>`<h2>Regla de tres compuesta (${e.t1} y ${e.t2}) <button type="button" class="rd" data-read="enun" aria-label="Leer el enunciado">🔊<span class="rdt"> Leer</span></button></h2><p class="enun">${r3Txt(e.txt)}</p><ol class="steps">${R3N.map((n,i)=>`<li><button type="button" data-step="${i}">${i+1}. ${n}</button></li>`).join('')}</ol>`;
 const c3Quiz=e=>`<div class="quiz"><strong>Pruébalo tú: ¿cómo es cada relación?</strong><p class="qq">${e.q1}</p><div class="qb"><span class="ql">${e.A}:</span><button type="button" data-r="1D">D</button><button type="button" data-r="1I">I</button></div><p class="qq">${e.q2}</p><div class="qb"><span class="ql">${e.E}:</span><button type="button" data-r="2D">D</button><button type="button" data-r="2I">I</button></div><p id="fb" aria-live="polite"></p></div>`;
 
 /* ---------- Secciones (añadir aquí las siguientes: regla de tres directa, inversa...) ---------- */
@@ -756,14 +764,32 @@ rule.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)
 extra.addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const e=cur.ex[cur.exI],fb=document.getElementById('fb');
   if(cur.quiz){const n=b.dataset.r[0],l=b.dataset.r[1],ok=l===(n==='1'?e.t1:e.t2);fb.textContent=ok?`¡Correcto! ${n==='1'?e.a1:e.a2}.`:`Piénsalo otra vez: ${n==='1'?e.q1:e.q2}`;fb.className=ok?'ok':'no';return}
   const ok=b.dataset.r===e.t;fb.textContent=ok?`¡Correcto! ${e.ans}.`:`Piénsalo otra vez: ${e.q}`;fb.className=ok?'ok':'no'});
-playB.addEventListener('click',()=>{if(asking>=0)return;if(playing){setPlay(false);return}if(prog>=1){prog=0;answered.clear()}stopAt=cur.steps?(cur.S.find(v=>v>prog+1e-4)??1):1;setPlay(true)});
+playB.addEventListener('click',()=>{if(asking>=0)return;if(playing){setPlay(false);return}if(prog>=1){prog=0;answered.clear()}stopAt=cur.steps?(cur.S.find(v=>v>prog+1e-4)??1):1;setPlay(true);if(VZ.on){VZ.last=cap.textContent;decir(cap.textContent)}});
 document.getElementById('rst').addEventListener('click',()=>{prog=0;stopAt=1;answered.clear();hideAsk();setPlay(false);draw()});
 rng.addEventListener('input',()=>{prog=+rng.value;stopAt=1;(cur.gates||[]).forEach((g,i)=>{if(g.p>prog)answered.delete(i)});hideAsk();setPlay(false);draw()});
 document.getElementById('spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;document.querySelectorAll('#spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-function frame(t){if(playing){const np=prog+Math.min(100,t-last)/(cur.dur||BASE)*speed;const gi=(cur.gates||[]).findIndex((g,i)=>!answered.has(i)&&prog<g.p&&np>=g.p);if(gi>=0){prog=cur.gates[gi].p;setPlay(false);draw();showAsk(gi);last=t;requestAnimationFrame(frame);return}prog=np;if(prog>=stopAt){prog=stopAt;setPlay(false)}draw()}last=t;requestAnimationFrame(frame)}
+function frame(t){if(playing&&VZ.on&&VZ.ok&&speechSynthesis.speaking){last=t;requestAnimationFrame(frame);return}if(playing){const np=prog+Math.min(100,t-last)/(cur.dur||BASE)*speed;const gi=(cur.gates||[]).findIndex((g,i)=>!answered.has(i)&&prog<g.p&&np>=g.p);if(gi>=0){prog=cur.gates[gi].p;setPlay(false);draw();showAsk(gi);last=t;requestAnimationFrame(frame);return}prog=np;if(prog>=stopAt){prog=stopAt;setPlay(false)}draw()}last=t;requestAnimationFrame(frame)}
 {const cb=document.getElementById('calm');const setCalm=v=>{document.body.classList.toggle('calm',v);cb.setAttribute('aria-pressed',v);try{localStorage.setItem('calm',v?'1':'0')}catch(e){}draw&&draw()};
  let v=false;try{v=localStorage.getItem('calm')==='1'}catch(e){}document.body.classList.toggle('calm',v);cb.setAttribute('aria-pressed',v);
  cb.addEventListener('click',()=>setCalm(!document.body.classList.contains('calm')))}
+/* ---------- Lectura en voz alta ---------- */
+const VZ={on:false,ok:'speechSynthesis' in window,last:'',voice:null};
+const vozB=document.getElementById('voz');
+if(!VZ.ok)vozB.hidden=true;
+function pickVoice(){if(!VZ.ok)return;const vs=speechSynthesis.getVoices();VZ.voice=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}
+if(VZ.ok){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function hablable(t){return t.replace(/km\/h/g,' kilómetros por hora').replace(/\(kg\)/g,' (kilos)').replace(/(\d+)\s*kg/g,'$1 kilos').replace(/(\d+)\s*€/g,'$1 euros').replace(/\(€\)/g,'(euros)').replace(/(\d+)\s*h\b/g,'$1 horas')
+  .replace(/(\w+)\/(\w+)/g,'$1 entre $2').replace(/\s·\s/g,' por ').replace(/·/g,' por ').replace(/→/g,', ').replace(/↓/g,'').replace(/=/g,' igual a ').replace(/\bx\b/g,'equis').replace(/\(D\)/g,'').replace(/\(I\)/g,'').replace(/[«»]/g,'').replace(/⚠️/g,'')}
+function decir(t,force){if(!VZ.ok||(!VZ.on&&!force))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hablable(t));u.lang='es-ES';if(VZ.voice)u.voice=VZ.voice;u.rate=.92;speechSynthesis.speak(u)}
+function setVoz(v){VZ.on=v;vozB.setAttribute('aria-pressed',v);document.body.classList.toggle('vz-off',!v);try{localStorage.setItem('voz',v?'1':'0')}catch(e){}if(!v&&VZ.ok)speechSynthesis.cancel();else{VZ.last='';decir(cap.textContent);VZ.last=cap.textContent}}
+vozB.addEventListener('click',()=>setVoz(!VZ.on));
+{let v=false;try{v=localStorage.getItem('voz')==='1'}catch(e){}VZ.on=v;vozB.setAttribute('aria-pressed',v);document.body.classList.toggle('vz-off',!v)}
+// cada vez que cambia el texto del paso, se lee (la animación espera a que termine)
+new MutationObserver(()=>{const t=cap.textContent;if(t&&t!==VZ.last){VZ.last=t;if(VZ.on&&playing)decir(t)}}).observe(cap,{childList:true,characterData:true,subtree:true});
+// pregunta de la parada y su respuesta
+new MutationObserver(()=>{if(!askEl.hidden&&VZ.on)decir('¿Directa o inversa? '+aq.textContent)}).observe(askEl,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(VZ.on&&af.textContent)decir(af.textContent)}).observe(af,{childList:true,characterData:true,subtree:true});
+rule.addEventListener('click',ev=>{const b=ev.target.closest('[data-read]');if(!b)return;ev.stopPropagation();const p=rule.querySelector('.enun');if(p)decir(p.textContent,true)});
 select('razon');requestAnimationFrame(frame);
 matchMedia('(max-width:600px)').addEventListener('change',()=>draw());
 }
