@@ -1,5 +1,10 @@
 # Registro de cambios - Proporcionalidad
 
+## v3.2 (2026-12-15)
+- Reparto directo, ejemplo «Hermanos»: el enunciado ya incluye los nombres (Hugo, Lucía y Mario), como en la resolución.
+- Reparto inverso: dos ejemplos iniciales nuevos entre solo dos participantes, para que la suma de fracciones del denominador sea más sencilla: «Dos alumnos» (30 caramelos, faltas 2 y 3) y «Ciclistas» (90 €, 4 y 5 horas). Ahora hay 5 ejemplos.
+- Corregido un punto suelto que aparecía en el reparto inverso antes de dibujar la fracción de fracciones.
+
 ## v3.1 (2026-12-05)
 - Reparto inverso: al volver arriba al cálculo de p, primero aparece como fracción de fracciones (52/1 partido por 13/12) y en la línea siguiente como división de dos fracciones con los dos puntos, antes del producto cruzado y la simplificación.
 

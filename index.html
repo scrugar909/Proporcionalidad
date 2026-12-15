@@ -201,7 +201,7 @@ body.calm .cap.key,body.calm #ask.key{animation:none}
 <body>
 <div class="app">
 <div id="scrim"></div>
-<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v3.1</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
+<aside id="side"><button type="button" id="close" aria-label="Cerrar el menú">✕</button><h1>Proporcionalidad <span class="ver">v3.2</span></h1><nav id="groups" aria-label="Temas"></nav></aside>
 <div class="col">
 <header>
   <div class="hrow"><button type="button" id="menu" aria-expanded="false" aria-controls="side" aria-label="Abrir el menú de temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><p class="gname" id="gname"></p><button type="button" id="voz" aria-pressed="false" title="Leer en voz alta cada paso">🔊 Voz</button><button type="button" id="calm" aria-pressed="false" title="Quita destellos y parpadeos"><span class="hl">Modo </span>calma</button></div>
@@ -706,7 +706,7 @@ const RP=[
  {short:'Propaganda',txt:'Ana, Carmen y Begoña han repartido propaganda: Ana, {a|4} paquetes; Carmen, {b|6}, y Begoña, {c|8}. Les pagan {T|90 €} en total. {q|¿Cómo se repartirán el dinero} de forma proporcional a los paquetes?',
   T:90,u:'€',names:['Ana','Carmen','Begoña'],v:[4,6,8],nf:[9,10],df:[2,9],m:[[0,1]],
   q:'Si una amiga reparte más paquetes, ¿deberá cobrar más o menos dinero?',ans:'Quien reparte más paquetes cobra más: reparto DIRECTO (D)',logic:'Begoña, que repartió más paquetes, cobra más'},
- {short:'Hermanos',txt:'Tres hermanos de {a|5}, {b|7} y {c|12} años se reparten {T|120 €} de forma proporcional a sus edades. {q|¿Cuánto le toca a cada uno?}',
+ {short:'Hermanos',txt:'Tres hermanos, Hugo, Lucía y Mario, de {a|5}, {b|7} y {c|12} años se reparten {T|120 €} de forma proporcional a sus edades. {q|¿Cuánto le toca a cada uno?}',
   T:120,u:'€',names:['Hugo','Lucía','Mario'],v:[5,7,12],nf:[3,8,5],df:[3,8],m:[[0,0],[1,1]],
   q:'Si un hermano tiene más años, ¿le tocará más o menos dinero?',ans:'Al que tiene más años le toca más: reparto DIRECTO (D)',logic:'Mario, el mayor, recibe más'},
  {short:'Lotería',txt:'Cuatro amigos compran un décimo de lotería: Luis pone {a|2 €}, Marta {b|5 €}, Pablo {c|6 €} y Sara {d|7 €}. Les tocan {T|1000 €}. {q|¿Cuánto debe cobrar cada uno} si lo reparten de forma proporcional a lo que pusieron?',
@@ -793,6 +793,12 @@ const rpRule=e=>`<h2>Reparto directamente proporcional <button type="button" cla
 
 /* ---------- Reparto inversamente proporcional ---------- */
 const RPI=[
+ {short:'Dos alumnos',txt:'Un profesor reparte {T|30 caramelos} entre dos alumnos de forma inversamente proporcional a sus faltas de ortografía: Pedro ha tenido {a|2} faltas y Lola {b|3}. {q|¿Cuántos caramelos le tocan a cada uno?}',
+  T:30,u:'caramelos',names:['Pedro','Lola'],v:[2,3],mcm:6,nf:[6,5,6],df:[5],m:[[1,0]],
+  q:'Si un alumno tiene más faltas, ¿le tocarán más o menos caramelos?',ans:'Con más faltas, menos caramelos: reparto INVERSO (I)',logic:'Pedro, que tuvo menos faltas, recibe más'},
+ {short:'Ciclistas',txt:'Una carrera reparte un premio de {T|90 €} entre dos ciclistas de forma inversamente proporcional al tiempo que tardaron: Raúl, {a|4} horas, y Elena, {b|5} horas. {q|¿Cuánto cobra cada uno?}',
+  T:90,u:'€',names:['Raúl','Elena'],v:[4,5],mcm:20,nf:[10,9,20],df:[9],m:[[1,0]],
+  q:'Si un ciclista tarda más horas, ¿deberá cobrar más o menos?',ans:'Quien tarda más cobra menos: reparto INVERSO (I)',logic:'Raúl, el más rápido, cobra más'},
  {short:'Faltas',txt:'Un profesor reparte {T|52 caramelos} entre tres alumnos de forma inversamente proporcional a sus faltas de ortografía: Eva ha tenido {a|2} faltas, Íker {b|3} y Noa {c|4}. {q|¿Cuántos caramelos le tocan a cada uno?}',
   T:52,u:'caramelos',names:['Eva','Íker','Noa'],v:[2,3,4],mcm:12,nf:[4,13,12],df:[13],m:[[1,0]],
   q:'Si un alumno tiene más faltas, ¿le tocarán más o menos caramelos?',ans:'Con más faltas, menos caramelos: reparto INVERSO (I)',logic:'Eva, que tuvo menos faltas, recibe más'},
@@ -843,7 +849,7 @@ function rpiDraw(e,P){
   // volvemos arriba: primero como fracción de fracciones  (T/1) / (Sn/mcm)
   const EA=FA+dW/2+26,w1=String(e.T).length*(M?14:17)+18,wFF=Math.max(w1,M?44:50)+18,XF=EA+22+wFF/2;
   s+=T(EA,LA,'=',C.ink,seg(P,.54,.545),fs);
-  s+=`<line x1="${XF-wFF/2}" y1="${LA}" x2="${XF-wFF/2+wFF*ease(seg(P,.54,.548))}" y2="${LA}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`;
+  if(seg(P,.54,.548)>0)s+=`<line x1="${XF-wFF/2}" y1="${LA}" x2="${XF-wFF/2+wFF*ease(seg(P,.54,.548))}" y2="${LA}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`;
   {const t=ease(seg(P,.545,.556));if(t>0){const Q=fly([FA,LA-36],[XF,LA-40],t,30);s+=mfr(Q[0],Q[1],e.T,1,C.ink,BL,1,ms)}}
   {const t=ease(seg(P,.553,.566));if(t>0){const Q=fly(SB,[XF,LA+42],t,-40);s+=mfr(Q[0],Q[1],Sn,e.mcm,BL,BL,1,ms)}}
   // después, como división de dos fracciones con los dos puntos
